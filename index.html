@@ -440,8 +440,8 @@ const tabs=[...seg.querySelectorAll('a')];let cur='';
 function mark(k){tabs.forEach(a=>a.classList.toggle('on',a.dataset.nav===k));place()}
 function place(){const a=seg.querySelector('a.on');if(!a)return;knob.style.width=a.offsetWidth+'px';knob.style.transform=`translateX(${a.offsetLeft}px)`}
 function externals(){for(const a of document.querySelectorAll('a[href^="http"]')){a.target='_blank';a.rel='noopener'}}
-function route(){if(window.__vt&&document.startViewTransition&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.startViewTransition(route0);else route0()}
-function route0(){const h=decodeURIComponent(HASH).toLowerCase(),m=M.find(x=>x.h===h);
+function route(){if(window.__vt&&document.startViewTransition&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.startViewTransition(renderRoute);else renderRoute()}
+function renderRoute(){const h=decodeURIComponent(HASH).toLowerCase(),m=M.find(x=>x.h===h);
   if(m){cur='m';E('view').innerHTML=page(m);document.title=`${m.n} – Bimbingan Skripsi`;mark('mahasiswa');const o=document.querySelector('.sw a.on');if(o)o.scrollIntoView({inline:'center',block:'nearest'});scrollTo({top:0})}
   else if(h==='mahasiswa'){cur='s';E('view').innerHTML=students();document.title='Mahasiswa – Bimbingan Skripsi';mark('mahasiswa');scrollTo({top:0})}
   else{if(cur!=='o'){cur='o';E('view').innerHTML=overview();document.title='Bimbingan Skripsi'}
@@ -490,15 +490,15 @@ function party(){const h=view.querySelector('header.hd p'),big=view.querySelecto
   else if(big&&big.textContent.trim()==='100%'){const t=view.querySelector('h1');key='m:'+(t?t.textContent.trim():'')}
   if(!key)return;key='rayakan:'+key+':'+new Date().toISOString().slice(0,10);
   try{if(sessionStorage.getItem(key))return;sessionStorage.setItem(key,1)}catch(e){}setTimeout(confetti,500)}
-function glue(){const w=document.createTreeWalker(view,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(/[Tt]ahap \d/.test(n.nodeValue))n.nodeValue=n.nodeValue.replace(/([Tt]ahap) (\d)/g,'$1\u00a0$2')}}
+function keepStageLabelsTogether(){const w=document.createTreeWalker(view,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(/[Tt]ahap \d/.test(n.nodeValue))n.nodeValue=n.nodeValue.replace(/([Tt]ahap) (\d)/g,'$1\u00a0$2')}}
 function ago(){const u=Date.parse(window.__upd||'');if(!u)return '';const m=Math.floor((Date.now()-u)/60000);return m<1?'Diperbarui baru saja':m<60?'Diperbarui '+m+' menit lalu':'Diperbarui '+Math.floor(m/60)+' jam lalu'}
 function live(){const sm=view.querySelector('header.hd>small');if(!sm)return;let l=sm.querySelector('.live');if(!l){l=document.createElement('span');l.className='live';l.innerHTML='<i></i><span></span>';sm.appendChild(l)}l.lastChild.textContent=ago()}
 function urgent(){const h=document.getElementById('uh'),m=document.getElementById('um'),w=document.getElementById('left');
   if(h&&w){const H=+h.textContent,M=+m.textContent,S=+(document.getElementById('us')||{}).textContent||0;w.classList.toggle('urgent',H<3&&(H+M+S)>0)}
   const me=document.getElementById('mel');if(me){const t=me.textContent;const mm=/(\d+)\s*jam/.exec(t);me.classList.toggle('urgent',/menit/.test(t)&&(!mm||+mm[1]<3)&&!/hari/.test(t))}}
 setInterval(()=>{live();urgent()},1000);
-function run(){glue();live();if(RM)return;party();if(window.__quiet){window.__quiet=false;return}rings();counts()}
-new MutationObserver(run).observe(view,{childList:true});const mt=document.querySelector('.meet');if(mt){const f=mt.cloneNode(true);f.className='fab';f.setAttribute('aria-label','Gabung Google Meet');document.body.appendChild(f)}if(view.children.length)run();
+function afterRender(){keepStageLabelsTogether();live();if(RM)return;party();if(window.__quiet){window.__quiet=false;return}rings();counts()}
+new MutationObserver(afterRender).observe(view,{childList:true});const mt=document.querySelector('.meet');if(mt){const f=mt.cloneNode(true);f.className='fab';f.setAttribute('aria-label','Gabung Google Meet');document.body.appendChild(f)}if(view.children.length)afterRender();
 })();
 </script>
 </body></html>

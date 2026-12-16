@@ -1,4 +1,4 @@
-# Bimbingan Skripsi
+# Dasbor Bimbingan Skripsi
 
 A single-page dashboard for thesis supervision. It shows each student's progress, this week's deadline, and every supervision resource in one place.
 

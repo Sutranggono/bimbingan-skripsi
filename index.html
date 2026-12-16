@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
-<title>Bimbingan Skripsi</title>
+<title>Dasbor Bimbingan Skripsi</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Progres tiap mahasiswa, tenggat pekan ini, dan semua sumber bimbingan dalam satu halaman.">
 <meta name="theme-color" content="#08090b">
@@ -563,7 +563,7 @@ addEventListener('resize',()=>swEdges(),{passive:true});
 function renderRoute(){const h=decodeURIComponent(HASH).toLowerCase(),m=M.find(x=>x.h===h);
   if(m){cur='m';E('view').innerHTML=page(m);document.title=`${m.n} – Bimbingan Skripsi`;mark('mahasiswa');const o=document.querySelector('.sw a.on');if(o)o.scrollIntoView({inline:'center',block:'nearest'});scrollTo({top:0});swEdges()}
   else if(h==='mahasiswa'){cur='s';E('view').innerHTML=students();document.title='Mahasiswa – Bimbingan Skripsi';mark('mahasiswa');scrollTo({top:0})}
-  else{if(cur!=='o'){cur='o';E('view').innerHTML=overview();document.title='Bimbingan Skripsi'}
+  else{if(cur!=='o'){cur='o';E('view').innerHTML=overview();document.title='Dasbor Bimbingan Skripsi'}
     const el=h&&document.getElementById(h);if(el)el.scrollIntoView({behavior:'smooth'});else scrollTo({top:0,behavior:'smooth'});spy()}
   externals();tick()}
 function go(h){HASH=h;if(GS)google.script.history.push({h},null,h);else history.pushState(null,'',h?'#'+h:location.pathname+location.search);route()}

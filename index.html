@@ -74,7 +74,8 @@ html.iv .top{opacity:var(--np);z-index:99}
 <script>
 // Ditampilkan sekali per sesi, saat dasbor pertama kali dibuka. Ketuk, klik, atau tekan tombol apa saja untuk melewati.
 (function(){let pre=false;try{pre=!!sessionStorage.getItem('dasbor:data')||!!sessionStorage.getItem('dasbor:intro')}catch(e){}
-  if(pre||document.visibilityState==='hidden'||matchMedia('(prefers-reduced-motion: reduce)').matches)return;try{sessionStorage.setItem('dasbor:intro','1')}catch(e){}
+  // Tab yang dibuka dari aplikasi lain sering masih berstatus tersembunyi saat halaman mulai dimuat; intro tetap disiapkan dan baru berjalan begitu tab benar-benar tampil
+  if(pre||matchMedia('(prefers-reduced-motion: reduce)').matches)return;try{sessionStorage.setItem('dasbor:intro','1')}catch(e){}
   const H=document.documentElement;H.classList.add('ih','gq');
   const bgEl=document.createElement('div');bgEl.id='introbg';
   const o=document.createElement('div');o.id='intro';o.setAttribute('aria-hidden','true');

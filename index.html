@@ -68,7 +68,7 @@ svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 #intro.out,#introbg.out{transition:opacity .35s ease;opacity:0}
 html.ih body>*:not(#intro):not(#introbg){opacity:0}
 /* Selama pembuka, cahaya di dalam kartu diam dulu; baru bergerak setelah dasbor tampil */
-html.gq .knob{transition:none!important}html.gq .nt{animation-play-state:running,paused}html.gq .nt::before,html.gq .nt::after{animation-play-state:paused}
+html.gq .knob{transition:none!important}html.gq .nt>.lg::before,html.gq .nt>.lr::before{animation-play-state:paused}
 html.iv .top{opacity:var(--np);z-index:99}
 </style>
 <script>
@@ -305,25 +305,23 @@ footer{color:var(--faint);font-size:13px;padding:28px 0 56px}
 </style>
 <style>
 /* Cahaya hidup: glow bernapas, cahaya bergeser, kilau menyusuri tepi, sorot mengikuti kursor */
-@property --gx{syntax:'<percentage>';inherits:false;initial-value:0%}
-@property --ga{syntax:'<angle>';inherits:false;initial-value:0deg}
-@property --gk{syntax:'<number>';inherits:false;initial-value:1}
-.nt{background:radial-gradient(260px circle at var(--mx,-600px) var(--my,-600px),rgba(255,255,255,.07),transparent 60%),#16181d;
-box-shadow:-18px 0 36px -16px color-mix(in srgb,var(--c) calc(var(--o,.5)*160%*var(--gk)),transparent),0 0 34px -12px color-mix(in srgb,var(--c) calc(var(--o,.5)*90%*var(--gk)),transparent),0 10px 30px -14px rgba(0,0,0,.6);
-animation:in .55s cubic-bezier(.2,.8,.2,1) both,breathe 6s ease-in-out infinite}
-.nt::before{background:radial-gradient(80% 160% at var(--gx) 50%,color-mix(in srgb,var(--c) calc(var(--o,.5)*100%),transparent) 0%,transparent 70%),linear-gradient(90deg,color-mix(in srgb,var(--c) calc(var(--o,.5)*45%),transparent),color-mix(in srgb,var(--c) calc(var(--o,.5)*14%),transparent));animation:drift 9s ease-in-out infinite}
-.nt::after{background:conic-gradient(from var(--ga),transparent 0 62%,color-mix(in srgb,var(--t) 75%,transparent) 76%,transparent 90%),linear-gradient(90deg,color-mix(in srgb,var(--t) 55%,transparent),color-mix(in srgb,var(--t) 22%,transparent) 45%,color-mix(in srgb,var(--t) 10%,transparent));animation:sweep 7s linear infinite}
-.nt:nth-child(2){animation-delay:.06s,-2s}.nt:nth-child(2)::before{animation-delay:-3s}.nt:nth-child(2)::after{animation-delay:-2.3s}
-.nt:nth-child(3){animation-delay:.12s,-4s}.nt:nth-child(3)::before{animation-delay:-6s}.nt:nth-child(3)::after{animation-delay:-4.6s}
-@keyframes breathe{0%,100%{--gk:1}50%{--gk:1.45}}
-@keyframes drift{0%,100%{--gx:0%}50%{--gx:42%}}
-@keyframes sweep{to{--ga:360deg}}
+/* Semua gerak cahaya di kartu hanya memakai transform dan opacity, jadi digambar oleh kartu grafis tanpa melukis ulang tiap bingkai */
+.nt{background:radial-gradient(260px circle at var(--mx,-600px) var(--my,-600px),rgba(255,255,255,.07),transparent 60%),#16181d}
+.nt>.ic,.nt>.tx{position:relative;z-index:1}
+.nt>.lg,.nt>.lr{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none}
+.nt>.lg::before{content:"";position:absolute;top:0;bottom:0;left:-35%;width:150%;background:radial-gradient(42% 150% at 35% 50%,color-mix(in srgb,var(--c) calc(var(--o,.5)*70%),transparent) 0%,transparent 70%);will-change:transform,opacity;animation:drift 9s ease-in-out infinite alternate}
+.nt>.lr{padding:1px;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.nt>.lr::before{content:"";position:absolute;left:50%;top:50%;width:150%;aspect-ratio:1;background:conic-gradient(transparent 0 62%,color-mix(in srgb,var(--t) 75%,transparent) 76%,transparent 90%);transform:translate(-50%,-50%);will-change:transform;animation:sweep 7s linear infinite}
+.nt:nth-child(2)>.lg::before{animation-delay:-3s}.nt:nth-child(2)>.lr::before{animation-delay:-2.3s}
+.nt:nth-child(3)>.lg::before{animation-delay:-6s}.nt:nth-child(3)>.lr::before{animation-delay:-4.6s}
+@keyframes drift{0%{transform:translateX(0);opacity:.7}50%{opacity:1}100%{transform:translateX(28%);opacity:.75}}
+@keyframes sweep{to{transform:translate(-50%,-50%) rotate(360deg)}}
 .card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(420px circle at var(--mx,-900px) var(--my,-900px),rgba(255,255,255,.045),transparent 60%)}
-@media(prefers-reduced-motion:reduce){.nt,.nt::before,.nt::after{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.nt,.nt>.lg::before,.nt>.lr::before{animation:none!important}}
 /* Kartu tanpa isi: tenang, tidak bersinar */
 .nt.z{box-shadow:0 10px 30px -14px rgba(0,0,0,.6)}
 .nt.z::before{opacity:.25}
-.nt.z::after{opacity:.35}
+.nt.z::after{opacity:.35}.nt.z>.lg{display:none}.nt.z>.lr{opacity:.35}
 .nt.z .ic{background:rgba(255,255,255,.04);color:var(--mute);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
 .nt.z b{color:var(--ink2)}
 /* Label hitung mundur rata tengah di bawah angkanya */
@@ -374,10 +372,27 @@ footer{padding-bottom:96px}
 @media(max-width:520px){.live{display:flex;margin:6px 0 0;padding:0;box-shadow:none}}
 /* Transisi antarhalaman */
 .top{view-transition-name:topnav}.fab{view-transition-name:fab}
-::view-transition-old(root){animation:vt-out .18s ease both}
-::view-transition-new(root){animation:vt-in .36s cubic-bezier(.2,.8,.2,1) both}
-@keyframes vt-out{to{opacity:0;transform:translateY(-6px)}}
-@keyframes vt-in{from{opacity:0;transform:translateY(10px)}}
+::view-transition-old(root){animation:vt-out .2s cubic-bezier(.4,0,1,1) both}
+::view-transition-new(root){animation:vt-in .34s cubic-bezier(.16,1,.3,1) .04s both}
+@keyframes vt-out{to{opacity:0}}
+@keyframes vt-in{from{opacity:0;transform:translateY(6px)}}
+/* Pindah antarmahasiswa: halaman bergeser searah usapan */
+html[data-dir=next]::view-transition-old(root){animation:vt-lo .22s cubic-bezier(.4,0,1,1) both}
+html[data-dir=next]::view-transition-new(root){animation:vt-li .36s cubic-bezier(.16,1,.3,1) .03s both}
+html[data-dir=prev]::view-transition-old(root){animation:vt-ro .22s cubic-bezier(.4,0,1,1) both}
+html[data-dir=prev]::view-transition-new(root){animation:vt-ri .36s cubic-bezier(.16,1,.3,1) .03s both}
+@keyframes vt-lo{to{opacity:0;transform:translateX(-28px)}}@keyframes vt-li{from{opacity:0;transform:translateX(28px)}}
+@keyframes vt-ro{to{opacity:0;transform:translateX(28px)}}@keyframes vt-ri{from{opacity:0;transform:translateX(-28px)}}
+/* Sentuhan di HP: tanpa kilatan abu-abu bawaan, diganti umpan balik tekan yang halus */
+html{-webkit-tap-highlight-color:transparent}a,button{touch-action:manipulation}
+.btn,.meet,.fab,.cal,.pk,.srt button{transition-property:background,color,box-shadow,transform;transition-duration:.15s,.15s,.2s,.18s}
+.btn:active,.meet:active,.fab:active,.cal:active,.srt button:active{transform:scale(.97)}
+.pk:active{transform:scale(.985)}
+.pr:active,.rr:active,.sr:active,.pn a:active{background:var(--hov)}
+.seg a:active,.sw a:active{opacity:.7}
+@media(hover:none){.pk:hover{transform:none}.who span:hover svg{transform:none}}
+/* Saat pindah halaman, kartu tidak menjalankan animasi masuknya sendiri supaya tidak dobel dengan transisi halaman */
+#view.vtx .card,#view.vtx .pk{animation:none}#view.vtx .nt{animation:none}
 /* Hitung mundur mendesak */
 .cdw.urgent div .big,#mel.urgent{color:#f37b67;animation:urg 2s ease-in-out infinite}
 .cdw.urgent>.big{color:color-mix(in srgb,#f37b67 55%,transparent)}
@@ -451,7 +466,7 @@ footer{padding-bottom:96px}
 .wv{position:absolute;left:0;bottom:calc(100% - 2px);width:200%;height:9px;fill:currentColor;animation:wave 3.2s linear infinite}
 .wv.b{height:11px;opacity:.45;animation-duration:5.4s;animation-direction:reverse}
 .bb{position:absolute;bottom:6%;width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.55);animation:bub 3.3s ease-in infinite;opacity:0}
-@keyframes fill{from{height:0}}
+@keyframes fill{from{transform:translateY(calc(100% + 12px))}}
 @keyframes wave{to{transform:translateX(-50%)}}
 @keyframes bub{0%{bottom:4%;transform:scale(.6);opacity:0}15%{opacity:.8}80%{opacity:.6}100%{bottom:calc(100% - 6px);transform:scale(1);opacity:0}}
 @media(max-width:760px){.bt{border-radius:10px}.wv{height:7px}.wv.b{height:9px}.bb{width:3px;height:3px}}
@@ -590,7 +605,7 @@ const bigRing=(p,c,lab)=>{const r=54,C=2*Math.PI*r;return `<svg class="bigr" vie
 const chip=(t,c)=>`<span class="st ${c}"><i></i>${t}</span>`;
 const ar='<svg class="i" viewBox="0 0 16 16"><path d="M5 11 11 5M6 5h5v5"/></svg>';
 const IC={ok:'<svg class="i" viewBox="0 0 16 16"><path d="m3.5 8.5 3 3 6-6.5"/></svg>',rn:'<svg class="i" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3.2l2 1.3"/></svg>',no:'<svg class="i" viewBox="0 0 16 16"><path d="M8 4.5v4M8 11v.5"/><circle cx="8" cy="8" r="6"/></svg>',bl:'<svg class="i" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.8v2.4M10.5 1.8v2.4"/></svg>'};
-const note=(cls,ic,t,p,d=0,z=false)=>`<div class="nt ${cls}${z?' z':''}" style="animation-delay:${d}s"><span class="ic">${ic}</span><div class="tx"><b>${t}</b><p>${p}</p></div></div>`;
+const note=(cls,ic,t,p,d=0,z=false)=>`<div class="nt ${cls}${z?' z':''}" style="animation-delay:${d}s"><i class="lg" aria-hidden="true"></i><i class="lr" aria-hidden="true"></i><span class="ic">${ic}</span><div class="tx"><b>${t}</b><p>${p}</p></div></div>`;
 const join=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' dan '+a[a.length-1];
 const nlink=a=>join(a.map(m=>`<a href="#${m.h}">${esc(m.n)}</a>`));
 const cdHTML=()=>`<div class="cdw" id="left"><div><span class="big" id="uh">00</span><small class="u" id="l1">jam</small></div><span class="big">:</span><div><span class="big" id="um">00</span><small class="u" id="l2">menit</small></div><span class="big">:</span><div><span class="big" id="us">00</span><small class="u" id="l3">detik</small></div></div>`;
@@ -657,7 +672,12 @@ const tabs=[...seg.querySelectorAll('a')];let cur='';
 function mark(k){tabs.forEach(a=>a.classList.toggle('on',a.dataset.nav===k));place()}
 function place(){const a=seg.querySelector('a.on');if(!a)return;const first=!knob.dataset.r;if(first)knob.style.transition='none';knob.style.width=a.offsetWidth+'px';knob.style.transform=`translateX(${a.offsetLeft}px)`;if(first){knob.offsetWidth;knob.dataset.r=1;requestAnimationFrame(()=>requestAnimationFrame(()=>knob.style.transition=''))}}
 function externals(){for(const a of document.querySelectorAll('a[href^="http"]')){a.target='_blank';a.rel='noopener'}}
-function route(){if(window.__vt&&document.startViewTransition&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.startViewTransition(renderRoute);else renderRoute()}
+let lastM=-1;
+// Tombol Sebelumnya dan Berikutnya (juga dipakai usapan dan tombol panah) menentukan arah geser, termasuk saat memutar dari mahasiswa terakhir ke pertama
+addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('.pn a');if(a){const L=[...a.parentElement.querySelectorAll('a')];window.__dh=L.length>1&&L.indexOf(a)===0?'prev':'next'}},true);
+function route(){const h=decodeURIComponent(HASH).toLowerCase(),ni=M.findIndex(x=>x.h===h),N=M.length;let dir='';
+  if(lastM>=0&&ni>=0&&ni!==lastM)dir=window.__dh||(ni>lastM?'next':'prev');window.__dh='';lastM=ni;
+  if(window.__vt&&document.startViewTransition&&!matchMedia('(prefers-reduced-motion: reduce)').matches){E('view').classList.add('vtx');if(dir)document.documentElement.dataset.dir=dir;const v=document.startViewTransition(renderRoute);v.finished.finally(()=>{delete document.documentElement.dataset.dir})}else renderRoute()}
 // Deret nama mahasiswa yang bisa digeser: tepi yang masih menyimpan nama lain dibuat memudar.
 function swEdges(){const w=document.querySelector('.sw');if(!w)return;const f=()=>{const max=w.scrollWidth-w.clientWidth;w.classList.toggle('fl',w.scrollLeft>2);w.classList.toggle('fr',w.scrollLeft<max-2)};if(!w.dataset.e){w.dataset.e=1;w.addEventListener('scroll',f,{passive:true})}f()}
 addEventListener('resize',()=>swEdges(),{passive:true});

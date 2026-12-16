@@ -57,31 +57,74 @@ svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
-/* Pembuka: cahaya naik dari bawah, lalu garis cahaya meluncur dan membentuk kapsul navigasi */
-#intro{position:fixed;inset:0;z-index:100;background:#08090b;pointer-events:auto;overflow:hidden}
-#intro .au{position:absolute;left:-20%;width:140%;bottom:calc(min(100vh,72vw) * -.62);height:min(100vh,72vw);border-radius:50%;filter:blur(70px);opacity:0;transform:translateY(40%) scaleY(.7);background:linear-gradient(90deg,#5a9e2f 0%,#7ec845 18%,#4f86c6 40%,#8fb6e3 60%,#f37b67 82%,#e0533e 100%);animation:au 1.3s cubic-bezier(.3,.7,.3,1) forwards}
-#intro svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-#intro .ln{fill:none;stroke:url(#ig);stroke-width:2.5;stroke-linecap:round}
-#intro .gl{fill:none;stroke:url(#ig);stroke-width:12;stroke-linecap:round;filter:blur(10px);opacity:1}
-#intro.out{animation:io .5s ease forwards;pointer-events:none}
-@keyframes au{0%{opacity:0;transform:translateY(40%) scaleY(.7)}42%{opacity:.95;transform:translateY(0) scaleY(1)}100%{opacity:0;transform:translateY(-6%) scaleY(1.05)}}
-@keyframes io{to{opacity:0}}
+/* Pembuka: cahaya menyapu dari kanan ke kiri, garis cahaya meluncur dan melengkung membentuk kapsul di tengah layar, lalu kapsul naik menjadi navigasi */
+#intro{position:fixed;inset:0;z-index:100;pointer-events:auto;overflow:hidden;contain:strict}
+#intro .bg{position:absolute;inset:0;background:#08090b}
+#intro .au{position:absolute;left:-10%;width:120%;bottom:-50vh;height:72vh;border-radius:50%;filter:blur(60px);opacity:0;will-change:transform,opacity;background:linear-gradient(90deg,rgba(79,134,198,0) 0%,#4f86c6 16%,#8fb6e3 32%,#f37b67 54%,#7ec845 76%,rgba(126,200,69,0) 94%)}
+#intro .au2{bottom:-22vh;height:30vh;filter:blur(36px)}
+#intro canvas{position:absolute;inset:0;width:100%;height:100%}
+#intro canvas.g{filter:blur(8px)}
+#intro .ic{position:absolute;box-sizing:border-box;border-radius:16px;background:#121316;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);opacity:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#intro .icx{display:flex;align-items:center;gap:9px;font-weight:600;font-size:15px;letter-spacing:-.02em;color:#f0ede5;white-space:nowrap}
+#intro .icx svg{transform:translateY(-2px)}
+#intro.out{transition:opacity .35s ease;opacity:0;pointer-events:none}
+html.ih body>*:not(#intro){opacity:0}
 </style>
 <script>
 // Ditampilkan sekali per sesi, saat dasbor pertama kali dibuka. Ketuk, klik, atau tekan tombol apa saja untuk melewati.
 (function(){let pre=false;try{pre=!!sessionStorage.getItem('dasbor:data')||!!sessionStorage.getItem('dasbor:intro')}catch(e){}
   if(pre||matchMedia('(prefers-reduced-motion: reduce)').matches)return;try{sessionStorage.setItem('dasbor:intro','1')}catch(e){}
-  const o=document.createElement('div');o.id='intro';o.setAttribute('aria-hidden','true');o.innerHTML='<div class="au"></div>';document.body.appendChild(o);
-  let done=false;const end=()=>{if(done)return;done=true;o.classList.add('out');setTimeout(()=>o.remove(),520)};
+  const H=document.documentElement;H.classList.add('ih');
+  const o=document.createElement('div');o.id='intro';o.setAttribute('aria-hidden','true');
+  o.innerHTML='<div class="bg"></div><div class="au"></div><div class="au au2"></div><div class="ic"><div class="icx"><span>Dasbor Bimbingan Skripsi</span></div></div><canvas class="g"></canvas><canvas class="c"></canvas>';
+  document.body.appendChild(o);
+  const $=q=>o.querySelector(q),bg=$('.bg'),au=o.querySelectorAll('.au'),ic=$('.ic'),icx=$('.icx'),cvs=o.querySelectorAll('canvas');
+  const sm=v=>v<=0?0:v>=1?1:v*v*(3-2*v),cl=v=>v<0?0:v>1?1:v,lerp=(a,b,t)=>a+(b-a)*t,eo=t=>1-Math.pow(1-t,4),es=t=>1-Math.pow(1-t,3),eio=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+  // Linimasa dalam milidetik
+  const D0=420,DUR=1050,F0=980,M0=1560,MD=720,LF=1560,LD=420,R0=1760,RD=760,X0=2120,XD=300,END=2440;
+  let T0=performance.now(),done=false,raf=0,G=null,ih=true;
+  const kids=()=>[...document.body.children].filter(e=>e!==o);
+  const page=v=>{if(ih){kids().forEach(e=>{e.style.opacity=0});H.classList.remove('ih');ih=false}
+    const ev=es(v);kids().forEach(e=>{if(v>=1){e.style.opacity=e.style.filter=e.style.transform='';return}
+      e.style.opacity=ev;e.style.filter=`blur(${(12*(1-ev)).toFixed(2)}px)`;e.style.transform=`scale(${(.99+.01*ev).toFixed(4)})`})};
+  const end=()=>{if(done)return;done=true;cancelAnimationFrame(raf);page(1);o.classList.add('out');setTimeout(()=>o.remove(),380)};
   ['pointerdown','keydown'].forEach(ev=>addEventListener(ev,end,{once:true,passive:true}));
-  addEventListener('DOMContentLoaded',()=>{const c=document.querySelector('.cap');if(!c){setTimeout(end,700);return}
-    const b=c.getBoundingClientRect(),W=innerWidth,x=b.left,y=b.top,w=b.width,h=b.height,r=Math.min(16,h/2);
-    const d=`M${W+60} ${y+h}H${x+r}A${r} ${r} 0 0 1 ${x} ${y+h-r}V${y+r}A${r} ${r} 0 0 1 ${x+r} ${y}H${x+w-r}A${r} ${r} 0 0 1 ${x+w} ${y+r}V${y+h-r}A${r} ${r} 0 0 1 ${x+w-r} ${y+h}`;
-    o.insertAdjacentHTML('beforeend',`<svg aria-hidden="true"><defs><linearGradient id="ig" gradientUnits="userSpaceOnUse" x1="${x}" y1="0" x2="${W}" y2="0"><stop offset="0" stop-color="#4f86c6"/><stop offset=".3" stop-color="#8fb6e3"/><stop offset=".6" stop-color="#7ec845"/><stop offset="1" stop-color="#f37b67"/></linearGradient></defs><path class="gl" d="${d}"/><path class="ln" d="${d}"/></svg>`);
-    const ps=o.querySelectorAll('path'),L=ps[1].getTotalLength();
-    ps.forEach(p=>{p.style.strokeDasharray=L;p.style.strokeDashoffset=L;p.animate([{strokeDashoffset:L},{strokeDashoffset:0}],{duration:1100,delay:540,easing:'cubic-bezier(.55,0,.25,1)',fill:'forwards'})});
-    ps.forEach(p=>p.animate([{opacity:1},{opacity:0}],{duration:400,delay:1540,fill:'forwards'}));
-    setTimeout(end,1600)});})();
+  const hex=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)),P=['#f37b67','#7ec845','#4f86c6','#8fb6e3'].map(hex);
+  const setup=()=>{const cap=document.querySelector('.cap');if(!cap)return;
+    const W=innerWidth,Hh=innerHeight,dpr=Math.min(2,devicePixelRatio||1),b=cap.getBoundingClientRect();
+    const k=[...cvs].map(c=>{c.width=W*dpr;c.height=Hh*dpr;const q=c.getContext('2d');q.scale(dpr,dpr);q.lineCap='round';return q});
+    const lg=document.querySelector('.logo svg');if(lg)icx.prepend(lg.cloneNode(true));
+    const sw=Math.min(W-48,340),A={x:(W-sw)/2,y:Math.round(Hh*.44-28),w:sw,h:56},B={x:b.left,y:b.top,w:b.width,h:b.height};
+    G={W,Hh,k,A,B,r:Math.min(parseFloat(getComputedStyle(cap).borderTopLeftRadius)||16,28)}};
+  // Jalur cahaya: tepi bawah kapsul dari kanan ke kiri, melengkung di ujung kiri, lalu tepi atas ke kanan
+  const path=(R,r,W)=>{const{x,y,w,h}=R,yb=y+h,xs=Math.min(W+20,x+w+Math.max(60,W*.16)),A=xs-(x+r),q=Math.PI*r/2,V=h-2*r,C=w-2*r,c1=A+q+V+q;
+    const pt=s=>{if(s<=A)return[xs-s,yb];s-=A;if(s<=q){const a=Math.PI/2+s/r;return[x+r+r*Math.cos(a),yb-r+r*Math.sin(a)]}s-=q;
+      if(s<=V)return[x,yb-r-s];s-=V;if(s<=q){const a=Math.PI+s/r;return[x+r+r*Math.cos(a),y+r+r*Math.sin(a)]}s-=q;return[x+r+Math.min(s,C),y]};
+    const st=[A-w*.5,A,c1,c1+w*.5];
+    const col=s=>{if(s<=st[0])return P[0];for(let i=1;i<4;i++)if(s<=st[i]){const t=(s-st[i-1])/(st[i]-st[i-1]);return P[i-1].map((v,j)=>Math.round(v+(P[i][j]-v)*t))}return P[3]};
+    return{pt,col,c1,HEAD:c1+C*.62,TAIL:Math.max(0,A-w*.62)}};
+  const trail=(t,R)=>{const{W,Hh,k,r}=G;k.forEach(q=>q.clearRect(0,0,W,Hh));if(t<D0)return;
+    const g=cl((t-D0)/140)*(1-sm((t-LF)/LD));if(g<=0)return;
+    const{pt,col,c1,HEAD,TAIL}=path(R,r,W),p=cl((t-D0)/DUR),e=eo(p),hd=HEAD*e,tl=Math.max(0,lerp(hd-90,TAIL,sm(p)));
+    const span=Math.max(1,hd-tl),ft=span*lerp(.85,.55,e),fh=Math.max(8,lerp(8,(HEAD-c1)*.95,sm((p-.3)/.7)));
+    let[px,py]=pt(tl);for(let s=tl+1.5;s<=hd;s+=1.5){const[nx,ny]=pt(s),a=sm((s-tl)/ft)*sm((hd-s)/fh)*g;
+      if(a>.01){const[R1,G1,B1]=col(s),c=`rgba(${R1},${G1},${B1},`;
+        k[0].strokeStyle=c+(a*.95)+')';k[0].lineWidth=6;k[0].beginPath();k[0].moveTo(px,py);k[0].lineTo(nx,ny);k[0].stroke();
+        k[1].strokeStyle=c+a+')';k[1].lineWidth=1.5+a*.7;k[1].beginPath();k[1].moveTo(px,py);k[1].lineTo(nx,ny);k[1].stroke()}
+      px=nx;py=ny}};
+  const glow=(el,t,dur,peak)=>{const p=cl(t/dur),e=sm(p)*.5+p*.5,op=p<.32?sm(p/.32)*peak:lerp(peak,0,sm((p-.32)/.68));
+    el.style.opacity=op.toFixed(3);el.style.transform=`translateX(${lerp(60,-36,e).toFixed(2)}%) scaleY(${lerp(.85,1,e).toFixed(3)})`};
+  const frame=now=>{const t=now-T0;glow(au[0],t,1500,.8);glow(au[1],t-60,1400,.95);
+    if(!G&&document.readyState!=='loading')setup();
+    if(G){const{A,B}=G,m=eio(cl((t-M0)/MD)),R={x:lerp(A.x,B.x,m),y:lerp(A.y,B.y,m),w:lerp(A.w,B.w,m),h:lerp(A.h,B.h,m)};
+      Object.assign(ic.style,{left:R.x+'px',top:R.y+'px',width:R.w+'px',height:R.h+'px'});
+      const f=es(cl((t-F0)/480));ic.style.opacity=(f*(1-sm((t-X0)/XD))).toFixed(3);
+      icx.style.opacity=(f*(1-sm((t-M0)/260))).toFixed(3);icx.style.filter=`blur(${(8*(1-f)).toFixed(2)}px)`;
+      trail(t,R)}
+    if(t>=R0){const v=cl((t-R0)/RD);page(v);bg.style.opacity=(1-sm(v)).toFixed(3)}
+    if(t>=END||t>5000){end();return}
+    raf=requestAnimationFrame(frame)};
+  raf=requestAnimationFrame(frame)})();
 </script>
 
 <style>

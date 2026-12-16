@@ -60,16 +60,15 @@ svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 /* Pembuka: cahaya menyapu dari kanan ke kiri di bawah layar, lalu garis cahaya meluncur dan melengkung di ujung navigasi bar */
 #introbg{position:fixed;inset:0;z-index:98;background:#08090b;pointer-events:none}
 #intro{position:fixed;inset:0;z-index:100;pointer-events:none;overflow:hidden;contain:strict}
-#intro .au{position:absolute;left:0;bottom:calc(min(64vh,80vw) * -.5);width:230vw;height:min(64vh,80vw);opacity:0;will-change:transform,opacity;filter:blur(14px)}
+#intro .au{position:absolute;left:0;bottom:calc(min(64vh,80vw) * -.5);width:230vw;height:min(64vh,80vw);opacity:0;will-change:transform,opacity;isolation:isolate}
 #intro .au i{position:absolute;top:0;height:100%;mix-blend-mode:plus-lighter}
-#intro canvas{position:absolute;inset:0;width:100%;height:100%}
+#intro canvas{position:absolute;left:0;top:0;width:100%;height:100%}
 #intro canvas.g{filter:blur(7px)}
 #intro.out,#introbg.out{transition:opacity .35s ease;opacity:0}
 html.ih body>*:not(#intro):not(#introbg){opacity:0}
-html.iv body>*:not(#intro):not(#introbg):not(.top){opacity:var(--ip);filter:blur(var(--ib))}
 /* Selama pembuka, cahaya di dalam kartu diam dulu; baru bergerak setelah dasbor tampil */
 html.gq .nt{animation-play-state:running,paused}html.gq .nt::before,html.gq .nt::after{animation-play-state:paused}
-html.iv .top{opacity:var(--np);filter:blur(var(--nb));z-index:99}
+html.iv .top{opacity:var(--np);z-index:99}
 </style>
 <script>
 // Ditampilkan sekali per sesi, saat dasbor pertama kali dibuka. Ketuk, klik, atau tekan tombol apa saja untuk melewati.
@@ -78,7 +77,7 @@ html.iv .top{opacity:var(--np);filter:blur(var(--nb));z-index:99}
   const H=document.documentElement;H.classList.add('ih','gq');
   const bgEl=document.createElement('div');bgEl.id='introbg';
   const o=document.createElement('div');o.id='intro';o.setAttribute('aria-hidden','true');
-  o.innerHTML='<div class="au"><i style="left:2%;width:76%;top:50%;height:50%;background:linear-gradient(90deg,rgba(126,200,69,0),rgba(126,200,69,.55) 12%,rgba(243,123,103,.55) 34%,rgba(143,182,227,.55) 58%,rgba(79,134,198,.55) 80%,rgba(79,134,198,0));filter:blur(30px)"></i><i style="left:0%;width:36%;background:radial-gradient(closest-side,rgba(255,255,255,.28),rgba(255,255,255,0) 30%),radial-gradient(closest-side,rgba(126,200,69,1),rgba(126,200,69,.6) 22%,rgba(126,200,69,.24) 50%,rgba(126,200,69,.07) 76%,rgba(126,200,69,0))"></i><i style="left:16%;width:38%;background:radial-gradient(closest-side,rgba(255,255,255,.28),rgba(255,255,255,0) 30%),radial-gradient(closest-side,rgba(243,123,103,1),rgba(243,123,103,.6) 22%,rgba(243,123,103,.24) 50%,rgba(243,123,103,.07) 76%,rgba(243,123,103,0))"></i><i style="left:34%;width:36%;background:radial-gradient(closest-side,rgba(255,255,255,.28),rgba(255,255,255,0) 30%),radial-gradient(closest-side,rgba(143,182,227,1),rgba(143,182,227,.6) 22%,rgba(143,182,227,.24) 50%,rgba(143,182,227,.07) 76%,rgba(143,182,227,0))"></i><i style="left:50%;width:38%;background:radial-gradient(closest-side,rgba(255,255,255,.28),rgba(255,255,255,0) 30%),radial-gradient(closest-side,rgba(79,134,198,1),rgba(79,134,198,.6) 22%,rgba(79,134,198,.24) 50%,rgba(79,134,198,.07) 76%,rgba(79,134,198,0))"></i></div><canvas class="g"></canvas><canvas class="c"></canvas>';
+  o.innerHTML='<div class="au"><i style="left:2%;width:76%;top:50%;height:50%;background:linear-gradient(90deg,rgba(126,200,69,0),rgba(126,200,69,.55) 12%,rgba(243,123,103,.55) 34%,rgba(143,182,227,.55) 58%,rgba(79,134,198,.55) 80%,rgba(79,134,198,0));-webkit-mask:linear-gradient(to top,#000,transparent);mask:linear-gradient(to top,#000,transparent)"></i><i style="left:0%;width:36%;background:radial-gradient(closest-side,rgba(255,255,255,.28),rgba(255,255,255,0) 30%),radial-gradient(closest-side,rgba(126,200,69,1),rgba(126,200,69,.6) 22%,rgba(126,200,69,.24) 50%,rgba(126,200,69,.07) 76%,rgba(126,200,69,0))"></i><i style="left:16%;width:38%;background:radial-gradient(closest-side,rgba(255,255,255,.28),rgba(255,255,255,0) 30%),radial-gradient(closest-side,rgba(243,123,103,1),rgba(243,123,103,.6) 22%,rgba(243,123,103,.24) 50%,rgba(243,123,103,.07) 76%,rgba(243,123,103,0))"></i><i style="left:34%;width:36%;background:radial-gradient(closest-side,rgba(255,255,255,.28),rgba(255,255,255,0) 30%),radial-gradient(closest-side,rgba(143,182,227,1),rgba(143,182,227,.6) 22%,rgba(143,182,227,.24) 50%,rgba(143,182,227,.07) 76%,rgba(143,182,227,0))"></i><i style="left:50%;width:38%;background:radial-gradient(closest-side,rgba(255,255,255,.28),rgba(255,255,255,0) 30%),radial-gradient(closest-side,rgba(79,134,198,1),rgba(79,134,198,.6) 22%,rgba(79,134,198,.24) 50%,rgba(79,134,198,.07) 76%,rgba(79,134,198,0))"></i></div><canvas class="g"></canvas><canvas class="c"></canvas>';
   document.body.append(bgEl,o);
   const au=o.querySelector('.au'),cvs=o.querySelectorAll('canvas');
   const sm=v=>v<=0?0:v>=1?1:v*v*(3-2*v),cl=v=>v<0?0:v>1?1:v,lerp=(a,b,t)=>a+(b-a)*t,eo=t=>1-Math.pow(1-t,4),es=t=>1-Math.pow(1-t,3);
@@ -88,7 +87,7 @@ html.iv .top{opacity:var(--np);filter:blur(var(--nb));z-index:99}
   const fx=(v,bl)=>{const ev=es(cl(v));return[ev.toFixed(3),(bl*(1-ev)).toFixed(2)+'px',(.99+.01*ev).toFixed(4)]};
   const setv=(o2)=>{for(const k in o2)H.style.setProperty(k,o2[k])};
   const unhide=()=>{if(!ih)return;setv({'--ip':0,'--ib':'12px','--is':.99,'--np':0,'--nb':'8px'});H.classList.add('iv');H.classList.remove('ih');ih=false};
-  const page=v=>{unhide();const[a1,b1]=fx(v,6);setv({'--ip':a1,'--ib':b1})};
+  const page=v=>{unhide()};
   const nav=v=>{unhide();const[a1,b1]=fx(v,8);setv({'--np':a1,'--nb':b1})};
   const end=()=>{if(done)return;done=true;cancelAnimationFrame(raf);H.classList.remove('ih','iv');setTimeout(()=>H.classList.remove('gq'),400);['--ip','--ib','--is','--np','--nb'].forEach(k=>H.style.removeProperty(k));o.classList.add('out');bgEl.classList.add('out');setTimeout(()=>{o.remove();bgEl.remove()},380)};
   ['pointerdown','keydown'].forEach(ev=>addEventListener(ev,end,{once:true,passive:true}));
@@ -96,7 +95,9 @@ html.iv .top{opacity:var(--np);filter:blur(var(--nb));z-index:99}
   const hex=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)),P=['#f37b67','#7ec845','#4f86c6','#8fb6e3'].map(hex);
   const setup=()=>{const cap=document.querySelector('.cap');if(!cap)return;
     const W=innerWidth,Hh=innerHeight,dpr=Math.min(2,devicePixelRatio||1),b=cap.getBoundingClientRect();
-    const k=[...cvs].map(c=>{c.width=W*dpr;c.height=Hh*dpr;const q=c.getContext('2d');q.scale(dpr,dpr);q.lineCap='round';return q});
+    // Kanvas hanya seluas pita di sekitar navigasi bar, supaya ringan digambar tiap bingkai
+    const oy=Math.max(0,Math.floor(b.top-64)),oh=Math.ceil(b.height+128);
+    const k=[...cvs].map(c=>{c.style.top=oy+'px';c.style.height=oh+'px';c.style.bottom='auto';c.width=Math.ceil(W*dpr);c.height=Math.ceil(oh*dpr);const q=c.getContext('2d');q.scale(dpr,dpr);q.translate(0,-oy);q.lineCap='round';return q});
     const x=b.left,y=b.top,w=b.width,h=b.height,r=Math.min(parseFloat(getComputedStyle(cap).borderTopLeftRadius)||16,h/2),yb=y+h;
     // Jalur cahaya: tepi bawah navigasi dari kanan ke kiri, melengkung di ujung kiri, lalu tepi atas ke kanan
     const xs=x+w-r,A=xs-(x+r),q=Math.PI*r/2,V=h-2*r,C=w-2*r,c1=A+q+V+q;
@@ -104,8 +105,8 @@ html.iv .top{opacity:var(--np);filter:blur(var(--nb));z-index:99}
       if(s<=V)return[x,yb-r-s];s-=V;if(s<=q){const a=Math.PI+s/r;return[x+r+r*Math.cos(a),y+r+r*Math.sin(a)]}s-=q;return[x+r+Math.min(s,C),y]};
     const tailL=Math.min(w*.42,360),st=[0,.4,.62,1];
     const col=u=>{if(u<=0)return P[0];for(let i=1;i<4;i++)if(u<=st[i]){const t=(u-st[i-1])/(st[i]-st[i-1]);return P[i-1].map((v,j)=>Math.round(v+(P[i][j]-v)*t))}return P[3]};
-    G={W,Hh,k,pt,col,c1,cx:x+2,cy:y+h/2,ch:h,step:W<600?1.75:1.25,HEAD:c1+Math.min(C,tailL),TAIL:Math.max(0,A-tailL)}};
-  const trail=t=>{const{W,Hh,k,pt,col,c1,HEAD,TAIL,cx,cy,ch,step}=G;k.forEach(q=>q.clearRect(0,0,W,Hh));if(t<D0)return;
+    G={W,Hh,k,oy,oh,pt,col,c1,cx:x+2,cy:y+h/2,ch:h,step:W<600?1.75:1.25,HEAD:c1+Math.min(C,tailL),TAIL:Math.max(0,A-tailL)}};
+  const trail=t=>{const{W,Hh,k,oy,oh,pt,col,c1,HEAD,TAIL,cx,cy,ch,step}=G;k.forEach(q=>q.clearRect(0,oy,W,oh));if(t<D0)return;
     const g=cl((t-D0)/140)*(1-sm((t-LF)/LD));if(g<=0)return;
     const p=cl((t-D0)/DUR),e=.45*sm(p)+.55*(1-Math.pow(1-p,3)),hd=HEAD*e,tl=Math.max(0,lerp(hd-110,TAIL,sm(p)));
     const span=Math.max(1,hd-tl),ft=span*lerp(.8,.5,e),fh=Math.max(10,lerp(10,(HEAD-c1)*.9,sm((p-.45)/.55)));
@@ -125,7 +126,8 @@ html.iv .top{opacity:var(--np);filter:blur(var(--nb));z-index:99}
     if(!G&&document.readyState!=='loading')setup();
     if(G)trail(t);
     if(t>=N0)nav(cl((t-N0)/ND));
-    if(t>=R0){const v=cl((t-R0)/RD);page(v);bgEl.style.opacity=(1-sm(v)).toFixed(3)}
+    // Isi dasbor sudah ada di balik tirai gelap; cukup tirainya yang memudar, jadi ringan di semua perangkat
+    if(t>=R0){const v=cl((t-R0)/RD);page(v);bgEl.style.opacity=(1-(.5*sm(v)+.5*es(v))).toFixed(3)}
     if(t>=END||t>5000){end();return}
     raf=requestAnimationFrame(frame)};
   raf=requestAnimationFrame(frame)})();

@@ -62,12 +62,13 @@ svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 #intro{position:fixed;inset:0;z-index:100;pointer-events:none;overflow:hidden;contain:strict}
 #intro .au{position:absolute;left:0;bottom:calc(min(64vh,80vw) * -.5);width:230vw;height:min(64vh,80vw);opacity:0;will-change:transform,opacity;isolation:isolate}
 #intro .au i{position:absolute;top:0;height:100%;mix-blend-mode:plus-lighter}
+#intro .gr{position:absolute;inset:0;opacity:.035;background-size:128px;pointer-events:none}
 #intro canvas{position:absolute;left:0;top:0;width:100%;height:100%}
 #intro canvas.g{filter:blur(7px)}
 #intro.out,#introbg.out{transition:opacity .35s ease;opacity:0}
 html.ih body>*:not(#intro):not(#introbg){opacity:0}
 /* Selama pembuka, cahaya di dalam kartu diam dulu; baru bergerak setelah dasbor tampil */
-html.gq .nt{animation-play-state:running,paused}html.gq .nt::before,html.gq .nt::after{animation-play-state:paused}
+html.gq .knob{transition:none!important}html.gq .nt{animation-play-state:running,paused}html.gq .nt::before,html.gq .nt::after{animation-play-state:paused}
 html.iv .top{opacity:var(--np);z-index:99}
 </style>
 <script>
@@ -77,9 +78,13 @@ html.iv .top{opacity:var(--np);z-index:99}
   const H=document.documentElement;H.classList.add('ih','gq');
   const bgEl=document.createElement('div');bgEl.id='introbg';
   const o=document.createElement('div');o.id='intro';o.setAttribute('aria-hidden','true');
-  o.innerHTML='<div class="au"><i style="left:2%;width:76%;top:50%;height:50%;background:linear-gradient(90deg,rgba(126,200,69,0),rgba(126,200,69,.55) 12%,rgba(243,123,103,.55) 34%,rgba(143,182,227,.55) 58%,rgba(79,134,198,.55) 80%,rgba(79,134,198,0));-webkit-mask:linear-gradient(to top,#000,transparent);mask:linear-gradient(to top,#000,transparent)"></i><i style="left:0%;width:36%;background:radial-gradient(closest-side,rgba(255,255,255,.28),rgba(255,255,255,0) 30%),radial-gradient(closest-side,rgba(126,200,69,1),rgba(126,200,69,.6) 22%,rgba(126,200,69,.24) 50%,rgba(126,200,69,.07) 76%,rgba(126,200,69,0))"></i><i style="left:16%;width:38%;background:radial-gradient(closest-side,rgba(255,255,255,.28),rgba(255,255,255,0) 30%),radial-gradient(closest-side,rgba(243,123,103,1),rgba(243,123,103,.6) 22%,rgba(243,123,103,.24) 50%,rgba(243,123,103,.07) 76%,rgba(243,123,103,0))"></i><i style="left:34%;width:36%;background:radial-gradient(closest-side,rgba(255,255,255,.28),rgba(255,255,255,0) 30%),radial-gradient(closest-side,rgba(143,182,227,1),rgba(143,182,227,.6) 22%,rgba(143,182,227,.24) 50%,rgba(143,182,227,.07) 76%,rgba(143,182,227,0))"></i><i style="left:50%;width:38%;background:radial-gradient(closest-side,rgba(255,255,255,.28),rgba(255,255,255,0) 30%),radial-gradient(closest-side,rgba(79,134,198,1),rgba(79,134,198,.6) 22%,rgba(79,134,198,.24) 50%,rgba(79,134,198,.07) 76%,rgba(79,134,198,0))"></i></div><canvas class="g"></canvas><canvas class="c"></canvas>';
+  o.innerHTML='<div class="gr"></div><div class="au"><i style="left:2%;width:76%;top:50%;height:50%;background:linear-gradient(90deg,rgba(126,200,69,0),rgba(126,200,69,.55) 12%,rgba(243,123,103,.55) 34%,rgba(143,182,227,.55) 58%,rgba(79,134,198,.55) 80%,rgba(79,134,198,0));-webkit-mask:linear-gradient(to top,#000,transparent);mask:linear-gradient(to top,#000,transparent)"></i><i style="left:0%;width:36%;background:radial-gradient(closest-side,rgba(255,255,255,.28),rgba(255,255,255,.17) 10%,rgba(255,255,255,.07) 20%,rgba(255,255,255,.02) 30%,rgba(255,255,255,0) 40%),radial-gradient(closest-side,rgba(126,200,69,1),rgba(126,200,69,.86) 9%,rgba(126,200,69,.66) 19%,rgba(126,200,69,.46) 30%,rgba(126,200,69,.29) 42%,rgba(126,200,69,.16) 55%,rgba(126,200,69,.075) 68%,rgba(126,200,69,.028) 81%,rgba(126,200,69,.007) 92%,rgba(126,200,69,0))"></i><i style="left:16%;width:38%;background:radial-gradient(closest-side,rgba(255,255,255,.28),rgba(255,255,255,.17) 10%,rgba(255,255,255,.07) 20%,rgba(255,255,255,.02) 30%,rgba(255,255,255,0) 40%),radial-gradient(closest-side,rgba(243,123,103,1),rgba(243,123,103,.86) 9%,rgba(243,123,103,.66) 19%,rgba(243,123,103,.46) 30%,rgba(243,123,103,.29) 42%,rgba(243,123,103,.16) 55%,rgba(243,123,103,.075) 68%,rgba(243,123,103,.028) 81%,rgba(243,123,103,.007) 92%,rgba(243,123,103,0))"></i><i style="left:34%;width:36%;background:radial-gradient(closest-side,rgba(255,255,255,.28),rgba(255,255,255,.17) 10%,rgba(255,255,255,.07) 20%,rgba(255,255,255,.02) 30%,rgba(255,255,255,0) 40%),radial-gradient(closest-side,rgba(143,182,227,1),rgba(143,182,227,.86) 9%,rgba(143,182,227,.66) 19%,rgba(143,182,227,.46) 30%,rgba(143,182,227,.29) 42%,rgba(143,182,227,.16) 55%,rgba(143,182,227,.075) 68%,rgba(143,182,227,.028) 81%,rgba(143,182,227,.007) 92%,rgba(143,182,227,0))"></i><i style="left:50%;width:38%;background:radial-gradient(closest-side,rgba(255,255,255,.28),rgba(255,255,255,.17) 10%,rgba(255,255,255,.07) 20%,rgba(255,255,255,.02) 30%,rgba(255,255,255,0) 40%),radial-gradient(closest-side,rgba(79,134,198,1),rgba(79,134,198,.86) 9%,rgba(79,134,198,.66) 19%,rgba(79,134,198,.46) 30%,rgba(79,134,198,.29) 42%,rgba(79,134,198,.16) 55%,rgba(79,134,198,.075) 68%,rgba(79,134,198,.028) 81%,rgba(79,134,198,.007) 92%,rgba(79,134,198,0))"></i></div><canvas class="g"></canvas><canvas class="c"></canvas>';
   document.body.append(bgEl,o);
   const au=o.querySelector('.au'),cvs=o.querySelectorAll('canvas');
+  // Butiran halus supaya gradasi cahaya tidak tampak bertingkat
+  try{const n=document.createElement('canvas');n.width=n.height=128;const q=n.getContext('2d'),d=q.createImageData(128,128);for(let i=0;i<d.data.length;i+=4){const v=Math.random()*255|0;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}q.putImageData(d,0,0);o.querySelector('.gr').style.backgroundImage=`url(${n.toDataURL()})`}catch(e){}
+  // Kurva gerak garis: mulai lembut, lalu melambat panjang (cubic-bezier .38,0,.1,1)
+  const cb=x=>{if(x<=0)return 0;if(x>=1)return 1;let a=0,b=1,u=x;for(let i=0;i<22;i++){u=(a+b)/2;const bx=3*.38*u*(1-u)*(1-u)+3*.1*u*u*(1-u)+u*u*u;if(bx<x)a=u;else b=u}return 3*u*u*(1-u)+u*u*u};
   const sm=v=>v<=0?0:v>=1?1:v*v*(3-2*v),cl=v=>v<0?0:v>1?1:v,lerp=(a,b,t)=>a+(b-a)*t,eo=t=>1-Math.pow(1-t,4),es=t=>1-Math.pow(1-t,3);
   // Linimasa dalam milidetik
   const D0=480,DUR=1700,N0=1250,ND=750,LF=2250,LD=650,R0=1950,RD=950,END=2950;
@@ -97,7 +102,7 @@ html.iv .top{opacity:var(--np);z-index:99}
     const W=innerWidth,Hh=innerHeight,dpr=Math.min(2,devicePixelRatio||1),b=cap.getBoundingClientRect();
     // Kanvas hanya seluas pita di sekitar navigasi bar, supaya ringan digambar tiap bingkai
     const oy=Math.max(0,Math.floor(b.top-64)),oh=Math.ceil(b.height+128);
-    const k=[...cvs].map(c=>{c.style.top=oy+'px';c.style.height=oh+'px';c.style.bottom='auto';c.width=Math.ceil(W*dpr);c.height=Math.ceil(oh*dpr);const q=c.getContext('2d');q.scale(dpr,dpr);q.translate(0,-oy);q.lineCap='round';return q});
+    const k=[...cvs].map(c=>{c.style.top=oy+'px';c.style.height=oh+'px';c.style.bottom='auto';c.width=Math.ceil(W*dpr);c.height=Math.ceil(oh*dpr);const q=c.getContext('2d');q.scale(dpr,dpr);q.translate(0,-oy);q.lineCap='butt';q.lineJoin='round';return q});
     const x=b.left,y=b.top,w=b.width,h=b.height,r=Math.min(parseFloat(getComputedStyle(cap).borderTopLeftRadius)||16,h/2),yb=y+h;
     // Jalur cahaya: tepi bawah navigasi dari kanan ke kiri, melengkung di ujung kiri, lalu tepi atas ke kanan
     const xs=x+w-r,A=xs-(x+r),q=Math.PI*r/2,V=h-2*r,C=w-2*r,c1=A+q+V+q;
@@ -107,8 +112,8 @@ html.iv .top{opacity:var(--np);z-index:99}
     const col=u=>{if(u<=0)return P[0];for(let i=1;i<4;i++)if(u<=st[i]){const t=(u-st[i-1])/(st[i]-st[i-1]);return P[i-1].map((v,j)=>Math.round(v+(P[i][j]-v)*t))}return P[3]};
     G={W,Hh,k,oy,oh,pt,col,c1,cx:x+2,cy:y+h/2,ch:h,step:W<600?1.75:1.25,HEAD:c1+Math.min(C,tailL),TAIL:Math.max(0,A-tailL)}};
   const trail=t=>{const{W,Hh,k,oy,oh,pt,col,c1,HEAD,TAIL,cx,cy,ch,step}=G;k.forEach(q=>q.clearRect(0,oy,W,oh));if(t<D0)return;
-    const g=cl((t-D0)/140)*(1-sm((t-LF)/LD));if(g<=0)return;
-    const p=cl((t-D0)/DUR),e=.45*sm(p)+.55*(1-Math.pow(1-p,3)),hd=HEAD*e,tl=Math.max(0,lerp(hd-110,TAIL,sm(p)));
+    const g=sm(cl((t-D0)/260))*(1-sm((t-LF)/LD));if(g<=0)return;
+    const p=cl((t-D0)/DUR),e=cb(p),hd=HEAD*e,tl=Math.max(0,lerp(hd-110,TAIL,sm(p)));
     const span=Math.max(1,hd-tl),ft=span*lerp(.8,.5,e),fh=Math.max(10,lerp(10,(HEAD-c1)*.9,sm((p-.45)/.55)));
     let[px,py]=pt(tl);const mv=1-sm(p),hot=Math.min(48,span*.25);
     // Mekar lembut di sudut kiri setelah cahaya melengkung
@@ -442,8 +447,8 @@ footer{padding-bottom:96px}
 .bw.fut .bt{background:transparent;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
 .bw.fut .bt::after{opacity:.18}
 .bw.now .bt{box-shadow:inset 0 0 0 1px rgba(143,182,227,.55),0 0 0 1px rgba(79,134,198,.35),0 0 26px -6px rgba(79,134,198,.65)}
-.liq{position:absolute;left:0;right:0;bottom:0;height:var(--h);color:color-mix(in srgb,var(--c) 88%,#fff 12%);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 88%,#fff 12%) 0%,color-mix(in srgb,var(--c) 78%,#000 22%) 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.25);animation:fill 1.6s var(--d,0s) cubic-bezier(.2,.8,.2,1) both}
-.wv{position:absolute;left:0;bottom:calc(100% - 1px);width:200%;height:9px;fill:currentColor;animation:wave 3.2s linear infinite}
+.liq{position:absolute;left:0;right:0;bottom:0;height:var(--h);color:color-mix(in srgb,var(--c) 88%,#fff 12%);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 88%,#fff 12%) 0%,color-mix(in srgb,var(--c) 78%,#000 22%) 100%);animation:fill 1.6s var(--d,0s) cubic-bezier(.2,.8,.2,1) both}
+.wv{position:absolute;left:0;bottom:calc(100% - 2px);width:200%;height:9px;fill:currentColor;animation:wave 3.2s linear infinite}
 .wv.b{height:11px;opacity:.45;animation-duration:5.4s;animation-direction:reverse}
 .bb{position:absolute;bottom:6%;width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.55);animation:bub 3.3s ease-in infinite;opacity:0}
 @keyframes fill{from{height:0}}
@@ -648,7 +653,7 @@ const NAV=[['','Beranda'],['mahasiswa','Mahasiswa'],['roadmap','Roadmap'],['sumb
 seg.insertAdjacentHTML('beforeend',NAV.map(n=>`<a href="#${n[0]}" data-nav="${n[0]}">${n[1]}</a>`).join(''));
 const tabs=[...seg.querySelectorAll('a')];let cur='';
 function mark(k){tabs.forEach(a=>a.classList.toggle('on',a.dataset.nav===k));place()}
-function place(){const a=seg.querySelector('a.on');if(!a)return;knob.style.width=a.offsetWidth+'px';knob.style.transform=`translateX(${a.offsetLeft}px)`}
+function place(){const a=seg.querySelector('a.on');if(!a)return;const first=!knob.dataset.r;if(first)knob.style.transition='none';knob.style.width=a.offsetWidth+'px';knob.style.transform=`translateX(${a.offsetLeft}px)`;if(first){knob.offsetWidth;knob.dataset.r=1;requestAnimationFrame(()=>requestAnimationFrame(()=>knob.style.transition=''))}}
 function externals(){for(const a of document.querySelectorAll('a[href^="http"]')){a.target='_blank';a.rel='noopener'}}
 function route(){if(window.__vt&&document.startViewTransition&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.startViewTransition(renderRoute);else renderRoute()}
 // Deret nama mahasiswa yang bisa digeser: tepi yang masih menyimpan nama lain dibuat memudar.

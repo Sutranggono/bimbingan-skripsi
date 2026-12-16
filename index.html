@@ -303,6 +303,23 @@ footer{padding-bottom:96px}
 /* Mode aplikasi di layar utama */
 @media(display-mode:standalone){.top{padding-top:calc(12px + env(safe-area-inset-top))}}
 </style>
+<style>
+/* Layar sempit: menu tetap muat sampai lebar 320 piksel */
+@media(max-width:380px){.cap{padding:0 3px}.seg{padding:3px}.seg a{padding:0 8px;font-size:12.5px;height:38px}.knob{top:3px;height:38px}}
+@media(max-width:340px){.wrap{padding-left:14px;padding-right:14px}.seg a{padding:0 6px}}
+/* Tablet: kolom kegiatan di roadmap lebih lega */
+@media(min-width:761px) and (max-width:1100px){
+.rm .th,.rr{grid-template-columns:20px minmax(0,1fr) 150px 112px 104px}
+.rm2 .th,.rm2 .rr{grid-template-columns:20px minmax(0,1fr) 172px 112px 104px}
+.rm .th>span:nth-child(2),.rr .k{display:none}
+.rr{padding-top:9px;padding-bottom:9px}
+.rr .n small{display:block}
+}
+/* Tombol Meet mengambang mengecil saat menggulir ke bawah */
+.fab>span{display:inline-block;max-width:120px;overflow:hidden;white-space:nowrap;transition:max-width .28s cubic-bezier(.2,.8,.2,1),opacity .2s}
+.fab{transition:padding .28s cubic-bezier(.2,.8,.2,1),gap .28s,transform .15s}
+.fab.mini{padding:0 15px;gap:0}.fab.mini>span{max-width:0;opacity:0}
+</style>
 <main class="wrap" id="view"><div class="sk" role="status" aria-label="Memuat data"><div class="skb" style="width:190px;height:14px;margin-top:40px"></div><div class="skb" style="width:min(660px,92%);height:46px;margin-top:16px"></div><div class="skb" style="width:min(480px,72%);height:16px;margin-top:16px"></div><div class="skg"><div class="skb skc"></div><div class="skb skc"></div><div class="skb skc"></div></div><div class="skb" style="height:190px;margin-top:16px;border-radius:16px"></div><div class="skb" style="height:300px;margin-top:16px;border-radius:16px"></div></div></main>
 
 <div id="dashboard-data" hidden data-json=""></div>
@@ -414,7 +431,7 @@ const join=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' dan '+a[a.length-
 const nlink=a=>join(a.map(m=>`<a href="#${m.h}">${esc(m.n)}</a>`));
 const cdHTML=()=>`<div class="cdw" id="left"><div><span class="big" id="uh">00</span><small class="u" id="l1">jam</small></div><span class="big">:</span><div><span class="big" id="um">00</span><small class="u" id="l2">menit</small></div><span class="big">:</span><div><span class="big" id="us">00</span><small class="u" id="l3">detik</small></div></div>`;
 const whenText=()=>{if(closed())return 'sudah ditutup.';const dd=dayDiff(end);return dd===0?'ditutup malam ini.':dd===1?'ditutup besok malam.':`ditutup ${fmtDay(end)}.`};
-const subText=(k,t)=>{const done=k===0?'Belum ada mahasiswa yang menyelesaikan tugas pekan ini.':k===t?'Semua mahasiswa sudah menyelesaikan tugas pekan ini.':`${k} dari ${t} mahasiswa sudah menyelesaikan tugas pekan ini.`;if(closed())return k===t?done:`${k} dari ${t} mahasiswa menyelesaikan tugas pekan ini tepat waktu.`;if(k===t)return done;const dd=dayDiff(end),by=dd===0?'sampai pukul 23.59 WIB nanti':dd===1?'sampai besok pukul 23.59 WIB':`sampai ${fmtDay(end)} pukul 23.59 WIB`;return `${done} ${k===0?'Pengumpulan':'Sisanya'} masih dibuka ${by}.`};
+const subText=(k,t)=>{const done=k===0?'Belum ada mahasiswa yang menyelesaikan tugas pekan ini.':k===t?'Semua mahasiswa sudah menyelesaikan tugas pekan ini.':`${k} dari ${t} mahasiswa sudah menyelesaikan tugas pekan ini.`;if(closed())return k===t?done:`${k} dari ${t} mahasiswa menyelesaikan tugas pekan ini tepat waktu.`;if(k===t)return done;const dd=dayDiff(end),when=dd===0?'sampai pukul 23.59 WIB':dd===1?'sampai besok pukul 23.59 WIB':`${dd} hari lagi`;return `${done} ${k===0?'Masih ada waktu':'Sisanya masih punya waktu'} ${when}.`};
 const whenChip=()=>{if(closed())return ['Ditutup','s-nx'];const dd=dayDiff(end);return dd===0?['Hari ini','s-no']:dd===1?['Besok','s-no']:[dd+' hari lagi','s-nx']};
 const rel=t=>{const dd=dayDiff(t.a);if(dd<=0)return '';if(dd===1)return 'Besok';if(dd<14)return dd+' hari lagi';return Math.round(dd/7)+' pekan lagi'};
 const tS=t=>now>t.b?['Selesai','s-ok','done']:now>=t.a?['Pekan ini','s-nw','now']:nextStage&&t.a===nextStage.a?['Berikutnya','s-nx','']:['','',''];
@@ -440,9 +457,9 @@ const curNames=CUR.map(c=>c.short||c.name.toLowerCase());
 function overview(){const ok=M.filter(m=>m.p>=100),rn=M.filter(m=>m.p<100&&m.p>=20),no=M.filter(m=>m.p<20),wc=whenChip();
   const n=CUR.length,cols=`20px minmax(0,1.3fr) ${'150px '.repeat(n)}120px 104px`;
   return `<header class="hd"><small>${today}</small><h1 id="h1">${curLabel} <span>${whenText()}</span></h1><p>${subText(ok.length,M.length)}</p></header>
-  <div class="nts">${note('n-gr',IC.ok,`${ok.length} mahasiswa siap dicek`,ok.length?`${nlink(ok)} sudah menyelesaikan tugas pekan ini.`:'Belum ada yang menyelesaikan semua tugas pekan ini.',0,!ok.length)}${note('n-ho',IC.rn,`${rn.length} masih berjalan`,rn.length?rn.map(m=>`<a href="#${m.h}">${esc(m.n)}</a> ${m.k?`kurang ${m.k.n} ${esc(m.k.u)}`:m.p+'%'}`).join(', ')+'.':'Tidak ada.',.05,!rn.length)}${note('n-rd',IC.no,`${no.length} belum mulai`,no.length?`${nlink(no)} perlu segera memulai tugas pekan ini.`:'Semua sudah mulai mengerjakan.',.1,!no.length)}</div>
+  <div class="nts">${note('n-gr',IC.ok,ok.length?`${ok.length} mahasiswa siap dicek`:'Belum ada yang siap dicek',ok.length?`${nlink(ok)} sudah menyelesaikan tugas pekan ini.`:'Nama mahasiswa muncul di sini begitu semua tugas pekan ini lengkap.',0,!ok.length)}${note('n-ho',IC.rn,rn.length?`${rn.length} masih berjalan`:'Tidak ada yang berjalan',rn.length?rn.map(m=>`<a href="#${m.h}">${esc(m.n)}</a> ${m.k?`kurang ${m.k.n} ${esc(m.k.u)}`:m.p+'%'}`).join(', ')+'.':'Belum ada tugas pekan ini yang sedang dikerjakan.',.05,!rn.length)}${note('n-rd',IC.no,no.length?`${no.length} belum mulai`:'Semua sudah mulai',no.length?`${nlink(no)} perlu segera memulai tugas pekan ini.`:'Tidak ada yang tertinggal pekan ini.',.1,!no.length)}</div>
   <section class="card strip"><div><div class="lab">Batas pengumpulan ${curLabel.toLowerCase()}<span class="st ${wc[1]}" id="bd"><i></i><span>${wc[0]}</span></span></div>${cdHTML()}<div class="sub">${end?fmtDay(end)+', pukul 23.59 WIB':''}</div></div><div class="nx"><div class="lab">Berikutnya</div>${nextStage?`<b>Tahap ${esc(nextStage.no)}, ${esc(nextStage.name.toLowerCase())}</b><div style="color:var(--mute);font-size:13.5px;margin-top:4px">Mulai ${fmtDay(nextStage.a)}</div><a class="btn" href="${esc(BIMB)}">Panduan ${ar}</a>`:'<b>Tidak ada tahap berikutnya</b>'}</div></section>
-  <section class="card pl" id="progres" style="padding-bottom:6px"><div class="ch"><h2>Progres mahasiswa</h2><span>${curLabel}</span></div><div class="th" style="grid-template-columns:${cols}"><span></span><span>Mahasiswa</span>${CUR.map(c=>`<span>Tahap ${esc(c.no)}, ${esc(c.short||'')}</span>`).join('')}<span>Status</span><span></span></div>${M.map(m=>{const s=S(m);return `<div class="pr" style="--cols:${cols}">${ring(m.p,m.c)}<span class="nm"><a href="#${m.h}"><b>${esc(m.n)}</b></a><small${m.p<20?' class="w"':''}>${esc(m.d)}</small></span>${m.sp.map((v,j)=>`<span class="sc" data-l="Tahap ${esc(CUR[j].no)}">${ring(v,vc(v),16)}<span>${v}%</span></span>`).join('')}${chip(s[0],s[1])}<a class="btn" href="#${m.h}" aria-label="Halaman ${esc(m.n)}"><em style="font-style:normal">Halaman</em><svg class="i" viewBox="0 0 16 16"><path d="m6 4 4 4-4 4"/></svg></a></div>`}).join('')}</section>
+  <section class="card pl" id="progres" style="padding-bottom:6px"><div class="ch"><h2>Progres mahasiswa</h2><span>${curLabel}</span></div><div class="th" style="grid-template-columns:${cols}"><span></span><span>Mahasiswa</span>${CUR.map(c=>`<span>Tahap ${esc(c.no)}${c.short?', '+esc(c.short):''}</span>`).join('')}<span>Status</span><span></span></div>${M.map(m=>{const s=S(m);return `<div class="pr" style="--cols:${cols}">${ring(m.p,m.c)}<span class="nm"><a href="#${m.h}"><b>${esc(m.n)}</b></a><small${m.p<20?' class="w"':''}>${esc(m.d)}</small></span>${m.sp.map((v,j)=>`<span class="sc" data-l="Tahap ${esc(CUR[j].no)}">${ring(v,vc(v),16)}<span>${v}%</span></span>`).join('')}${chip(s[0],s[1])}<a class="btn" href="#${m.h}" aria-label="Halaman ${esc(m.n)}"><em style="font-style:normal">Halaman</em><svg class="i" viewBox="0 0 16 16"><path d="m6 4 4 4-4 4"/></svg></a></div>`}).join('')}</section>
   ${roadmap()}${src()}${foot}`}
 
 // ===== Halaman tiap mahasiswa =====
@@ -529,7 +546,7 @@ function urgent(){const h=document.getElementById('uh'),m=document.getElementByI
   const me=document.getElementById('mel');if(me){const t=me.textContent;const mm=/(\d+)\s*jam/.exec(t);me.classList.toggle('urgent',/menit/.test(t)&&(!mm||+mm[1]<3)&&!/hari/.test(t))}}
 setInterval(()=>{live();urgent()},1000);
 function afterRender(){keepStageLabelsTogether();live();if(RM)return;party();if(window.__quiet){window.__quiet=false;return}rings();counts()}
-new MutationObserver(afterRender).observe(view,{childList:true});const mt=document.querySelector('.meet');if(mt){const f=mt.cloneNode(true);f.className='fab';f.setAttribute('aria-label','Gabung Google Meet');document.body.appendChild(f)}if(view.children.length)afterRender();
+new MutationObserver(afterRender).observe(view,{childList:true});const mt=document.querySelector('.meet');if(mt){const f=mt.cloneNode(true);f.className='fab';f.setAttribute('aria-label','Gabung Google Meet');document.body.appendChild(f);let ly=scrollY;addEventListener('scroll',()=>{const y=scrollY;if(Math.abs(y-ly)<8)return;f.classList.toggle('mini',y>120&&y>ly);ly=y},{passive:true})}if(view.children.length)afterRender();
 })();
 </script>
 </body></html>

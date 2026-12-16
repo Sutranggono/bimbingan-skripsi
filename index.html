@@ -4,6 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Progres tiap mahasiswa, tenggat pekan ini, dan semua sumber bimbingan dalam satu halaman.">
 <meta name="theme-color" content="#08090b">
+<meta name="robots" content="noindex, nofollow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bimbingan Skripsi">
 <meta property="og:title" content="Bimbingan Skripsi">
@@ -26,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#08090b;--solid:#111215;--card:rgba(255,255,255,.035);--ink:#f0ede5;--ink2:#d2cfc8;--mute:#8f8c86;--faint:#5f5d59;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.12);--hov:rgba(255,255,255,.03);--track:rgba(255,255,255,.08);--acc:#4f86c6;--f:Inter,-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",sans-serif}
+:root{color-scheme:dark;--bg:#08090b;--solid:#111215;--card:rgba(255,255,255,.035);--ink:#f0ede5;--ink2:#d2cfc8;--mute:#8f8c86;--faint:#83807a;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.12);--hov:rgba(255,255,255,.03);--track:rgba(255,255,255,.08);--acc:#4f86c6;--f:Inter,-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",sans-serif}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{background:var(--bg);scroll-padding-top:110px}
@@ -503,7 +504,7 @@ const roadmap=(m)=>{const all=!m;
   return `<section class="card rm${all?' rm2':''}" id="roadmap" style="padding-bottom:10px"><div class="ch"><h2>Roadmap sampai sidang</h2><span>${m?'Progres '+esc(m.n)+' per tahap':'Progres tiap mahasiswa per tahap'}</span></div><div class="th"><span></span><span>Tahap</span><span>Kegiatan</span>${all?`<span class="who hd2">${M.map(x=>`<span title="${esc(x.n)}">${esc(x.n[0])}</span>`).join('')}</span>`:'<span>Periode</span>'}<span>Mulai</span><span>Status</span></div>${T.map(t=>{const s=tS(t),active=s[2]==='now'||s[2]==='done';
     const vals=M.map(x=>sv(x,t)),known=vals.filter(v=>v>=0),avgS=known.length?Math.round(known.reduce((q,v)=>q+v,0)/known.length):0;
     const pp=m?Math.max(0,sv(m,t)):(active?avgS:0),rl=s[2]==='done'?'Sudah lewat':s[2]==='now'?'Sedang berjalan':rel(t);
-    const mid=all?`<span class="who${active?'':' fut'}">${M.map((x,j)=>{const v=active?vals[j]:-1;return `<span title="${esc(x.n)}, ${v<0?'belum ada data':v+'%'}" aria-label="${esc(x.n)} ${v<0?'belum ada data':v+' persen'}">${v<0?dot0:ring(v,vc(v),20)}</span>`}).join('')}</span>`:`<span class="d">${t.range}</span>`;
+    const mid=all?`<span class="who${active?'':' fut'}">${M.map((x,j)=>{const v=active?vals[j]:-1;return `<span role="img" title="${esc(x.n)}, ${v<0?'belum ada data':v+'%'}" aria-label="${esc(x.n)} ${v<0?'belum ada data':v+' persen'}">${v<0?dot0:ring(v,vc(v),20)}</span>`}).join('')}</span>`:`<span class="d">${t.range}</span>`;
     const st=all&&active?chip(`${vals.filter(v=>v>=100).length}/${M.length} selesai`,s[2]==='now'?'s-nw':'s-ok'):m&&active?chip(pp+'%',pp>=100?'s-ok':pp>=20?'s-rn':'s-no'):s[0]?chip(s[0],s[1]):t.tentative?chip('Sementara','s-nx'):'';
     return `<div class="rr ${s[2]}">${ring(pp,m&&active?vc(pp):(s[2]?'#4f86c6':'#76736e'))}<span class="k">Tahap ${esc(t.no)}</span><span class="n">${esc(t.name)}<small>${t.range}${!all&&rl&&s[2]!=='now'?', '+rl.toLowerCase():''}</small></span>${mid}<span class="w${s[2]==='now'||rl==='Besok'?' hi':''}">${rl}</span><span>${st}</span></div>`}).join('')}</section>`};
 const src=(m)=>{const R=[...(m&&m.f?[['#6f8fb5,#4a6a90','<path d="M2 4.5A1.5 1.5 0 0 1 3.5 3h2.8l1.4 1.5h4.8A1.5 1.5 0 0 1 14 6v5.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 11.5z"/>',`Folder ${esc(m.n)}`,'Folder Drive pribadi untuk mengumpulkan tugas',m.f,'Buka']]:[]),
@@ -641,7 +642,7 @@ addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey||e.isComposing)
   else if(e.key==='ArrowLeft'||e.key==='ArrowRight'){const a=pn(e.key==='ArrowRight'?1:0);if(a){e.preventDefault();a.click()}}});
 function keysHint(){const f=view.querySelector('footer');if(!f||f.querySelector('.keys'))return;const n=slugs().length;if(!n)return;const d=document.createElement('div');d.className='keys';d.innerHTML=`Pintasan: tekan <kbd>1</kbd> sampai <kbd>${n}</kbd> untuk membuka halaman mahasiswa, <kbd>0</kbd> untuk kembali ke beranda, dan <kbd>←</kbd> <kbd>→</kbd> untuk pindah mahasiswa.`;f.appendChild(d)}
 function afterRender(){keepStageLabelsTogether();live();sortRows(false);keysHint();if(RM)return;party();if(window.__quiet){window.__quiet=false;return}rings();counts()}
-new MutationObserver(afterRender).observe(view,{childList:true});const mt=document.querySelector('.meet');if(mt){const f=mt.cloneNode(true);f.className='fab';f.setAttribute('aria-label','Gabung Google Meet');document.body.appendChild(f);let ly=scrollY;addEventListener('scroll',()=>{const y=scrollY;if(Math.abs(y-ly)<8)return;f.classList.toggle('mini',y>120&&y>ly);ly=y},{passive:true})}if(view.children.length)afterRender();
+new MutationObserver(afterRender).observe(view,{childList:true});const mt=document.querySelector('.meet');if(mt){const f=mt.cloneNode(true);f.className='fab';f.setAttribute('aria-label','Gabung Google Meet');const fw=document.createElement('aside');fw.setAttribute('aria-label','Google Meet');fw.appendChild(f);document.body.appendChild(fw);let ly=scrollY;addEventListener('scroll',()=>{const y=scrollY;if(Math.abs(y-ly)<8)return;f.classList.toggle('mini',y>120&&y>ly);ly=y},{passive:true})}if(view.children.length)afterRender();
 })();
 </script>
 </body></html>

@@ -60,7 +60,7 @@ svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 /* Pembuka: cahaya menyapu dari kanan ke kiri di bawah layar, lalu garis cahaya meluncur dan melengkung di ujung navigasi bar */
 #introbg{position:fixed;inset:0;z-index:98;background:#08090b;pointer-events:none}
 #intro{position:fixed;inset:0;z-index:100;pointer-events:none;overflow:hidden;contain:strict}
-#intro .au{position:absolute;left:0;bottom:-32vh;width:230vw;height:64vh;opacity:0;will-change:transform,opacity;filter:blur(14px)}
+#intro .au{position:absolute;left:0;bottom:calc(min(64vh,80vw) * -.5);width:230vw;height:min(64vh,80vw);opacity:0;will-change:transform,opacity;filter:blur(14px)}
 #intro .au i{position:absolute;top:0;height:100%;mix-blend-mode:plus-lighter}
 #intro canvas{position:absolute;inset:0;width:100%;height:100%}
 #intro canvas.g{filter:blur(7px)}
@@ -83,7 +83,7 @@ html.iv .top{opacity:var(--np);filter:blur(var(--nb));z-index:99}
   const au=o.querySelector('.au'),cvs=o.querySelectorAll('canvas');
   const sm=v=>v<=0?0:v>=1?1:v*v*(3-2*v),cl=v=>v<0?0:v>1?1:v,lerp=(a,b,t)=>a+(b-a)*t,eo=t=>1-Math.pow(1-t,4),es=t=>1-Math.pow(1-t,3);
   // Linimasa dalam milidetik
-  const D0=480,DUR=1500,N0=1150,ND=750,LF=2050,LD=650,R0=1800,RD=950,END=2800;
+  const D0=480,DUR=1700,N0=1250,ND=750,LF=2250,LD=650,R0=1950,RD=950,END=2950;
   let T0=performance.now(),done=false,raf=0,G=null,ih=true;
   const fx=(v,bl)=>{const ev=es(cl(v));return[ev.toFixed(3),(bl*(1-ev)).toFixed(2)+'px',(.99+.01*ev).toFixed(4)]};
   const setv=(o2)=>{for(const k in o2)H.style.setProperty(k,o2[k])};
@@ -98,7 +98,7 @@ html.iv .top{opacity:var(--np);filter:blur(var(--nb));z-index:99}
     const k=[...cvs].map(c=>{c.width=W*dpr;c.height=Hh*dpr;const q=c.getContext('2d');q.scale(dpr,dpr);q.lineCap='round';return q});
     const x=b.left,y=b.top,w=b.width,h=b.height,r=Math.min(parseFloat(getComputedStyle(cap).borderTopLeftRadius)||16,h/2),yb=y+h;
     // Jalur cahaya: tepi bawah navigasi dari kanan ke kiri, melengkung di ujung kiri, lalu tepi atas ke kanan
-    const xs=x+Math.min(w*.72,640),A=xs-(x+r),q=Math.PI*r/2,V=h-2*r,C=w-2*r,c1=A+q+V+q;
+    const xs=x+w-r,A=xs-(x+r),q=Math.PI*r/2,V=h-2*r,C=w-2*r,c1=A+q+V+q;
     const pt=s=>{if(s<=A)return[xs-s,yb];s-=A;if(s<=q){const a=Math.PI/2+s/r;return[x+r+r*Math.cos(a),yb-r+r*Math.sin(a)]}s-=q;
       if(s<=V)return[x,yb-r-s];s-=V;if(s<=q){const a=Math.PI+s/r;return[x+r+r*Math.cos(a),y+r+r*Math.sin(a)]}s-=q;return[x+r+Math.min(s,C),y]};
     const tailL=Math.min(w*.42,360),st=[0,.4,.62,1];

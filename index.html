@@ -60,8 +60,14 @@ svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 /* Pembuka: cahaya menyapu dari kanan ke kiri di bawah layar, lalu garis cahaya meluncur dan melengkung di ujung navigasi bar */
 #introbg{position:fixed;inset:0;z-index:98;background:#08090b;pointer-events:none}
 #intro{position:fixed;inset:0;z-index:100;pointer-events:none;overflow:hidden;contain:strict}
-#intro .au{position:absolute;left:0;bottom:calc(min(64vh,80vw) * -.5);width:230vw;height:min(64vh,80vw);opacity:0;will-change:transform,opacity;isolation:isolate}
-#intro .au i{position:absolute;top:0;height:100%;mix-blend-mode:plus-lighter}
+/* Cahaya bawah: satu pita warna yang bergradasi halus disapu dari kanan ke kiri, dengan pudar ke atas seperti cahaya dari balik tepi layar */
+#intro .au{position:absolute;left:0;right:0;bottom:0;height:clamp(240px,46vh,440px);opacity:0;will-change:opacity;isolation:isolate}
+#intro .am{position:absolute;inset:0;-webkit-mask:radial-gradient(140% 100% at 50% 100%,#000 0%,rgba(0,0,0,.78) 10%,rgba(0,0,0,.5) 24%,rgba(0,0,0,.27) 42%,rgba(0,0,0,.11) 62%,rgba(0,0,0,.03) 80%,transparent 100%);mask:radial-gradient(140% 100% at 50% 100%,#000 0%,rgba(0,0,0,.78) 10%,rgba(0,0,0,.5) 24%,rgba(0,0,0,.27) 42%,rgba(0,0,0,.11) 62%,rgba(0,0,0,.03) 80%,transparent 100%)}
+#intro .am.c{top:62%;-webkit-mask:linear-gradient(to top,#000 0%,rgba(0,0,0,.45) 30%,rgba(0,0,0,.12) 62%,transparent 100%);mask:linear-gradient(to top,#000 0%,rgba(0,0,0,.45) 30%,rgba(0,0,0,.12) 62%,transparent 100%);mix-blend-mode:plus-lighter;opacity:.42}
+#intro .am i{position:absolute;left:0;top:0;bottom:0;will-change:transform;
+  background:linear-gradient(90deg,rgba(126,200,69,0) 0%,rgba(126,200,69,.9) 13%,#7ec845 20%,#f37b67 40%,#8fb6e3 60%,#4f86c6 78%,rgba(79,134,198,.85) 86%,rgba(79,134,198,0) 100%);
+  background:linear-gradient(in oklab 90deg,rgba(126,200,69,0) 0%,rgba(126,200,69,.9) 13%,#7ec845 20%,#f37b67 40%,#8fb6e3 60%,#4f86c6 78%,rgba(79,134,198,.85) 86%,rgba(79,134,198,0) 100%)}
+#intro .am.c i{filter:saturate(.75) brightness(1.45)}
 #intro .gr{position:absolute;inset:0;opacity:.035;background-size:128px;pointer-events:none}
 #intro canvas{position:absolute;left:0;top:0;width:100%;height:100%}
 #intro canvas.g{filter:blur(7px)}
@@ -79,9 +85,9 @@ html.iv .top{opacity:var(--np);z-index:99}
   const H=document.documentElement;H.classList.add('ih','gq');
   const bgEl=document.createElement('div');bgEl.id='introbg';
   const o=document.createElement('div');o.id='intro';o.setAttribute('aria-hidden','true');
-  o.innerHTML='<div class="gr"></div><div class="au"><i style="left:2%;width:76%;top:50%;height:50%;background:linear-gradient(90deg,rgba(126,200,69,0),rgba(126,200,69,.55) 12%,rgba(243,123,103,.55) 34%,rgba(143,182,227,.55) 58%,rgba(79,134,198,.55) 80%,rgba(79,134,198,0));-webkit-mask:linear-gradient(to top,#000,transparent);mask:linear-gradient(to top,#000,transparent)"></i><i style="left:0%;width:36%;background:radial-gradient(closest-side,rgba(255,255,255,.28),rgba(255,255,255,.17) 10%,rgba(255,255,255,.07) 20%,rgba(255,255,255,.02) 30%,rgba(255,255,255,0) 40%),radial-gradient(closest-side,rgba(126,200,69,1),rgba(126,200,69,.86) 9%,rgba(126,200,69,.66) 19%,rgba(126,200,69,.46) 30%,rgba(126,200,69,.29) 42%,rgba(126,200,69,.16) 55%,rgba(126,200,69,.075) 68%,rgba(126,200,69,.028) 81%,rgba(126,200,69,.007) 92%,rgba(126,200,69,0))"></i><i style="left:16%;width:38%;background:radial-gradient(closest-side,rgba(255,255,255,.28),rgba(255,255,255,.17) 10%,rgba(255,255,255,.07) 20%,rgba(255,255,255,.02) 30%,rgba(255,255,255,0) 40%),radial-gradient(closest-side,rgba(243,123,103,1),rgba(243,123,103,.86) 9%,rgba(243,123,103,.66) 19%,rgba(243,123,103,.46) 30%,rgba(243,123,103,.29) 42%,rgba(243,123,103,.16) 55%,rgba(243,123,103,.075) 68%,rgba(243,123,103,.028) 81%,rgba(243,123,103,.007) 92%,rgba(243,123,103,0))"></i><i style="left:34%;width:36%;background:radial-gradient(closest-side,rgba(255,255,255,.28),rgba(255,255,255,.17) 10%,rgba(255,255,255,.07) 20%,rgba(255,255,255,.02) 30%,rgba(255,255,255,0) 40%),radial-gradient(closest-side,rgba(143,182,227,1),rgba(143,182,227,.86) 9%,rgba(143,182,227,.66) 19%,rgba(143,182,227,.46) 30%,rgba(143,182,227,.29) 42%,rgba(143,182,227,.16) 55%,rgba(143,182,227,.075) 68%,rgba(143,182,227,.028) 81%,rgba(143,182,227,.007) 92%,rgba(143,182,227,0))"></i><i style="left:50%;width:38%;background:radial-gradient(closest-side,rgba(255,255,255,.28),rgba(255,255,255,.17) 10%,rgba(255,255,255,.07) 20%,rgba(255,255,255,.02) 30%,rgba(255,255,255,0) 40%),radial-gradient(closest-side,rgba(79,134,198,1),rgba(79,134,198,.86) 9%,rgba(79,134,198,.66) 19%,rgba(79,134,198,.46) 30%,rgba(79,134,198,.29) 42%,rgba(79,134,198,.16) 55%,rgba(79,134,198,.075) 68%,rgba(79,134,198,.028) 81%,rgba(79,134,198,.007) 92%,rgba(79,134,198,0))"></i></div><canvas class="g"></canvas><canvas class="c"></canvas>';
+  o.innerHTML='<div class="gr"></div><div class="au"><div class="am"><i></i></div><div class="am c"><i></i></div></div><canvas class="g"></canvas><canvas class="c"></canvas>';
   document.body.append(bgEl,o);
-  const au=o.querySelector('.au'),cvs=o.querySelectorAll('canvas');
+  const au=o.querySelector('.au'),aui=o.querySelectorAll('.am i'),cvs=o.querySelectorAll('canvas');
   // Butiran halus supaya gradasi cahaya tidak tampak bertingkat
   try{const n=document.createElement('canvas');n.width=n.height=128;const q=n.getContext('2d'),d=q.createImageData(128,128);for(let i=0;i<d.data.length;i+=4){const v=Math.random()*255|0;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}q.putImageData(d,0,0);o.querySelector('.gr').style.backgroundImage=`url(${n.toDataURL()})`}catch(e){}
   // Kurva gerak garis: mulai lembut, lalu melambat panjang (cubic-bezier .38,0,.1,1)
@@ -125,9 +131,10 @@ html.iv .top{opacity:var(--np);z-index:99}
         k[1].strokeStyle=c+a+')';k[1].lineWidth=1.5+a*.7;k[1].beginPath();k[1].moveTo(px,py);k[1].lineTo(nx,ny);k[1].stroke()}
       px=nx;py=ny}};
   // Cahaya bawah: beberapa sumber cahaya berwarna dengan inti terang, disapu dari kanan ke kiri
-  const sweep=t=>{const p=cl(t/2100),e=sm(p)*.55+p*.45,W=innerWidth;
-    const op=p<.25?sm(p/.25):lerp(1,0,sm((p-.38)/.62));
-    au.style.opacity=op.toFixed(3);au.style.transform=`translate3d(${lerp(W*.75,-W*1.5,e).toFixed(1)}px,0,0) scaleY(${lerp(.8,1.05,e).toFixed(3)})`};
+  const sweep=t=>{const W=innerWidth,U=W<700?W:W*.72,SW=U*4.2;if(!au.dataset.w){aui.forEach(i=>i.style.width=SW+'px');au.dataset.w=1}
+    // Tiap warna kira-kira selebar satu layar di HP, jadi yang terlihat selalu satu atau dua warna yang saling melebur
+    const p=cl(t/2200),e=.5*sm(p)+.5*(1-Math.pow(1-p,2)),op=p<.22?sm(p/.22):lerp(1,0,sm((p-.42)/.58));
+    const x=lerp(W*.95,W-SW+U*.35,e);au.style.opacity=op.toFixed(3);aui.forEach(i=>i.style.transform=`translate3d(${x.toFixed(1)}px,0,0)`)};
   const frame=now=>{if(T0===null)T0=now;const t=now-T0;sweep(t);
     if(!G&&document.readyState!=='loading')setup();
     if(G)trail(t);

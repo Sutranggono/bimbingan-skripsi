@@ -230,20 +230,28 @@ html.iv .top{opacity:var(--np);z-index:99}
 .rr .w.hi{color:var(--ink)}
 .rr{display:grid;gap:14px;align-items:center;min-height:60px;padding:0 22px;position:relative;transition:background .15s}
 .rr:hover{background:var(--hov)}
-.rr>svg{position:relative;z-index:1;background:var(--solid);border-radius:50%;box-shadow:0 0 0 4px var(--solid)}
-.rr:not(:last-child)::before{content:"";position:absolute;left:31px;top:40px;bottom:-20px;width:1px;background:var(--line2)}
-.rr.now::before{background:linear-gradient(var(--acc),var(--line2))}
+/* Garis linimasa: tiap baris menggambar potongan di atas dan di bawah lingkarannya sendiri, dengan jarak yang sama di sekeliling lingkaran, jadi garisnya menyambung rapi di semua baris termasuk baris pekan ini */
+.rr{overflow:hidden}
+.rr>.nd{position:relative;z-index:1;display:grid;place-items:center;width:20px;height:20px}
+.rr>.nd::before,.rr>.nd::after{content:"";position:absolute;left:calc(50% - .5px);width:1px;height:600px;background:var(--line2)}
+.rr>.nd::before{bottom:calc(100% + 7px)}.rr>.nd::after{top:calc(100% + 7px)}
+:not(.rr)+.rr>.nd::before,.rr:first-child>.nd::before,.rr:last-child>.nd::after{display:none}
+/* Hindari satu kata yatim di baris terakhir teks yang terbungkus */
+.rr small,.pk small{text-wrap:pretty}
+/* Teks dua baris dibagi seimbang supaya tidak ada satu kata tertinggal sendirian di baris bawah */
+.nm small,.rr .n{text-wrap:balance}.sr small,.sr .d,.sr span{text-wrap:pretty}
+@media(max-width:760px){.rr>.nd{align-self:start;margin-top:2px}}
+.rr.now>.nd::after{background:linear-gradient(var(--acc),var(--line2) 90px)}
 .rr .k{color:var(--faint);font-size:13.5px;white-space:nowrap}
 .rr .n{font-weight:500}
 .rr .n small{display:none;color:var(--mute);font-weight:400;font-size:13px}
 .rr.now{background:rgba(79,134,198,.09)}
-.rr.now>svg{background:transparent;box-shadow:none}
-.rr.now::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 160% at 0% 50%,rgba(31,98,168,.38),transparent 70%);pointer-events:none}
+.rr.now::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(60% 160% at 0% 50%,rgba(31,98,168,.38),transparent 70%);pointer-events:none}
 .rr.now .k{color:var(--ink2)}
 .trk{position:relative;height:8px;border-radius:4px;background:repeating-linear-gradient(90deg,var(--track) 0 calc(10% - 2px),transparent calc(10% - 2px) 10%)}
 .trk i{position:absolute;top:0;bottom:0;border-radius:4px}
 .trk b{position:absolute;top:-6px;bottom:-6px;width:2px;border-radius:1px;background:#f37b67}
-@media(max-width:760px){.rr{grid-template-columns:20px minmax(0,1fr) auto;gap:2px 14px;padding:10px 18px}.rr .k,.rr .d,.rr .w{display:none}.rr .n small{display:block}.rr:not(:last-child)::before{left:27px}}
+@media(max-width:760px){.rr{grid-template-columns:20px minmax(0,1fr) auto;gap:2px 14px;padding:10px 18px}.rr .k,.rr .d,.rr .w{display:none}.rr .n small{display:block}}
 .sr{display:grid;grid-template-columns:36px minmax(0,1fr) minmax(0,1.2fr) 92px;gap:14px;align-items:center;min-height:64px;padding:0 22px;border-bottom:1px solid var(--line);transition:background .15s}
 .sr:last-child{border-bottom:0}
 /* Baris daftar di dalam kartu: sorotan saat disentuh berupa bidang membulat yang sedikit menjorok dari tepi kartu, sejajar dengan lengkung kartu */
@@ -306,7 +314,7 @@ footer{color:var(--faint);font-size:13px;padding:28px 0 56px}
 .pk b{font-size:18px;font-weight:600;letter-spacing:-.02em}
 .pk small{color:var(--mute);font-size:13.5px;display:block;margin-top:2px}
 .pk .ft{display:flex;align-items:center;justify-content:space-between;margin-top:auto}
-.pk .pc2{font-size:22px;font-weight:500;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.pk .pc2{font-size:22px;font-weight:500;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.pc2.wd{font-size:16px;line-height:33px;letter-spacing:-.01em;color:var(--ink2)}
 </style>
 <style>
 .rm2 .th,.rm2 .rr{grid-template-columns:20px 92px minmax(0,1fr) 172px 120px 104px}
@@ -618,7 +626,7 @@ const closed=()=>!end||Date.now()>end;
 const ring=(p,c,z=18)=>{const r=6,C=2*Math.PI*r;
   if(p>=100)return `<svg viewBox="0 0 16 16" width="${z}" height="${z}" aria-hidden="true"><circle cx="8" cy="8" r="7.2" fill="${c}"/><path d="m5 8.2 2 2 4-4.2" fill="none" stroke="#0b0c0d" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   return `<svg viewBox="0 0 16 16" width="${z}" height="${z}" aria-hidden="true">${p>0?`<circle cx="8" cy="8" r="${r}" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="2"/><circle cx="8" cy="8" r="${r}" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-dasharray="${(C*p/100).toFixed(2)} ${C.toFixed(2)}" transform="rotate(-90 8 8)"/>`:`<circle cx="8" cy="8" r="${r}" fill="none" stroke="${c}" stroke-width="2" stroke-dasharray="1.6 2.1"/>`}</svg>`};
-const bigRing=(p,c,lab)=>{const r=54,C=2*Math.PI*r;return `<svg class="bigr" viewBox="0 0 128 128" aria-hidden="true"><circle cx="64" cy="64" r="${r}" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="11"/><circle cx="64" cy="64" r="${r}" fill="none" stroke="${c}" stroke-width="11" stroke-linecap="round" stroke-dasharray="${(C*Math.max(p,1.5)/100).toFixed(2)} ${C.toFixed(2)}" transform="rotate(-90 64 64)"/><text x="64" y="66" text-anchor="middle"${lab?' class="lb2"':''}>${lab||p+'%'}</text><text x="64" y="84" text-anchor="middle" style="font-size:11px;font-weight:500;fill:#8f8c86;letter-spacing:0">rata-rata</text></svg>`};
+const bigRing=(p,c,lab)=>{const r=54,C=2*Math.PI*r;return `<svg class="bigr" viewBox="0 0 128 128" aria-hidden="true"><circle cx="64" cy="64" r="${r}" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="11"/>${p>0?`<circle cx="64" cy="64" r="${r}" fill="none" stroke="${c}" stroke-width="11" stroke-linecap="round" stroke-dasharray="${(C*Math.max(p,1.5)/100).toFixed(2)} ${C.toFixed(2)}" transform="rotate(-90 64 64)"/>`:''}<text x="64" y="66" text-anchor="middle"${lab?' class="lb2"':''}>${lab||p+'%'}</text><text x="64" y="84" text-anchor="middle" style="font-size:11px;font-weight:500;fill:#8f8c86;letter-spacing:0">rata-rata</text></svg>`};
 const chip=(t,c)=>`<span class="st ${c}"><i></i>${t}</span>`;
 const ar='<svg class="i" viewBox="0 0 16 16"><path d="M5 11 11 5M6 5h5v5"/></svg>';
 const IC={ok:'<svg class="i" viewBox="0 0 16 16"><path d="m3.5 8.5 3 3 6-6.5"/></svg>',rn:'<svg class="i" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3.2l2 1.3"/></svg>',no:'<svg class="i" viewBox="0 0 16 16"><path d="M8 4.5v4M8 11v.5"/><circle cx="8" cy="8" r="6"/></svg>',bl:'<svg class="i" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.8v2.4M10.5 1.8v2.4"/></svg>'};
@@ -639,7 +647,7 @@ const roadmap=(m)=>{const all=!m;
     const pp=m?Math.max(0,sv(m,t)):(active?avgS:0),rl=s[2]==='done'?'Sudah lewat':s[2]==='now'?'Sedang berjalan':rel(t);
     const mid=all?`<span class="who${active?'':' fut'}">${M.map((x,j)=>{const v=active?vals[j]:-1;return `<span role="img" title="${esc(x.n)}, ${v<0?'belum ada data':v+'%'}" aria-label="${esc(x.n)} ${v<0?'belum ada data':v+' persen'}">${v<0?dot0:ring(v,vc(v),20)}</span>`}).join('')}</span>`:`<span class="d">${t.range}</span>`;
     const st=all&&active?chip(`${vals.filter(v=>v>=100).length}/${M.length} selesai`,s[2]==='now'?'s-nw':'s-ok'):m&&active?chip(isEst(m.progress[t.no])?'Berjalan':pp+'%',pp>=100?'s-ok':pp>=20?'s-rn':'s-no'):s[0]?chip(s[0],s[1]):t.tentative?chip('Sementara','s-nx'):'';
-    return `<div class="rr ${s[2]}">${ring(pp,m&&active?vc(pp):(s[2]?'#4f86c6':'#76736e'))}<span class="k">Tahap ${esc(t.no)}</span><span class="n">${esc(t.name)}<small>${t.range}${!all&&rl&&s[2]!=='now'?', '+rl.toLowerCase():''}</small></span>${mid}<span class="w${s[2]==='now'||rl==='Besok'?' hi':''}">${rl}</span><span>${st}</span></div>`}).join('')}</section>`};
+    return `<div class="rr ${s[2]}"><span class="nd">${ring(pp,m&&active?vc(pp):(s[2]?'#4f86c6':'#76736e'))}</span><span class="k">Tahap ${esc(t.no)}</span><span class="n">${esc(t.name)}<small>${t.range}${!all&&rl&&s[2]!=='now'?', '+rl.toLowerCase():''}</small></span>${mid}<span class="w${s[2]==='now'||rl==='Besok'?' hi':''}">${rl}</span><span>${st}</span></div>`}).join('')}</section>`};
 const src=(m)=>{const R=[...(m&&m.f?[['#6f8fb5,#4a6a90','<path d="M2 4.5A1.5 1.5 0 0 1 3.5 3h2.8l1.4 1.5h4.8A1.5 1.5 0 0 1 14 6v5.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 11.5z"/>',`Folder ${esc(m.n)}`,'Folder Drive pribadi untuk mengumpulkan tugas',m.f,'Buka']]:[]),
   ['#5a9e2f,#3f7a1e','<rect x="2.5" y="2" width="11" height="12" rx="2"/><path d="M2.5 6h11M6.5 2v12"/>','Aset skripsi','Timeline skripsi dan progres semua mahasiswa',SHEET,'Buka'],
   ['#f37b67,#c9503d','<path d="M2 4.5A1.5 1.5 0 0 1 3.5 3h2.8l1.4 1.5h4.8A1.5 1.5 0 0 1 14 6v5.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 11.5z"/>','Folder bimbingan','Panduan dan kerangka tiap tahap',BIMB,'Buka'],
@@ -671,12 +679,12 @@ function page(m){const s=S(m),pv=M[(m.i+M.length-1)%M.length],nx=M[(m.i+1)%M.len
   const n1=m.p>=100?note('n-gr',IC.ok,`${curLabel} lengkap`,`Semua tugas pekan ini sudah lengkap. Siap dicek di bimbingan ${esc(mt.label.split(',')[0])} ${fri}.`):m.k?note('n-ho',IC.rn,`Kurang ${m.k.n} ${esc(m.k.u)} lagi`,`${esc(m.d)} selesai. Lengkapi sebelum ${end?fmtDay(end):''} pukul 23.59 WIB.`):m.p<20?note('n-rd',IC.no,`${esc(m.first?m.first.c.name:'Tugas pekan ini')} belum mulai`,'Segera mulai dan kabari pembimbing kalau ada kendala.'):note('n-ho',IC.rn,'Masih berjalan',`${m.allEst?esc(m.first?m.first.c.name:'Tugas pekan ini')+' sudah mulai dikerjakan':'Progres pekan ini '+m.p+'%'}. Lengkapi sebelum ${end?fmtDay(end):''} pukul 23.59 WIB.`);
   const n2=nextStage?note('n-bl',IC.bl,`Tahap ${esc(nextStage.no)} dimulai ${rel(nextStage).toLowerCase()||fmtDay(nextStage.a)}`,`${esc(nextStage.name)}, ${nextStage.range}. ${esc(nextStage.note||'Panduan ada di folder bimbingan.')}`,.05):'';
   return `<header class="hd"><div class="crumb"><a href="#mahasiswa">Mahasiswa</a><span>›</span><span style="color:var(--ink2)">${esc(m.n)}</span></div><h1>${esc(m.n)}</h1><p>Progres skripsi ${esc(m.n)} dan tautan yang dibutuhkan pekan ini.</p><nav class="sw glass" aria-label="Pilih mahasiswa">${M.map(x=>`<a href="#${x.h}"${x===m?' class="on" aria-current="page"':''}>${ring(x.p,x.c,16)}${esc(x.n)}</a>`).join('')}</nav></header>
-  <section class="card hero" style="--c:${s[3]}">${bigRing(m.p,m.c,m.allEst?'Berjalan':'')}<div><div class="lb">Pekan ini, ${curLabel.toLowerCase()}</div><div class="two2">${CUR.map((c,j)=>`<div>${ring(m.sp[j],vc(m.sp[j]),18)}<span>Tahap ${esc(c.no)}, ${esc(c.name.toLowerCase())}</span><b>${m.estJ[j]?'Berjalan':m.sp[j]+'%'}</b></div>`).join('')}</div><div class="row">${chip(s[0],s[1])}</div><div class="cdl">Batas ${end?fmtDay(end):''}, 23.59 WIB. Sisa waktu <b id="mel"></b></div>${end&&!closed()?calBtn(calDue(),'Tambah batas ke Kalender'):''}</div><div class="acts">${m.f?`<a class="btn p" href="${esc(m.f)}">Folder Drive ${ar}</a>`:''}<a class="btn" href="${esc(SHEET)}">Aset skripsi ${ar}</a></div></section>
+  <section class="card hero" style="--c:${s[3]}">${bigRing(m.p,m.c,m.allEst?'Berjalan':'')}<div><div class="lb">Pekan ini, ${curLabel.toLowerCase()}</div><div class="two2">${CUR.map((c,j)=>`<div>${ring(m.sp[j],vc(m.sp[j]),18)}<span>Tahap ${esc(c.no)}, ${esc(c.name.toLowerCase())}</span><b>${m.estJ[j]?'':m.sp[j]+'%'}</b></div>`).join('')}</div><div class="row">${chip(s[0],s[1])}</div><div class="cdl">Batas ${end?fmtDay(end):''}, 23.59 WIB. Sisa waktu <b id="mel"></b></div>${end&&!closed()?calBtn(calDue(),'Tambah batas ke Kalender'):''}</div><div class="acts">${m.f?`<a class="btn p" href="${esc(m.f)}">Folder Drive ${ar}</a>`:''}<a class="btn" href="${esc(SHEET)}">Aset skripsi ${ar}</a></div></section>
   <div class="nts${(m.od.length?1:0)+1+(n2?1:0)===2?' two':''}">${m.od.length?note('n-rd',IC.no,'Tunggakan tahap sebelumnya',`${esc(m.odText)}. Selesaikan bersama tugas pekan ini.`):''}${n1}${n2}</div>
   ${trend(m)}${roadmap(m)}${src(m)}
   <nav class="pn" aria-label="Mahasiswa lain"><a href="#${pv.h}"><small>← Sebelumnya</small><b>${esc(pv.n)}</b></a><a href="#${nx.h}"><small>Berikutnya →</small><b>${esc(nx.n)}</b></a></nav>${foot}`}
 
-function students(){return `<header class="hd"><small>${today}</small><h1>Mahasiswa</h1><p>Pilih nama untuk membuka halaman progres dan folder masing-masing.</p></header><div class="pick">${M.map((m,i)=>{const s=S(m);return `<a class="pk" href="#${m.h}" style="--c:${s[3]};animation-delay:${i*.04}s"><div class="tp">${ring(m.p,m.c,28)}<span class="pc2">${m.allEst?'Berjalan':m.p+'%'}</span></div><div><b>${esc(m.n)}</b><small>${esc(m.d)}</small></div><div class="ft">${chip(s[0],s[1])}</div></a>`}).join('')}</div>${foot}`}
+function students(){return `<header class="hd"><small>${today}</small><h1>Mahasiswa</h1><p>Pilih nama untuk membuka halaman progres dan folder masing-masing.</p></header><div class="pick">${M.map((m,i)=>{const s=S(m);return `<a class="pk" href="#${m.h}" style="--c:${s[3]};animation-delay:${i*.04}s"><div class="tp">${ring(m.p,m.c,28)}<span class="pc2${m.allEst?' wd':''}">${m.allEst?'Berjalan':m.p+'%'}</span></div><div><b>${esc(m.n)}</b><small>${esc(m.d)}</small></div><div class="ft">${chip(s[0],s[1])}</div></a>`}).join('')}</div>${foot}`}
 
 // ===== Navigasi =====
 // Di Apps Script, halaman berjalan di dalam iframe: hash dibaca lewat google.script.url dan ditulis lewat google.script.history.

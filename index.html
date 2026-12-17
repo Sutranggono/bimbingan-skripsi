@@ -248,8 +248,10 @@ html.iv .top{opacity:var(--np);z-index:99}
 .sr:last-child{border-bottom:0}
 /* Baris daftar di dalam kartu: sorotan saat disentuh berupa bidang membulat yang sedikit menjorok dari tepi kartu, sejajar dengan lengkung kartu */
 .card>.sr,.card>.pr,.card>.rr{margin-inline:6px;border-radius:10px}
-.card>.sr,.card>.pr{border-bottom:0;background:linear-gradient(var(--line),var(--line)) no-repeat 16px 100%/calc(100% - 32px) 1px}
-.card>.sr:last-child,.card>.pr:last-child,.card>.sr:has(+.sr:hover),.card>.pr:has(+.pr:hover){background-image:none}
+.card>.sr,.card>.pr{position:relative;border-bottom:0;transition:background .2s ease}
+.card>.sr::before,.card>.pr::before{content:"";position:absolute;left:16px;right:16px;bottom:0;height:1px;background:var(--line);pointer-events:none;transition:opacity .2s ease}
+.card>.sr:last-child::before,.card>.pr:last-child::before{display:none}
+.card>.sr:hover::before,.card>.pr:hover::before,.card>.sr:has(+.sr:hover)::before,.card>.pr:has(+.pr:hover)::before{opacity:0}
 .card>.sr:hover,.card>.pr:hover,.card>.rr:hover,.card>.sr:active,.card>.pr:active,.card>.rr:active{background:var(--hov)}
 .sr:hover{background:var(--hov)}
 .sr .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}

@@ -1,5 +1,5 @@
 // Menyimpan salinan halaman supaya aplikasi di layar utama tetap terbuka cepat. Selalu mengambil versi terbaru dulu.
-const C = 'bimbingan-v1';
+const C = 'bimbingan-v3';
 self.addEventListener('install', e => {
   self.skipWaiting();
   e.waitUntil(caches.open(C).then(c => c.addAll(['./', './icon-192.png', './icon-512.png'])));

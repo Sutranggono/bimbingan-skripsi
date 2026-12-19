@@ -77,6 +77,7 @@ html.ih body>*:not(#intro):not(#introbg){opacity:0}
 html.gq .knob{transition:none!important}html.gq .nt>.lg::before,html.gq .nt>.lr::before{animation-play-state:paused}
 html.iv .top{opacity:var(--np);z-index:99}
 </style>
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('skw')</script>
 <script>
 // Ditampilkan sekali per sesi, saat dasbor pertama kali dibuka. Ketuk, klik, atau tekan tombol apa saja untuk melewati.
 (function(){let pre=false;try{pre=!!sessionStorage.getItem('dasbor:data')||!!sessionStorage.getItem('dasbor:intro')}catch(e){}
@@ -151,8 +152,8 @@ html.iv .top{opacity:var(--np);z-index:99}
 .cap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;height:56px;padding:0 10px;border-radius:16px}
 .logo{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px;letter-spacing:-.02em;white-space:nowrap;padding-right:6px;flex:none}
 .logo svg{flex:none;transform:translateY(-2px)}
-/* Tulisan merek: kata Skripsi bergradasi empat warna identitas */
-.logo{padding-left:6px}.logo b{font-weight:600;font-size:15px;letter-spacing:-.02em}.logo .sk{background:linear-gradient(90deg,#4f86c6,#8fb6e3 38%,#f37b67 70%,#7ec845);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* Tulisan merek: kata Skripsi mulai putih, lalu tersapu cahaya menjadi gradasi empat warna yang mengalir pelan */
+.logo{padding-left:6px}.logo b{font-weight:600;font-size:15px;letter-spacing:-.02em}.logo .sk{background:linear-gradient(90deg,transparent 46%,#fff 52%,#f0ede5 60%) 0 0/300% 100% no-repeat,linear-gradient(90deg,#4f86c6,#8fb6e3 25%,#f37b67 50%,#7ec845 75%,#4f86c6) 0 0/200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}html.skw .logo:not(.lit) .sk{background-position:100% 0,0 0}.logo.lit .sk{animation:skw 1.4s cubic-bezier(.45,0,.2,1) both,skf 9s ease-in-out 1.4s infinite alternate}@keyframes skw{from{background-position:100% 0,0 0}to{background-position:0 0,0 0}}@keyframes skf{from{background-position:0 0,0 0}to{background-position:0 0,100% 0}}
 .logo i svg{width:18px;height:18px;stroke:#fff}
 .seg{position:relative;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;padding:4px;max-width:100%}
 .logo{justify-self:start}.meet{justify-self:end;display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:6px;font-weight:500;font-size:14px;white-space:nowrap;flex:none;color:#08090b;background:#f0ede5;transition:background .15s}
@@ -830,5 +831,12 @@ function keysHint(){const f=view.querySelector('footer');if(!f||f.querySelector(
 function afterRender(){keepStageLabelsTogether();live();sortRows(false);keysHint();if(RM)return;party();if(window.__quiet){window.__quiet=false;return}rings();counts()}
 new MutationObserver(afterRender).observe(view,{childList:true});const mt=document.querySelector('.meet');if(mt){const f=mt.cloneNode(true);f.className='fab';f.setAttribute('aria-label','Gabung Google Meet');const fw=document.createElement('aside');fw.setAttribute('aria-label','Google Meet');fw.appendChild(f);document.body.appendChild(fw);let ly=scrollY;addEventListener('scroll',()=>{const y=scrollY;if(Math.abs(y-ly)<8)return;f.classList.toggle('mini',y>120&&y>ly);ly=y},{passive:true})}if(view.children.length)afterRender();
 })();
+</script>
+<script>
+// Kata Skripsi di logo tersapu cahaya: menunggu navigasi tampil setelah pembuka, atau sesaat setelah halaman dimuat kalau pembuka tidak diputar
+(function(){const H=document.documentElement,lg=document.querySelector('.logo');if(!lg||!H.classList.contains('skw'))return;
+  const go=d=>{const run=()=>setTimeout(()=>lg.classList.add('lit'),d);if(document.hidden)document.addEventListener('visibilitychange',function f(){if(!document.hidden){document.removeEventListener('visibilitychange',f);run()}});else run()};
+  if(H.classList.contains('ih')){const mo=new MutationObserver(()=>{if(!H.classList.contains('ih')){mo.disconnect();go(380)}});mo.observe(H,{attributes:true,attributeFilter:['class']})}
+  else go(250)})();
 </script>
 </body></html>

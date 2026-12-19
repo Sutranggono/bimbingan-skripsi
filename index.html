@@ -325,7 +325,7 @@ footer{color:var(--faint);font-size:13px;padding:28px 0 56px}
 .who{display:grid;grid-template-columns:repeat(5,28px);gap:6px;align-items:center}
 .who span{display:grid;place-items:center;height:28px}
 .who.hd2 span{height:auto;font-size:12.5px;color:var(--mute);font-weight:500}
-.who svg{transition:transform .2s}.who.pre svg{opacity:0}
+.who svg{transition:transform .2s}svg.rg.pre,svg.bigr.pre{opacity:0}
 .who span:hover svg{transform:scale(1.18)}
 @media(max-width:760px){.rm2 .rr{grid-template-columns:20px minmax(0,1fr) auto}.rm2 .rr .who{display:grid;grid-column:2/-1;grid-row:3;margin-top:6px;grid-template-columns:repeat(5,24px);gap:8px}.rm2 .rr .who.fut{display:none}}
 </style>
@@ -627,8 +627,8 @@ const closed=()=>!end||Date.now()>end;
 
 // ===== Komponen =====
 const ring=(p,c,z=18)=>{const r=6,C=2*Math.PI*r;
-  if(p>=100)return `<svg viewBox="0 0 16 16" width="${z}" height="${z}" aria-hidden="true"><circle cx="8" cy="8" r="7.2" fill="${c}"/><path d="m5 8.2 2 2 4-4.2" fill="none" stroke="#0b0c0d" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-  return `<svg viewBox="0 0 16 16" width="${z}" height="${z}" aria-hidden="true">${p>0?`<circle cx="8" cy="8" r="${r}" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="2"/><circle cx="8" cy="8" r="${r}" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-dasharray="${(C*p/100).toFixed(2)} ${C.toFixed(2)}" transform="rotate(-90 8 8)"/>`:`<circle cx="8" cy="8" r="${r}" fill="none" stroke="${c}" stroke-width="2" stroke-dasharray="1.6 2.1"/>`}</svg>`};
+  if(p>=100)return `<svg class="rg" viewBox="0 0 16 16" width="${z}" height="${z}" aria-hidden="true"><circle cx="8" cy="8" r="7.2" fill="${c}"/><path d="m5 8.2 2 2 4-4.2" fill="none" stroke="#0b0c0d" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  return `<svg class="rg" viewBox="0 0 16 16" width="${z}" height="${z}" aria-hidden="true">${p>0?`<circle cx="8" cy="8" r="${r}" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="2"/><circle cx="8" cy="8" r="${r}" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-dasharray="${(C*p/100).toFixed(2)} ${C.toFixed(2)}" transform="rotate(-90 8 8)"/>`:`<circle cx="8" cy="8" r="${r}" fill="none" stroke="${c}" stroke-width="2" stroke-dasharray="1.6 2.1"/>`}</svg>`};
 const bigRing=(p,c,lab)=>{const r=54,C=2*Math.PI*r;return `<svg class="bigr" viewBox="0 0 128 128" aria-hidden="true"><circle cx="64" cy="64" r="${r}" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="11"/>${p>0?`<circle cx="64" cy="64" r="${r}" fill="none" stroke="${c}" stroke-width="11" stroke-linecap="round" stroke-dasharray="${(C*Math.max(p,1.5)/100).toFixed(2)} ${C.toFixed(2)}" transform="rotate(-90 64 64)"/>`:''}<text x="64" y="66" text-anchor="middle"${lab?' class="lb2"':''}>${lab||p+'%'}</text><text x="64" y="84" text-anchor="middle" style="font-size:11px;font-weight:500;fill:#8f8c86;letter-spacing:0">rata-rata</text></svg>`};
 const chip=(t,c)=>`<span class="st ${c}"><i></i>${t}</span>`;
 const ar='<svg class="i" viewBox="0 0 16 16"><path d="M5 11 11 5M6 5h5v5"/></svg>';
@@ -730,21 +730,26 @@ function renderRoute(){const h=decodeURIComponent(HASH).toLowerCase(),m=M.find(x
   else{if(cur!=='o'){cur='o';E('view').innerHTML=overview();document.title='Dasbor Bimbingan Skripsi'}
     const el=h&&document.getElementById(h);if(el)el.scrollIntoView({behavior:'smooth'});else scrollTo({top:0,behavior:'smooth'});spy()}
   externals();tick();popWho()}
-// Ikon progres mahasiswa di roadmap digambar pelan saat pertama terlihat: ceklis tergambar, lingkaran terisi sampai nilainya
-const RM=matchMedia('(prefers-reduced-motion: reduce)');let whoIO=null;
+// Semua lingkaran progres memakai efek muncul yang sama: ceklis tergambar, lingkaran terisi sampai nilainya, lingkaran putus-putus berputar masuk
+const RM=matchMedia('(prefers-reduced-motion: reduce)');let rgIO=null;
+const RG_ROW='.rr,.sr,.pr,.pk,.sw a,.who,.hero,.strip>div';
 function popWho(){if(RM.matches||!('IntersectionObserver' in window)||!Element.prototype.animate)return;
-  const ws=[...document.querySelectorAll('.rr .who:not(.fut)')].filter(w=>!w.dataset.a);if(!ws.length)return;
-  whoIO=whoIO||new IntersectionObserver(es=>{let k=0;for(const e of es){if(!e.isIntersecting)continue;whoIO.unobserve(e.target);playWho(e.target,k++)}},{threshold:.6});
-  ws.forEach(w=>{w.dataset.a=1;w.classList.add('pre');whoIO.observe(w)})}
-function playWho(w,k){if(document.documentElement.classList.contains('iv')){setTimeout(()=>playWho(w,k),150);return}
-  w.classList.remove('pre');const ez='cubic-bezier(.2,.8,.2,1)';
-  w.querySelectorAll('span>svg').forEach((g,j)=>{const d=k*110+j*55,c=g.querySelectorAll('circle'),pa=g.querySelector('path');
-    if(pa){g.animate([{transform:'scale(.35)',opacity:0},{transform:'scale(1.1)',opacity:1,offset:.6},{transform:'scale(1)',opacity:1}],{duration:520,delay:d,easing:ez,fill:'backwards'});
-      pa.setAttribute('pathLength','1');pa.animate([{strokeDasharray:'1 1',strokeDashoffset:1},{strokeDasharray:'1 1',strokeDashoffset:0}],{duration:380,delay:d+240,easing:'ease-out',fill:'backwards'})}
-    else if(c.length===2){const t=c[1].getAttribute('stroke-dasharray'),C=t.split(' ')[1];
-      g.animate([{opacity:0},{opacity:1}],{duration:260,delay:d,fill:'backwards'});
-      c[1].animate([{strokeDasharray:'0 '+C},{strokeDasharray:t}],{duration:760,delay:d+60,easing:'cubic-bezier(.3,.7,.2,1)',fill:'backwards'})}
-    else g.animate([{opacity:0,transform:'rotate(-120deg) scale(.8)'},{opacity:1,transform:'none'}],{duration:640,delay:d,easing:ez,fill:'backwards'})})}
+  const gs=new Set();document.querySelectorAll('#view svg.rg:not([data-a]),#view svg.bigr:not([data-a])').forEach(g=>{g.dataset.a=1;g.classList.add('pre');gs.add(g.closest('section,.pick,.sw,.nts')||g.parentElement)});
+  if(!gs.size)return;
+  rgIO=rgIO||new IntersectionObserver(es=>{for(const e of es){if(!e.isIntersecting)continue;rgIO.unobserve(e.target);playRings(e.target)}},{rootMargin:'0px 0px -10% 0px'});
+  gs.forEach(g=>rgIO.observe(g))}
+function playRings(box){if(document.documentElement.classList.contains('iv')){setTimeout(()=>playRings(box),150);return}
+  const ez='cubic-bezier(.22,1,.36,1)';let row=null,r=-1,c=0;
+  box.querySelectorAll('svg.rg.pre,svg.bigr.pre').forEach(g=>{const rw=g.closest(RG_ROW)||g.parentElement;if(rw!==row){row=rw;r++;c=0}else c++;
+    const d=Math.min(r*70+c*40,1100),ci=g.querySelectorAll('circle'),pa=g.querySelector('path');g.classList.remove('pre');
+    if(g.classList.contains('bigr')){g.animate([{opacity:0},{opacity:1}],{duration:400,delay:d,easing:ez,fill:'backwards'});
+      if(ci[1]){const t=ci[1].getAttribute('stroke-dasharray');ci[1].animate([{strokeDasharray:'0 '+t.split(' ')[1]},{strokeDasharray:t}],{duration:1100,delay:d+100,easing:ez,fill:'backwards'})}}
+    else if(pa){g.animate([{transform:'scale(.6)',opacity:0},{transform:'scale(1)',opacity:1}],{duration:600,delay:d,easing:ez,fill:'backwards'});
+      pa.setAttribute('pathLength','1');pa.animate([{strokeDasharray:'1 1',strokeDashoffset:1},{strokeDasharray:'1 1',strokeDashoffset:0}],{duration:480,delay:d+220,easing:ez,fill:'backwards'})}
+    else if(ci.length===2){const t=ci[1].getAttribute('stroke-dasharray');
+      g.animate([{opacity:0},{opacity:1}],{duration:360,delay:d,easing:ez,fill:'backwards'});
+      ci[1].animate([{strokeDasharray:'0 '+t.split(' ')[1]},{strokeDasharray:t}],{duration:900,delay:d+80,easing:ez,fill:'backwards'})}
+    else g.animate([{opacity:0,transform:'rotate(-90deg)'},{opacity:1,transform:'rotate(0deg)'}],{duration:800,delay:d,easing:ez,fill:'backwards'})})}
 function go(h){HASH=h;if(GS)google.script.history.push({h},null,h);else history.pushState(null,'',h?'#'+h:location.pathname+location.search);route()}
 function spy(){if(cur!=='o')return;let k='';for(const id of ['roadmap','sumber']){const el=E(id);if(el&&el.getBoundingClientRect().top<innerHeight*.45)k=id}mark(k)}
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();go(a.getAttribute('href').slice(1))});

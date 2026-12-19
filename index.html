@@ -325,7 +325,7 @@ footer{color:var(--faint);font-size:13px;padding:28px 0 56px}
 .who{display:grid;grid-template-columns:repeat(5,28px);gap:6px;align-items:center}
 .who span{display:grid;place-items:center;height:28px}
 .who.hd2 span{height:auto;font-size:12.5px;color:var(--mute);font-weight:500}
-.who svg{transition:transform .2s}
+.who svg{transition:transform .2s}.who.pre svg{opacity:0}
 .who span:hover svg{transform:scale(1.18)}
 @media(max-width:760px){.rm2 .rr{grid-template-columns:20px minmax(0,1fr) auto}.rm2 .rr .who{display:grid;grid-column:2/-1;grid-row:3;margin-top:6px;grid-template-columns:repeat(5,24px);gap:8px}.rm2 .rr .who.fut{display:none}}
 </style>
@@ -729,7 +729,22 @@ function renderRoute(){const h=decodeURIComponent(HASH).toLowerCase(),m=M.find(x
   else if(h==='mahasiswa'){cur='s';E('view').innerHTML=students();document.title='Mahasiswa – Bimbingan Skripsi';mark('mahasiswa');scrollTo({top:0})}
   else{if(cur!=='o'){cur='o';E('view').innerHTML=overview();document.title='Dasbor Bimbingan Skripsi'}
     const el=h&&document.getElementById(h);if(el)el.scrollIntoView({behavior:'smooth'});else scrollTo({top:0,behavior:'smooth'});spy()}
-  externals();tick()}
+  externals();tick();popWho()}
+// Ikon progres mahasiswa di roadmap digambar pelan saat pertama terlihat: ceklis tergambar, lingkaran terisi sampai nilainya
+const RM=matchMedia('(prefers-reduced-motion: reduce)');let whoIO=null;
+function popWho(){if(RM.matches||!('IntersectionObserver' in window)||!Element.prototype.animate)return;
+  const ws=[...document.querySelectorAll('.rr .who:not(.fut)')].filter(w=>!w.dataset.a);if(!ws.length)return;
+  whoIO=whoIO||new IntersectionObserver(es=>{let k=0;for(const e of es){if(!e.isIntersecting)continue;whoIO.unobserve(e.target);playWho(e.target,k++)}},{threshold:.6});
+  ws.forEach(w=>{w.dataset.a=1;w.classList.add('pre');whoIO.observe(w)})}
+function playWho(w,k){if(document.documentElement.classList.contains('iv')){setTimeout(()=>playWho(w,k),150);return}
+  w.classList.remove('pre');const ez='cubic-bezier(.2,.8,.2,1)';
+  w.querySelectorAll('span>svg').forEach((g,j)=>{const d=k*110+j*55,c=g.querySelectorAll('circle'),pa=g.querySelector('path');
+    if(pa){g.animate([{transform:'scale(.35)',opacity:0},{transform:'scale(1.1)',opacity:1,offset:.6},{transform:'scale(1)',opacity:1}],{duration:520,delay:d,easing:ez,fill:'backwards'});
+      pa.setAttribute('pathLength','1');pa.animate([{strokeDasharray:'1 1',strokeDashoffset:1},{strokeDasharray:'1 1',strokeDashoffset:0}],{duration:380,delay:d+240,easing:'ease-out',fill:'backwards'})}
+    else if(c.length===2){const t=c[1].getAttribute('stroke-dasharray'),C=t.split(' ')[1];
+      g.animate([{opacity:0},{opacity:1}],{duration:260,delay:d,fill:'backwards'});
+      c[1].animate([{strokeDasharray:'0 '+C},{strokeDasharray:t}],{duration:760,delay:d+60,easing:'cubic-bezier(.3,.7,.2,1)',fill:'backwards'})}
+    else g.animate([{opacity:0,transform:'rotate(-120deg) scale(.8)'},{opacity:1,transform:'none'}],{duration:640,delay:d,easing:ez,fill:'backwards'})})}
 function go(h){HASH=h;if(GS)google.script.history.push({h},null,h);else history.pushState(null,'',h?'#'+h:location.pathname+location.search);route()}
 function spy(){if(cur!=='o')return;let k='';for(const id of ['roadmap','sumber']){const el=E(id);if(el&&el.getBoundingClientRect().top<innerHeight*.45)k=id}mark(k)}
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();go(a.getAttribute('href').slice(1))});

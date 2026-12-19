@@ -152,8 +152,8 @@ html.iv .top{opacity:var(--np);z-index:99}
 .cap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;height:56px;padding:0 10px;border-radius:16px}
 .logo{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px;letter-spacing:-.02em;white-space:nowrap;padding-right:6px;flex:none}
 .logo svg{flex:none;transform:translateY(-2px)}
-/* Tulisan merek: kata Skripsi mulai putih, tersapu cahaya menjadi gradasi hijau, biru, dan biru muda seperti ikon tiga tabung, lalu diam; saat diarahkan kursor, kilau tipis melintas */
-.logo b{font-weight:600;font-size:15px;letter-spacing:-.02em}.logo .sk{background:linear-gradient(100deg,transparent 42%,rgba(255,255,255,.9) 50%,transparent 58%) 100% 0/300% 100% no-repeat,linear-gradient(90deg,transparent 46%,#fff 52%,#f0ede5 60%) 0 0/300% 100% no-repeat,linear-gradient(90deg,#7ec845,#4f86c6 55%,#8fb6e3);-webkit-background-clip:text;background-clip:text;color:transparent}html.skw .logo:not(.lit) .sk{background-position:100% 0,100% 0,0 0}.logo.lit .sk{animation:skw 1.4s cubic-bezier(.45,0,.2,1) both}.logo.lit:hover .sk,.logo.lit:focus-visible .sk{animation:skw 1.4s cubic-bezier(.45,0,.2,1) both,skg .9s cubic-bezier(.4,0,.2,1)}@keyframes skw{from{background-position:100% 0,100% 0,0 0}to{background-position:100% 0,0 0,0 0}}@keyframes skg{from{background-position:100% 0,0 0,0 0}to{background-position:0 0,0 0,0 0}}
+/* Logo: ikon tiga tabung; saat dasbor dibuka, air di tiap tabung naik bergantian */
+.logo .mk{display:block;width:36px;height:36px;transform:none}.logo .tf{transform-box:fill-box;transform-origin:50% 100%}html.skw .logo:not(.lit) .tf{transform:scaleY(0)}.logo.lit .tf{animation:tfu .9s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--i)*120ms)}@keyframes tfu{from{transform:scaleY(0)}}.logo:hover .mk>rect:first-child{stroke-opacity:.28}
 .logo i svg{width:18px;height:18px;stroke:#fff}
 .seg{position:relative;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;padding:4px;max-width:100%}
 .logo{justify-self:start}.meet{justify-self:end;display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:6px;font-weight:500;font-size:14px;white-space:nowrap;flex:none;color:#08090b;background:#f0ede5;transition:background .15s}
@@ -167,7 +167,7 @@ html.iv .top{opacity:var(--np);z-index:99}
 @media(max-width:760px){.logo b{display:none}.logo{padding-right:0}.meet span{display:none}.meet{width:36px;padding:0;justify-content:center}.cap{grid-template-columns:auto minmax(0,1fr) auto;gap:4px}.seg{justify-self:center}.seg a{padding:0 10px;font-size:13.5px}.logo,.meet{display:none}.cap{grid-template-columns:minmax(0,1fr);padding:0 4px}.seg{width:100%;justify-content:space-between}}
 </style>
 <div class="top"><div class="wrap"><nav class="cap glass" aria-label="Menu">
-<a class="logo" href="#" data-go="" aria-label="Bimbingan Skripsi, ke beranda"><b>Bimbingan <span class="sk">Skripsi</span></b></a>
+<a class="logo" href="#" data-go="" aria-label="Dasbor Bimbingan Skripsi, ke beranda"><svg class="mk" viewBox="0 0 32 32" aria-hidden="true"><rect x=".5" y=".5" width="31" height="31" rx="8" fill="#15161a" stroke="#fff" stroke-opacity=".14"/><rect x="7" y="6" width="5" height="20" rx="2.5" fill="#fff" fill-opacity=".09"/><rect class="tf" style="--i:0" x="7" y="6.0" width="5" height="20.0" rx="2.5" fill="#7ec845"/><rect x="13.5" y="6" width="5" height="20" rx="2.5" fill="#fff" fill-opacity=".09"/><rect class="tf" style="--i:1" x="13.5" y="13.6" width="5" height="12.4" rx="2.5" fill="#4f86c6"/><rect x="20" y="6" width="5" height="20" rx="2.5" fill="#fff" fill-opacity=".09"/><rect class="tf" style="--i:2" x="20" y="19.6" width="5" height="6.4" rx="2.5" fill="#8fb6e3"/></svg></a>
 <div class="seg" id="seg"><span class="knob" id="knob"></span><a href="#" data-nav="">Beranda</a><a href="#mahasiswa" data-nav="mahasiswa">Mahasiswa</a><a href="#roadmap" data-nav="roadmap">Roadmap</a><a href="#sumber" data-nav="sumber">Sumber</a></div>
 <a class="meet" href="https://meet.google.com/ibk-kosp-dnr"><svg class="i" viewBox="0 0 16 16"><rect x="1.5" y="4" width="9" height="8" rx="1.5"/><path d="m10.5 7 4-2.5v7l-4-2.5"/></svg><span>Gabung Meet</span></a>
 </nav></div></div>
@@ -833,7 +833,7 @@ new MutationObserver(afterRender).observe(view,{childList:true});const mt=docume
 })();
 </script>
 <script>
-// Kata Skripsi di logo tersapu cahaya: menunggu navigasi tampil setelah pembuka, atau sesaat setelah halaman dimuat kalau pembuka tidak diputar
+// Air di ikon logo naik saat dasbor dibuka: menunggu navigasi tampil setelah pembuka, atau sesaat setelah halaman dimuat kalau pembuka tidak diputar
 (function(){const H=document.documentElement,lg=document.querySelector('.logo');if(!lg||!H.classList.contains('skw'))return;
   const go=d=>{const run=()=>setTimeout(()=>lg.classList.add('lit'),d);if(document.hidden)document.addEventListener('visibilitychange',function f(){if(!document.hidden){document.removeEventListener('visibilitychange',f);run()}});else run()};
   if(H.classList.contains('ih')){const mo=new MutationObserver(()=>{if(!H.classList.contains('ih')){mo.disconnect();go(380)}});mo.observe(H,{attributes:true,attributeFilter:['class']})}

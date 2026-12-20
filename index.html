@@ -575,7 +575,7 @@ html{-webkit-tap-highlight-color:transparent}a,button{touch-action:manipulation}
 .hero .acts{grid-column:1/-1}
 }
 /* Nama di dalam kalimat diberi area ketuk lebih tinggi tanpa mengubah jarak baris */
-.snc a,.prep a:not(.btn),.nt p a,.nt .tx a,.pr .nm a{padding:8px 0;margin:-8px 0;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.snc a,.prep a:not(.btn),.nt p a,.nt .tx a,.pr .nm a,.rq p a{padding:8px 0;margin:-8px 0;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 @media(max-width:760px){.sr .ic{grid-row:1/3;align-self:start;margin-top:2px}.sr b{align-self:end}.sr .d{align-self:start}}
 
 /* Jarak di kartu pekan ini dibuat seragam: judul 6px, status 10px, batas waktu 16px, lalu tiap baris berikutnya 12px */
@@ -626,6 +626,68 @@ html{-webkit-tap-highlight-color:transparent}a,button{touch-action:manipulation}
 /* Tabung target bersama digerakkan lewat skrip supaya mulai dan berhentinya melayang selalu halus */
 .gt .bt{will-change:transform}
 
+
+/* Alur pemeriksaan */
+.s-rv{background:rgba(232,165,72,.15);color:#f0c27e}
+.rq{padding:16px 22px 8px}
+.rq+.rq{border-top:1px solid var(--line)}
+.rq h3{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 6px;font-size:13.5px;font-weight:600}
+.rq h3 span{color:var(--faint);font-weight:500;font-variant-numeric:tabular-nums}
+.q-ok h3{color:#a9dd85}.q-rv h3{color:#f0c27e}.q-rn h3{color:#c6d3e3}.q-no h3{color:#f7a596}
+.rq p{margin:0 0 8px;color:var(--mute);font-size:14px;line-height:1.5}
+.rqr{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:14px;align-items:baseline;min-height:44px;box-sizing:border-box;padding:11px 16px;margin:0 -16px;border-radius:10px;color:inherit;text-decoration:none;transition:background .15s}
+.rqr:hover{background:rgba(255,255,255,.035)}
+.rqr:focus-visible{outline:2px solid #8fb6e3;outline-offset:-2px}
+.rqr b{font-weight:600;color:var(--ink)}
+.rqr span{color:var(--mute);font-size:14px;min-width:0}
+.rqr em{font-style:normal;color:var(--faint);font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rvw .tkf{padding-top:12px}
+.tk .fin{display:none}
+.tk.selesai .fin{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;margin:14px 22px 0;padding:14px 16px;border-radius:12px;background:rgba(126,200,69,.10);box-shadow:inset 0 0 0 1px rgba(126,200,69,.28);animation:finIn .5s cubic-bezier(.22,1,.36,1) .15s both}
+.fin .fi{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#7ec845}
+.fin .fi svg{width:16px;height:16px;fill:none;stroke:#0d1a06;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.fin b{display:block;font-weight:600;color:#c9ecb0;font-size:14.5px}
+.fin div>span{display:block;color:var(--mute);font-size:13.5px;line-height:1.45;margin-top:2px}
+.fin .btn{min-height:36px}
+@keyframes finIn{from{opacity:0;transform:translateY(-6px)}}
+.tk .lw{display:grid;grid-template-rows:1fr;transition:grid-template-rows .55s cubic-bezier(.22,1,.36,1)}
+.tk .lw>div{overflow:hidden;min-height:0}
+.tk.selesai:not(.buka) .lw{grid-template-rows:0fr}
+.tk.selesai:not(.buka) .lw li{visibility:hidden;transition:visibility 0s .55s}
+.ars{border-top:1px solid var(--line)}
+.ars summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;box-sizing:border-box;padding:14px 22px;cursor:pointer;color:var(--ink2);font-size:13.5px;font-weight:600}
+.ars summary::-webkit-details-marker{display:none}
+.ars summary em{margin-left:auto;font-style:normal;font-weight:500;color:var(--faint)}
+.ars summary::after{content:"";width:7px;height:7px;border-right:1.6px solid var(--faint);border-bottom:1.6px solid var(--faint);transform:rotate(45deg) translateY(-2px);transition:transform .2s}
+.ars[open] summary::after{transform:rotate(-135deg) translateY(-1px)}
+.ars summary:focus-visible{outline:2px solid #8fb6e3;outline-offset:-2px;border-radius:10px}
+.ao{padding:0 22px 16px}
+.ao h3{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 8px;font-size:13.5px;font-weight:600;color:var(--ink2)}
+.ao h3 span{font-weight:500;color:var(--faint);font-size:13px}
+.ao ul{list-style:none;margin:0;padding:0}
+.ao li{position:relative;padding:4px 0 4px 26px;color:var(--mute);font-size:14px;line-height:1.5}
+.ao li::before{content:"";position:absolute;left:2px;top:8px;width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.25)}
+.ao li.dn::before{background:#7ec845 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 8.4 2.6 2.6 5.4-5.8' fill='none' stroke='%230d1a06' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat;box-shadow:none}
+@media(max-width:760px){
+.rq{padding:14px 18px 6px}
+.rqr{grid-template-columns:minmax(0,1fr) auto;row-gap:2px;padding:10px 12px;margin:0 -12px}
+.rqr span{grid-column:1/-1;grid-row:2}
+.tk.selesai .fin{margin:12px 18px 0;grid-template-columns:auto minmax(0,1fr)}
+.fin .btn{grid-column:1/-1;justify-self:start}
+.ars summary{padding:14px 18px}
+.ao{padding:0 18px 14px}
+}
+@media(prefers-reduced-motion:reduce){.tk .lw{transition:none}.tk.selesai .fin{animation:none}}
+.tk.selesai .tkf span:empty{display:none}.tk.selesai .tkf:not(:has(.btn)){display:none}.tk.selesai .tkf{justify-content:flex-end;padding-top:14px}
+
+/* Kartu Pemeriksaan: jarak teks ke garis pemisah sama dengan garis ke judul kelompok berikutnya, 16px di layar lebar dan 14px di HP */
+.rq{padding:16px 22px 5px}
+.rq p{margin:0 0 11px}
+.rvw .tkf{padding-top:15px}
+.tk.selesai .fin{margin-bottom:20px}
+@media(max-width:760px){.rq{padding:14px 18px 4px}.rq p{margin-bottom:10px}.rvw .tkf{padding-top:14px}.tk.selesai .fin{margin-bottom:18px;padding:16px}}
+.rvw .rq:has(+.tkf){padding-bottom:0}.rvw .rq:has(+.tkf) p{margin-bottom:13px}.rvw .tkf{padding-top:0}
+@media(max-width:760px){.rvw .rq:has(+.tkf) p{margin-bottom:10px}.rvw .tkf{padding-top:8px}}
 </style>
 <main class="wrap" id="view"><div class="sk" role="status" aria-label="Memuat data" style="padding-top:40px"><div class="skb" style="width:190px;height:14px"></div><div class="skb" style="width:min(660px,92%);height:46px;margin-top:16px"></div><div class="skb" style="width:min(480px,72%);height:16px;margin-top:16px"></div><div class="skg"><div class="skb skc"></div><div class="skb skc"></div><div class="skb skc"></div></div><div class="skb" style="height:190px;margin-top:16px;border-radius:16px"></div><div class="skb" style="height:300px;margin-top:16px;border-radius:16px"></div></div></main>
 
@@ -642,7 +704,12 @@ function start(d,quiet){window.__upd=d.updatedAt;window.__calm=!!quiet;try{local
   const s=document.createElement("script");s.textContent=document.getElementById("app").textContent;document.body.appendChild(s);
   try{const y=sessionStorage.getItem(Y);if(y!==null)scrollTo(0,+y)}catch(e){}
   setTimeout(()=>{window.__vt=1;try{const y=sessionStorage.getItem(Y);if(y!==null){scrollTo(0,+y);sessionStorage.removeItem(Y)}}catch(e){}},60)}
-const get=()=>fetch(API+"?format=json",{credentials:"omit",cache:"no-store"}).then(r=>r.json());
+// Data timeline dan data centang diambil bersamaan. Centang, revisi, dan persetujuan tahap ikut menentukan status tiap tahap.
+const get=()=>Promise.all([fetch(API+"?format=json",{credentials:"omit",cache:"no-store"}).then(r=>r.json()),
+  fetch(API,{method:"POST",body:'{"aksi":"baca"}',credentials:"omit",cache:"no-store"}).then(r=>r.json()).catch(()=>null)])
+  .then(([d,f])=>{if(d&&f&&f.ok&&f.setuju)d.flow={centang:f.centang||{},revisi:f.revisi||[],setuju:f.setuju};return d});
+// Dipakai halaman saat status tahap berubah karena centang: halaman diganti diam-diam memakai data terbaru dan posisi gulir tetap
+window.__segarkan=d=>{try{sessionStorage.setItem(K,JSON.stringify(d));sessionStorage.setItem(Y,scrollY)}catch(e){}location.reload()};
 let pre=null;try{pre=JSON.parse(sessionStorage.getItem(K)||"null");sessionStorage.removeItem(K)}catch(e){}
 if(pre&&pre.students){if(document.getElementById("app"))start(pre,true);else document.addEventListener("DOMContentLoaded",()=>start(pre,true))}
 else get().then(d=>{if(!d||!d.students)throw 0;window.__offline=false;start(d)}).catch(()=>{let last=null;try{last=JSON.parse(localStorage.getItem(LAST)||'null')}catch(e){}if(last&&last.students){window.__offline=true;start(last)}else if(navigator.onLine)location.replace(API);else document.getElementById('view').innerHTML='<header class="hd"><small>Tidak ada koneksi</small><h1>Dasbor belum bisa dimuat.</h1><p>Sambungkan perangkat ke internet, lalu buka halaman ini lagi.</p></header>'});
@@ -719,28 +786,32 @@ const curLabel=CUR.length?'Tahap '+CUR.map(c=>c.no).join(' dan tahap '):'Semua t
 
 // mahasiswa
 const pctOf=pr=>!pr?0:pr.pct!=null?Math.round(+pr.pct):pr.target?Math.round(100*(+pr.done||0)/(+pr.target)):0;
-const M=DATA.students.map((s,i)=>{const sp=CUR.map(c=>pctOf(s.progress&&s.progress[c.no]));const p=sp.length?Math.round(sp.reduce((q,v)=>q+v,0)/sp.length):0;
+// Status tampilan tiap mahasiswa. Dengan alur centang, status mengikuti alur: Disetujui, Siap dicek, Perlu revisi, Berjalan, Belum mulai.
+const S=m=>m.fl==='ok'?['Disetujui','s-ok','n-gr','#5a9e2f']:m.p>=100?['Siap dicek','s-ok','n-gr','#5a9e2f']:m.fl==='revisi'?['Perlu revisi','s-rv','n-ho','#d99a3a']:(m.p>=20||m.fl==='jalan')?['Berjalan','s-rn','n-ho','#6f8fb5']:['Belum mulai','s-no','n-rd','#e0533e'];
+const vc=v=>v>=100?'#7ec845':v>=20?'#a5b8d0':'#f37b67';
+// Progres yang hanya berupa status Berjalan tanpa angka terukur dicatat 50 oleh server. Tampilkan sebagai Berjalan, bukan angka pasti.
+const isEst=pr=>!!pr&&!pr.fl&&pr.pct===50&&pr.target==null&&pr.done==null;
+// Data mahasiswa dibangun ulang setelah alur centang diterapkan ke progres, jadi semua bagian halaman memakai angka yang sama
+const M=[];
+function buildM(){M.length=0;M.push(...DATA.students.map((s,i)=>{const sp=CUR.map(c=>pctOf(s.progress&&s.progress[c.no]));const p=sp.length?Math.round(sp.reduce((q,v)=>q+v,0)/sp.length):0;
   const inc=CUR.map((c,j)=>({c,v:sp[j],pr:(s.progress||{})[c.no]||{}})).filter(o=>o.v<100);
   const first=inc[0];
   const unitOf=o=>o.pr.unit||o.c.short||'tugas';
-  const d=!inc.length?'Semua tugas pekan ini lengkap':first.pr.target?`${first.c.short?first.c.short[0].toUpperCase()+first.c.short.slice(1):'Tugas'} ${first.pr.done||0} dari ${first.pr.target}`:first.v===0?`${first.c.name} belum mulai`:`${first.c.name} ${first.v}%`;
+  const d=!inc.length?'Semua tugas pekan ini lengkap':first.pr.unit==='langkah'?`${first.c.name}, ${first.pr.done||0} dari ${first.pr.target} langkah`:first.pr.target?`${first.c.short?first.c.short[0].toUpperCase()+first.c.short.slice(1):'Tugas'} ${first.pr.done||0} dari ${first.pr.target}`:first.v===0?`${first.c.name} belum mulai`:`${first.c.name} ${first.v}%`;
   const k=first&&first.pr.target?{n:first.pr.target-(first.pr.done||0),u:unitOf(first)}:null;
-  return {i,n:s.name,h:String(s.name).toLowerCase().replace(/[^a-z0-9]+/g,'-'),f:s.folderUrl||(s.folderId?'https://drive.google.com/drive/folders/'+s.folderId:''),p,sp,d,k,first,progress:s.progress||{}}});
-const S=m=>m.p>=100?['Siap dicek','s-ok','n-gr','#5a9e2f']:m.p>=20?['Berjalan','s-rn','n-ho','#6f8fb5']:['Belum mulai','s-no','n-rd','#e0533e'];
-const vc=v=>v>=100?'#7ec845':v>=20?'#a5b8d0':'#f37b67';
-M.forEach(m=>m.c=vc(m.p));
-// Progres yang hanya berupa status Berjalan tanpa angka terukur dicatat 50 oleh server. Tampilkan sebagai Berjalan, bukan angka pasti.
-const isEst=pr=>!!pr&&pr.pct===50&&pr.target==null&&pr.done==null;
-// Tunggakan: tahap yang batasnya sudah lewat tetapi belum 100 persen.
-M.forEach(m=>{m.estJ=CUR.map(c=>isEst(m.progress[c.no]));m.allEst=m.estJ.length>0&&m.estJ.every(Boolean);
-  if(m.first&&isEst(m.first.pr))m.d=`${m.first.c.name} sedang dikerjakan`;
-  m.od=T.filter(t=>now>t.b&&!CUR.includes(t)).map(t=>{const pr=m.progress[t.no]||{},v=pctOf(pr);return {t,pr,v}}).filter(o=>o.v<100)
-    .map(o=>({...o,kind:o.pr.target?'k':o.v===0?'h':'s'}));
-  const cap=x=>x.charAt(0).toUpperCase()+x.slice(1),low=x=>x.charAt(0).toLowerCase()+x.slice(1);
-  const parts=[...m.od.filter(o=>o.kind==='k').map(o=>`${o.t.name} kurang ${o.pr.target-(o.pr.done||0)} ${o.pr.unit||'tugas'}`)];
-  for(const [k,suf] of [['h','belum ada hasil'],['s','belum selesai']]){const g=m.od.filter(o=>o.kind===k).map(o=>o.t.name);if(g.length)parts.push(`${g.map((n,i)=>i?low(n):n).join(g.length>2?', ':' dan ').replace(/, ([^,]+)$/,' dan $1')} ${suf}`)}
-  m.odText=parts.map(cap).join('. ');});
-
+  return {i,n:s.name,h:String(s.name).toLowerCase().replace(/[^a-z0-9]+/g,'-'),f:s.folderUrl||(s.folderId?'https://drive.google.com/drive/folders/'+s.folderId:''),p,sp,d,k,first,progress:s.progress||{}}}));
+  M.forEach(m=>m.c=vc(m.p));
+  // Tunggakan: tahap yang batasnya sudah lewat tetapi belum 100 persen.
+  M.forEach(m=>{m.estJ=CUR.map(c=>isEst(m.progress[c.no]));m.allEst=m.estJ.length>0&&m.estJ.every(Boolean);
+    if(m.first&&isEst(m.first.pr))m.d=`${m.first.c.name} sedang dikerjakan`;
+    m.od=T.filter(t=>now>t.b&&!CUR.includes(t)).map(t=>{const pr=m.progress[t.no]||{},v=pctOf(pr);return {t,pr,v}}).filter(o=>o.v<100)
+      .map(o=>({...o,kind:o.pr.target?'k':o.v===0?'h':'s'}));
+    const cap=x=>x.charAt(0).toUpperCase()+x.slice(1),low=x=>x.charAt(0).toLowerCase()+x.slice(1);
+    const parts=[...m.od.filter(o=>o.kind==='k').map(o=>`${o.t.name} kurang ${o.pr.target-(o.pr.done||0)} ${o.pr.unit||'tugas'}`)];
+    for(const [k,suf] of [['h','belum ada hasil'],['s','belum selesai']]){const g=m.od.filter(o=>o.kind===k).map(o=>o.t.name);if(g.length)parts.push(`${g.map((n,i)=>i?low(n):n).join(g.length>2?', ':' dan ').replace(/, ([^,]+)$/,' dan $1')} ${suf}`)}
+    m.odText=parts.map(cap).join('. ');});
+  M.forEach(m=>{const fs=CUR.map(c=>(m.progress[c.no]||{}).fl).filter(Boolean);m.fl=fs.includes('revisi')?'revisi':fs.length&&fs.every(f=>f==='ok')?'ok':fs.includes('jalan')?'jalan':fs[0]||''})}
+buildM();
 // jadwal Meet berikutnya
 const mt=DATA.meet||{weekday:5,hour:18,minute:30,label:'Jumat, 18.30 WIB'};
 let frd=wib(now);frd=new Date(Date.UTC(frd.getUTCFullYear(),frd.getUTCMonth(),frd.getUTCDate(),mt.hour,mt.minute));
@@ -795,11 +866,11 @@ const foot=`<footer>${DATA.error?'Sebagian data gagal dibaca dari sheet. ':''}${
 const curNames=CUR.map(c=>c.short||c.name.toLowerCase());
 
 // ===== Halaman umum =====
-function overview(){const ok=M.filter(m=>m.p>=100),rn=M.filter(m=>m.p<100&&m.p>=20),no=M.filter(m=>m.p<20),wc=whenChip();
+function overview(){const ok=M.filter(m=>m.p>=100),rn=M.filter(m=>m.p<100&&(m.p>=20||m.fl==='jalan'||m.fl==='revisi')),no=M.filter(m=>m.p<100&&!rn.includes(m)),wc=whenChip();
   const n=CUR.length,cols=`20px minmax(0,1.3fr) ${'150px '.repeat(n)}120px 104px`;
   return `<header class="hd"><small>${today}</small><h1 id="h1">${curLabel} <span>${whenText()}</span></h1><p>${subText(ok.length,M.length)}</p></header>${prepHTML()}
   <div class="nts">${note('n-gr',IC.ok,ok.length?`${ok.length} mahasiswa siap dicek`:'Belum ada yang siap dicek',ok.length?`${nlink(ok)} sudah menyelesaikan tugas pekan ini.`:'Nama mahasiswa muncul di sini begitu semua tugas pekan ini lengkap.',0,!ok.length)}${note('n-ho',IC.rn,rn.length?`${rn.length} masih berjalan`:'Tidak ada yang berjalan',rn.length?(()=>{const es=rn.filter(m=>!m.k&&m.allEst),ot=rn.filter(m=>m.k||!m.allEst);const pr=ot.map(m=>`<a href="#${m.h}">${esc(m.n)}</a> ${m.k?`kurang ${m.k.n} ${esc(m.k.u)}`:m.p+'%'}`);if(es.length)pr.push(`${nlink(es)} sedang mengerjakan`);return pr.join('. ')+'.'})():ok.length===M.length?'Semua tugas pekan ini sudah lengkap.':'Belum ada tugas pekan ini yang sedang dikerjakan.',.05,!rn.length)}${note('n-rd',IC.no,no.length?`${no.length} belum mulai`:'Semua sudah mulai',no.length?`${nlink(no)} perlu segera memulai tugas pekan ini.`:'Tidak ada yang tertinggal pekan ini.',.1,!no.length)}</div>
-  ${sinceHTML()}<section class="card strip"><div><div class="lab">Batas pengumpulan ${curLabel.toLowerCase()}<span class="st ${wc[1]}" id="bd"><i></i><span>${wc[0]}</span></span></div>${cdHTML()}<div class="sub">${end?fmtDay(end)+', pukul 23.59 WIB':''}</div>${end&&!closed()?calBtn(calDue(),'Tambah ke kalender'):''}</div><div class="nx"><div class="lab">Berikutnya</div>${nextStage?`<b>Tahap ${esc(nextStage.no)}, ${esc(nextStage.name.toLowerCase())}</b><div style="color:var(--mute);font-size:13.5px;margin-top:4px">Mulai ${fmtDay(nextStage.a)}</div><a class="btn" href="#roadmap">Lihat roadmap</a>`:'<b>Tidak ada tahap berikutnya</b>'}</div></section>
+  ${reviewHTML()}${sinceHTML()}<section class="card strip"><div><div class="lab">Batas pengumpulan ${curLabel.toLowerCase()}<span class="st ${wc[1]}" id="bd"><i></i><span>${wc[0]}</span></span></div>${cdHTML()}<div class="sub">${end?fmtDay(end)+', pukul 23.59 WIB':''}</div>${end&&!closed()?calBtn(calDue(),'Tambah ke kalender'):''}</div><div class="nx"><div class="lab">Berikutnya</div>${nextStage?`<b>Tahap ${esc(nextStage.no)}, ${esc(nextStage.name.toLowerCase())}</b><div style="color:var(--mute);font-size:13.5px;margin-top:4px">Mulai ${fmtDay(nextStage.a)}</div><a class="btn" href="#roadmap">Lihat roadmap</a>`:'<b>Tidak ada tahap berikutnya</b>'}</div></section>
   ${groupHTML()}<section class="card pl" id="progres" style="padding-bottom:6px"><div class="ch"><h2>Progres mahasiswa</h2><span>${curLabel}</span><div class="srt" role="group" aria-label="Urutkan mahasiswa"><button type="button" data-sort="nama">Nama</button><button type="button" data-sort="perhatian">Perlu perhatian</button></div></div><div class="th" style="grid-template-columns:${cols}"><span></span><span>Mahasiswa</span>${CUR.map(c=>`<span>Tahap ${esc(c.no)}${c.short?', '+esc(c.short):''}</span>`).join('')}<span>Status</span><span></span></div>${M.map(m=>{const s=S(m);return `<div class="pr" style="--cols:${cols}" data-p="${m.p-(m.od.length?60*m.od.length:0)}" data-i="${m.i}">${ring(m.p,m.c)}<span class="nm"><a href="#${m.h}"><b>${esc(m.n)}</b></a>${m.od.length?`<em class="odt" title="${esc(m.odText)}">Ada tunggakan</em>`:''}<small${m.p<20?' class="w"':''}>${esc(m.d)}</small></span>${m.sp.map((v,j)=>`<span class="sc" data-l="Tahap ${esc(CUR[j].no)}">${ring(v,vc(v),16)}<span>${m.estJ[j]?'Berjalan':v+'%'}</span></span>`).join('')}${chip(s[0],s[1])}<a class="btn" href="#${m.h}" aria-label="Halaman ${esc(m.n)}"><em style="font-style:normal">Halaman</em><svg class="i" viewBox="0 0 16 16"><path d="m6 4 4 4-4 4"/></svg></a></div>`}).join('')}</section>
   ${roadmap()}${src()}${foot}`}
 
@@ -819,6 +890,47 @@ const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.par
 const DEMOFX=!!window.__DEMOFX;
 const sentences=t=>String(t||'').replace(/\s+/g,' ').trim().split(/(?<=\.)\s+(?=[A-Z])/).filter(Boolean);
 const descOf=(m,no)=>{const pr=m.progress[no];return pr&&pr.desc?pr.desc:(URAIAN[m.n]||{})[no]||''};
+// Revisi dari bimbingan: daftar perbaikan tahap sebelumnya yang dibahas saat bimbingan. Perbarui di sini setiap selesai bimbingan.
+const REVISI_DARI='Jumat, 18 Desember';
+const REVISI={
+  Nanda:[
+    {t:'Tahap 2, pengumpulan data',items:[
+      'Buat kunci API Gemini gratis di aistudio.google.com/apikey.',
+      'Di dataset_abstrak_ai_nanda.ipynb, buka ikon kunci (Secrets), tambahkan GEMINI_API_KEY, tempel kuncinya, lalu aktifkan aksesnya.',
+      'Ganti runtime ke T4 GPU, lalu Run all. Prosesnya sekitar 2 sampai 3 jam, dan kalau terputus cukup Run all lagi.',
+      'Kalau sel Gemini berhenti karena kuota harian habis, jalankan lagi besok, lalu jalankan sel Gabungkan tiga kelas.',
+      'Kabari pembimbing kalau sudah selesai.']}],
+  Ayu:[
+    {t:'Tahap 2, pengumpulan data',items:[
+      'Kumpulkan tanda tangan 20 sampai 30 sukarelawan di kertas putih, foto atau pindai, lalu unggah ke dataset/tanda_tangan/.',
+      'Run all dataset_dokumen_ayu.ipynb, sekitar 15 menit tanpa GPU. Kalau ada tanda tangan tambahan, unggah lalu Run all lagi.',
+      'Siapkan beberapa formulir kosong asli, isi dengan data palsu, lalu pindai untuk pengujian akhir.',
+      'Kabari pembimbing kalau sudah.']}],
+  Erlinda:[
+    {t:'Tahap 1, ringkasan jurnal',href:'https://docs.google.com/document/d/1pcm4BxZCgkTqeEFULajV3XUuJVf4tYPvvfZoROi7b7Q/edit',items:[
+      'Perbaiki lima komentar baru di Ehrmann, contoh BIO, Yulianti, Artstein, dan Hripcsak.',
+      'Sesuaikan nomor halaman Ehrmann dengan PDF versi terbit.',
+      'Kabari pembimbing supaya ringkasan bisa disetujui.']}],
+  Zakiyah:[
+    {t:'Tahap 2, pengumpulan data',items:[
+      'Buka dataset_foto_zakiyah.ipynb, lalu Runtime, Run all, tanpa mengubah apa pun. Mulai dari sini karena prosesnya paling lama.',
+      'Biarkan tab Colab terbuka dan laptop tidak tidur selama unduhan 6.000 foto, sekitar 2 jam. Kalau terputus, Run all lagi.',
+      'Kalau muncul peringatan lebih dari 3% foto gagal, tunggu sebentar lalu jalankan ulang sel itu.',
+      'Kabari pembimbing kalau label_subjek.csv sudah muncul.']},
+    {t:'Tahap 1, ringkasan jurnal',href:'https://docs.google.com/document/d/144FpXDQ0KTGR7yNd4YesgGmWiiuwvMiDqvDoTsvgghg/edit',items:[
+      'Sambil menunggu unduhan foto, perbaiki empat komentar baru: urutan SLR di Silva, ukuran data di Maurício, kutipan hasil DeepL di Maurício, dan halaman Aske, Net, dan Smits.',
+      'Sesuaikan semua kutipan dan nomor halaman dengan PDF versi terbit asli, bukan terjemahan DeepL lagi.',
+      'Kabari pembimbing supaya ringkasan bisa disetujui.']},
+    {t:'Folder skripsi',items:['Ganti nama folder skripsi yang masih memakai judul lama sesuai judul sekarang.']}]};
+// Arahan dari bimbingan untuk tahap yang belum berjalan; ditambahkan ke daftar tugas tahap itu saat pekannya tiba
+const TAMBAHAN={
+  Shalza:{
+    '4':['Siapkan pedoman anotasi: aspek diisi 1 atau 0, sentimen positif, negatif, atau netral, dan ulasan boleh tanpa aspek.','Siapkan salinan lembar sekitar 200 ulasan untuk anotator kedua sebagai bahan menghitung Cohen\'s kappa.'],
+    '7':['Ingat bahwa sampel anotasi sengaja tidak proporsional, jadi gambaran per aplikasi diambil dari prediksi model pada semua ulasan, bukan dari persentase data anotasi.'],
+    '10':['Tulis di batasan penelitian bahwa iPusnas mendominasi (91%), iJateng hanya 114 ulasan, dan rentang ulasan 2015 sampai 2026.']},
+  Erlinda:{
+    '4':['Pasang Label Studio, buat proyek, lalu tempel isi dataset/anotasi/konfigurasi_label_studio.xml di Settings, Labeling Interface.','Mulai dari 30 abstrak di uji_coba_dua_anotator.json bersama anotator kedua, lalu anotasi 300 abstrak di tugas_label_studio.json setelah pedoman stabil.','Tambahkan contoh entitas berbahasa Inggris di pedoman, misalnya qualitative descriptive sebagai METODE.'],
+    '10':['Tulis di batasan penelitian: skripsi IPII yang diunggah hingga 29 November 2026, dengan data diambil 5 Desember 2026.']}};
 // Pintasan file dan folder tiap mahasiswa (ID Drive, diambil 20 Desember 2026). Kalau file dibuat ulang, perbarui ID-nya di sini.
 const BERKAS={
   Shalza:{nb:'1AL4UvdLdbQYdZOOOh5YQI90ngFlLCozd',drawio:['diagram_sistem_shalza.drawio','1KrjbXeQtZohtou0A57sN7VFFkmn5Jbk9'],panduan:'1ZDNs_TeZBBIAzinh78B5eN5oAG07qt2f6h43YHqQOOM',ringkasan:'1DC8AViR7EJRL-VMMfa2hP5_NCL0-471iZJ6JdEyyNtY',
@@ -876,21 +988,66 @@ function ckSet(k,done,info){CK.map[k]=done;if(!done)delete CK.map[k];LS.set('das
 // Kotak centang yang sedang fokus dikembalikan fokusnya supaya pengguna keyboard tidak kehilangan posisi.
 function ckPoll(){if(document.hidden||Object.keys(CK.wait).length)return;const b=JSON.stringify(CK.map);
   ckPost({aksi:'baca'}).then(j=>{ckApply(j);if(JSON.stringify(CK.map)===b)return;const a=document.activeElement,q=a&&a.matches&&a.matches('.tk input')?(a.dataset.rv!=null?`.rv input[data-rv="${CSS.escape(a.dataset.rv)}"]`:`.tk input[data-ck="${CSS.escape(a.dataset.ck)}"][data-i="${CSS.escape(a.dataset.i)}"]`):null;
-    ckRefresh();if(q){const x=document.querySelector(q);if(x)x.focus({preventScroll:true})}}).catch(()=>{})}
+    ckRefresh();refreshFlow();if(q){const x=document.querySelector(q);if(x)x.focus({preventScroll:true})}}).catch(()=>{})}
 setInterval(ckPoll,60000);document.addEventListener('visibilitychange',ckPoll);
 const ckNote=()=>CK.on?'Centang tersimpan di sheet dan terlihat oleh pembimbing.':'Belum tersambung ke sheet, centang disimpan dulu di perangkat ini.';
 
+// ===== Alur pemeriksaan =====
+// Mahasiswa mencentang langkah tugas dan revisi. Kalau semua langkah satu tahap tercentang, tahap itu Siap dicek.
+// Pembimbing mencentang kolom Disetujui di tab Timeline Skripsi, lalu tahap jadi 100 persen dan berstatus Disetujui.
+// Kalau belum aman, pembimbing menambah baris Revisi di tab Centang, dan tahap itu kembali Perlu revisi sampai revisinya tercentang.
+const FLW=DATA.flow||null;
+if(FLW&&FLW.centang)ckApply({centang:FLW.centang});
+const tglPanjang=iso=>iso?fmtDay(Date.parse(iso+'T12:00:00+07:00')):'';
+const noOf=t=>(String(t||'').match(/^Tahap (\d+)/)||[])[1]||'';
+// Revisi tiap mahasiswa diambil dari tab Centang. Selama Apps Script belum mengirim daftar revisi, daftar tertulis di atas yang dipakai.
+const RV={};
+if(FLW&&FLW.revisi){for(const r of FLW.revisi){const G=RV[r.m]=RV[r.m]||[];let g=G.find(x=>x.t===r.b&&x.tgl===r.tgl);if(!g){g={t:r.b,tgl:r.tgl,no:noOf(r.b),items:[]};G.push(g)}g.items.push({x:r.x,k:r.k})}}
+else for(const [n,G] of Object.entries(REVISI))RV[n]=G.map((g,gi)=>({t:g.t,tgl:'2026-12-18',no:noOf(g.t),items:g.items.map((x,ii)=>({x,k:`revisi:${n.toLowerCase()}:${gi}.${ii}`}))}));
+const okStage=(n,no)=>!!(FLW&&FLW.setuju&&FLW.setuju[n]&&FLW.setuju[n][no]);
+// Revisi pindah ke arsip kalau semuanya tercentang dan tahapnya sudah disetujui atau sudah ada bimbingan yang lebih baru
+function rvSplit(n){const G=RV[n]||[],last=G.reduce((q,g)=>g.tgl>q?g.tgl:q,''),on=[],old=[];
+  for(const g of G){const all=g.items.every(i=>isDone(i.k));(all&&((g.no&&okStage(n,g.no))||g.tgl<last)?old:on).push(g)}return {on,old}}
+function applyFlow(){if(!FLW)return;
+  DATA.students.forEach(s=>{const n=s.name,h=String(n).toLowerCase().replace(/[^a-z0-9]+/g,'-'),P=s.progress=Object.assign({},s.progress||{}),mm={n,h,progress:P},{on}=rvSplit(n);
+    for(const t of T){const pr=P[t.no]||{},cur=CUR.includes(t),past=now>t.b&&!cur,rv=on.filter(g=>g.no===t.no).flatMap(g=>g.items),rd=rv.filter(i=>isDone(i.k)).length;
+      if(okStage(n,t.no)){P[t.no]=Object.assign({},pr,{pct:100,done:null,target:null,fl:'ok'});continue}
+      if(cur){const L=stepsOf(mm,t),td=L.filter((_,i)=>isDone(`tugas:${h}:${t.no}:${i}`)).length,tot=L.length+rv.length,dn=td+rd;
+        P[t.no]=Object.assign({},pr,tot&&dn===tot?{pct:100,done:null,target:null,fl:'siap'}:{pct:null,done:dn,target:tot,unit:'langkah',fl:rv.length&&rd<rv.length?'revisi':dn||pctOf(pr)>0?'jalan':''});continue}
+      if(past){if(rv.length)P[t.no]=Object.assign({},pr,rd===rv.length?{pct:100,done:null,target:null,fl:'siap'}:{pct:null,done:rd,target:rv.length,unit:'revisi',fl:'revisi'});
+        else if(pctOf(pr)>=100)P[t.no]=Object.assign({},pr,{fl:'siap'})}}})}
+applyFlow();buildM();
+// Setelah mencentang, angka dan status di bagian atas halaman diperbarui di tempat tanpa memuat ulang
+function refreshFlow(){if(!FLW)return;applyFlow();buildM();const m=M.find(q=>q.h===decodeURIComponent(HASH).toLowerCase());if(!m)return;
+  const t=document.createElement('div');t.innerHTML=page(m);
+  for(const sel of ['.hero','.nts']){const a=document.querySelector('#view '+sel),b=t.querySelector(sel);if(a&&b){b.querySelectorAll('svg.rg,svg.bigr').forEach(g=>g.dataset.a=1);a.replaceWith(b)}}}
+// Antrean pemeriksaan untuk pembimbing di Beranda: siapa yang siap dicek, siapa yang perlu revisi, dan siapa yang masih mengerjakan
+function reviewHTML(){if(!FLW)return '';const Q={siap:[],revisi:[],jalan:[]};
+  for(const m of M)for(const t of T){const pr=m.progress[t.no]||{};if(!pr.fl||pr.fl==='ok')continue;if(!(CUR.includes(t)||now>t.b))continue;
+    const k=pr.fl==='siap'?'siap':pr.fl==='revisi'?'revisi':CUR.includes(t)?'jalan':'';if(!k)continue;
+    Q[k].push({m,t,info:pr.fl==='siap'?'Semua tercentang':`${pr.done||0} dari ${pr.target||0} ${pr.unit||'langkah'}`})}
+  const grp=(k,title,cls)=>Q[k].length?`<div class="rq ${cls}"><h3>${title}<span>${Q[k].length}</span></h3>${Q[k].map(o=>`<a class="rqr" href="#${o.m.h}"><b>${esc(o.m.n)}</b><span>Tahap ${esc(o.t.no)}, ${esc(o.t.name.toLowerCase())}</span><em>${esc(o.info)}</em></a>`).join('')}</div>`:'';
+  const belum=M.filter(m=>CUR.some(c=>{const pr=m.progress[c.no]||{};return !pr.fl}));
+  return `<section class="card rvw" id="pemeriksaan"><div class="ch"><h2>Pemeriksaan</h2><span>${Q.siap.length?Q.siap.length+' tahap siap dicek':'Belum ada yang siap dicek'}</span></div>
+  ${grp('siap','Siap dicek','q-ok')}${grp('revisi','Perlu revisi','q-rv')}${grp('jalan','Masih mengerjakan','q-rn')}${belum.length?`<div class="rq q-no"><h3>Belum mencentang<span>${belum.length}</span></h3><p>${nlink(belum)} belum mencentang langkah apa pun pekan ini.</p></div>`:''}
+  <div class="tkf"><span>Tahap yang siap dicek akan diperiksa pembimbing. Kalau aman, tahap itu disetujui. Kalau ada perbaikan, poin revisinya muncul di halaman mahasiswa.</span><a class="btn" href="${esc(SHEET)}">Timeline ${ar}</a></div></section>`}
+
 // Tugas pekan ini: uraian dipecah per kalimat jadi daftar yang bisa dicentang sendiri; langkah pertama yang belum dicentang ditandai sebagai langkah berikutnya
-const taskSec=(m,c)=>{const L=stepsOf(m,c);if(!L.length)return '';
-  const LK=lkList(m,c.no,L),done=L.map((_,i)=>i).filter(i=>isDone(`tugas:${m.h}:${c.no}:${i}`)),nx=L.findIndex((_,i)=>!done.includes(i)),v=pctOf(m.progress[c.no]);
-  return `<section class="card tk" data-no="${esc(c.no)}"><div class="ch"><h2>Tugas pekan ini</h2><span>Tahap ${esc(c.no)}, ${esc(c.name.toLowerCase())}</span></div>
-  <ol>${L.map((t,i)=>`<li class="${done.includes(i)?'dn':''}${i===nx?' nx':''}"><label><input type="checkbox" data-ck="${esc(c.no)}" data-i="${i}"${done.includes(i)?' checked':''}><span class="bx" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="m4 8.4 2.6 2.6 5.4-5.8"/></svg></span><span class="tx">${i===nx?'<em>Langkah berikutnya</em>':''}${esc(t)}</span></label>${lkHTML(LK[i])}</li>`).join('')}</ol>
-  <div class="tkf"><span>${nx<0?(v>=100?'Semua langkah selesai dan sudah terbaca di sheet.':'Semua langkah sudah kamu centang. Pastikan file tersimpan di folder supaya progresnya terbaca.'):`${done.length} dari ${L.length} langkah dicentang. ${ckNote()}`}</span>${(sf=>sf&&!LK.some(l=>l&&l.href===sf.href)?`<a class="btn" href="${esc(sf.href)}" target="_blank" rel="noopener">${esc(sf.label)} ${ar}</a>`:'')(stageFolder(m,c.no))}</div></section>`};
+const taskSec=(m,c,anim)=>{const L=stepsOf(m,c);if(!L.length)return '';
+  const LK=lkList(m,c.no,L),done=L.map((_,i)=>i).filter(i=>isDone(`tugas:${m.h}:${c.no}:${i}`)),nx=L.findIndex((_,i)=>!done.includes(i)),pr=m.progress[c.no]||{},v=pctOf(pr),ok=pr.fl==='ok',all=nx<0;
+  const fin=FLW&&all,msg=ok?'Tahap ini sudah disetujui pembimbing.':pr.fl==='revisi'?'Semua langkah selesai. Selesaikan juga revisi di atas supaya tahap ini siap dicek.':'Tahap ini siap dicek pembimbing.';
+  return `<section class="card tk${fin&&!anim?' selesai':''}" data-no="${esc(c.no)}"><div class="ch"><h2>Tugas pekan ini</h2><span>Tahap ${esc(c.no)}, ${esc(c.name.toLowerCase())}</span></div>
+  ${FLW?`<div class="fin" aria-hidden="${fin?'false':'true'}"><span class="fi"><svg viewBox="0 0 16 16"><path d="m4 8.4 2.6 2.6 5.4-5.8"/></svg></span><div><b>${ok?'Disetujui pembimbing':'Semua langkah selesai'}</b><span>${esc(msg)}</span></div><button type="button" class="btn lw-t" aria-expanded="false">Lihat langkah</button></div>`:''}
+  <div class="lw"><div><ol>${L.map((t,i)=>`<li class="${done.includes(i)?'dn':''}${i===nx?' nx':''}"><label><input type="checkbox" data-ck="${esc(c.no)}" data-i="${i}"${done.includes(i)?' checked':''}><span class="bx" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="m4 8.4 2.6 2.6 5.4-5.8"/></svg></span><span class="tx">${i===nx?'<em>Langkah berikutnya</em>':''}${esc(t)}</span></label>${lkHTML(LK[i])}</li>`).join('')}</ol></div></div>
+  <div class="tkf"><span>${all?(FLW?'':v>=100?'Semua langkah selesai dan sudah terbaca di sheet.':'Semua langkah sudah kamu centang. Pastikan file tersimpan di folder supaya progresnya terbaca.'):`${done.length} dari ${L.length} langkah dicentang. ${ckNote()}`}</span>${(sf=>sf&&!LK.some(l=>l&&l.href===sf.href)?`<a class="btn" href="${esc(sf.href)}" target="_blank" rel="noopener">${esc(sf.label)} ${ar}</a>`:'')(stageFolder(m,c.no))}</div></section>`};
 const tasksHTML=m=>CUR.map(c=>taskSec(m,c)).join('');
 document.addEventListener('change',e=>{const x=e.target.closest&&e.target.closest('input[data-ck]');if(!x)return;const m=M.find(q=>q.h===decodeURIComponent(HASH).toLowerCase()),c=CUR.find(q=>q.no===x.dataset.ck);if(!m||!c)return;
   const i=+x.dataset.i,L=stepsOf(m,c);ckSet(`tugas:${m.h}:${c.no}:${i}`,x.checked,{mahasiswa:m.n,daftar:'Tugas pekan',bagian:`Tahap ${c.no}, ${c.name.toLowerCase()}`,butir:L[i]||''});
-  const t=document.createElement('div');t.innerHTML=taskSec(m,c);x.closest('.tk').replaceWith(t.firstElementChild);
-  const nb=document.querySelector(`.tk[data-no="${CSS.escape(c.no)}"] input[data-i="${i}"]`);if(nb)nb.focus({preventScroll:true})});
+  const t=document.createElement('div');t.innerHTML=taskSec(m,c,true);const el=t.firstElementChild;x.closest('.tk').replaceWith(el);refreshFlow();
+  // Begitu langkah terakhir dicentang, daftar menutup pelan dan muncul keterangan bahwa tahap siap dicek
+  if(FLW&&el.querySelector('.lw li')&&!el.querySelector('.lw li:not(.dn)'))requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('selesai')));
+  else{const nb=el.querySelector(`input[data-i="${i}"]`);if(nb)nb.focus({preventScroll:true})}});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.lw-t');if(!b)return;const sec=b.closest('.tk'),o=sec.classList.toggle('buka');b.setAttribute('aria-expanded',o?'true':'false');b.textContent=o?'Tutup langkah':'Lihat langkah'});
 
 // Proyeksi selesai: satu tahap direncanakan satu pekan; selisih antara tahap yang seharusnya sudah selesai dan yang benar-benar selesai menggeser perkiraan tanggal sidang
 const LAST=T[T.length-1];
@@ -900,10 +1057,10 @@ function etaHTML(m){const e=eta(m),d=wib(e.at),tgl=`${d.getUTCDate()} ${B[d.getU
   const p=wib(LAST.b),tp=`${p.getUTCDate()} ${B[p.getUTCMonth()]}`;return e.days<=3?`<div class="eta ok"><b>Sesuai jadwal.</b> Dengan kecepatan sekarang, siap sidang sekitar ${tp}.</div>`:`<div class="eta lg"><b>Tertinggal sekitar ${e.days>=7?Math.round(e.days/7)+' pekan':e.days+' hari'}.</b> Kalau kecepatannya tetap, sidang bergeser ke sekitar ${tgl}. Kejar dengan menyelesaikan tunggakan lebih dulu.</div>`}
 
 // Perayaan: muncul sekali di perangkat ini setiap kali ada tahap yang selesai
-function celebrateHTML(m){const k=`dasbor:raya:${m.h}`,seen=LS.get(k,null),fin=T.filter(t=>pctOf(m.progress[t.no])>=100).map(t=>t.no);
+function celebrateHTML(m){const k=`dasbor:raya:${m.h}`,seen=LS.get(k,null),fin=T.filter(t=>FLW?(m.progress[t.no]||{}).fl==='ok':pctOf(m.progress[t.no])>=100).map(t=>t.no);
   let show=fin.filter(no=>!(seen||[]).includes(no));if(seen===null)show=show.slice(-1);if(DEMOFX&&!show.length&&fin.length)show=fin.slice(-1);
   LS.set(k,fin);if(!show.length)return '';const t=T.find(x=>x.no===show[show.length-1]);
-  return `<section class="card cel" role="status"><div class="cfx" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="ax" d="M4 4.5V19.5H19.5"/><path class="ln" pathLength="1" d="M7.5 15.5l3.5-4 3 2.5 5-6"/><path class="ar" d="M15.5 8H19v3.5"/></svg></div><div><b>Tahap ${esc(t.no)} selesai.</b><span>${esc(t.name)} sudah lengkap${show.length>1?`, bersama tahap ${esc(show.slice(0,-1).join(', '))}`:''}. Satu langkah lagi lebih dekat ke sidang.</span></div></section>`}
+  return `<section class="card cel" role="status"><div class="cfx" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="ax" d="M4 4.5V19.5H19.5"/><path class="ln" pathLength="1" d="M7.5 15.5l3.5-4 3 2.5 5-6"/><path class="ar" d="M15.5 8H19v3.5"/></svg></div><div><b>Tahap ${esc(t.no)} selesai.</b><span>${esc(t.name)} ${FLW?'sudah disetujui pembimbing':'sudah lengkap'}${show.length>1?`, bersama tahap ${esc(show.slice(0,-1).join(', '))}`:''}. Satu langkah lagi lebih dekat ke sidang.</span></div></section>`}
 
 // Persiapan bimbingan: muncul mulai dua hari sebelum jadwal Meet sampai bimbingan dimulai
 const meetAt=frd.getTime()-TZ;
@@ -934,55 +1091,18 @@ let SINCE=null;(()=>{const st=LS.get('dasbor:snap',null),cur=snapNow();let prev=
 function sinceHTML(){if(!SINCE)return '';const dd=-dayDiff(SINCE.t),ago=dd<=0?'hari ini':dd===1?'kemarin':dd+' hari lalu';
   return `<section class="card snc"><div class="ch"><h2>Sejak kamu terakhir membuka</h2><span>${ago}</span></div><ul>${SINCE.items.map(o=>`<li>${o.t}.</li>`).join('')}</ul>${SINCE.more?`<div class="tkf"><span>Dan ${SINCE.more} perubahan lainnya.</span></div>`:''}</section>`}
 
-// Revisi dari bimbingan: daftar perbaikan tahap sebelumnya yang dibahas saat bimbingan. Perbarui di sini setiap selesai bimbingan.
-const REVISI_DARI='Jumat, 18 Desember';
-const REVISI={
-  Nanda:[
-    {t:'Tahap 2, pengumpulan data',items:[
-      'Buat kunci API Gemini gratis di aistudio.google.com/apikey.',
-      'Di dataset_abstrak_ai_nanda.ipynb, buka ikon kunci (Secrets), tambahkan GEMINI_API_KEY, tempel kuncinya, lalu aktifkan aksesnya.',
-      'Ganti runtime ke T4 GPU, lalu Run all. Prosesnya sekitar 2 sampai 3 jam, dan kalau terputus cukup Run all lagi.',
-      'Kalau sel Gemini berhenti karena kuota harian habis, jalankan lagi besok, lalu jalankan sel Gabungkan tiga kelas.',
-      'Kabari pembimbing kalau sudah selesai.']}],
-  Ayu:[
-    {t:'Tahap 2, pengumpulan data',items:[
-      'Kumpulkan tanda tangan 20 sampai 30 sukarelawan di kertas putih, foto atau pindai, lalu unggah ke dataset/tanda_tangan/.',
-      'Run all dataset_dokumen_ayu.ipynb, sekitar 15 menit tanpa GPU. Kalau ada tanda tangan tambahan, unggah lalu Run all lagi.',
-      'Siapkan beberapa formulir kosong asli, isi dengan data palsu, lalu pindai untuk pengujian akhir.',
-      'Kabari pembimbing kalau sudah.']}],
-  Erlinda:[
-    {t:'Tahap 1, ringkasan jurnal',href:'https://docs.google.com/document/d/1pcm4BxZCgkTqeEFULajV3XUuJVf4tYPvvfZoROi7b7Q/edit',items:[
-      'Perbaiki lima komentar baru di Ehrmann, contoh BIO, Yulianti, Artstein, dan Hripcsak.',
-      'Sesuaikan nomor halaman Ehrmann dengan PDF versi terbit.',
-      'Kabari pembimbing supaya ringkasan bisa disetujui.']}],
-  Zakiyah:[
-    {t:'Tahap 2, pengumpulan data',items:[
-      'Buka dataset_foto_zakiyah.ipynb, lalu Runtime, Run all, tanpa mengubah apa pun. Mulai dari sini karena prosesnya paling lama.',
-      'Biarkan tab Colab terbuka dan laptop tidak tidur selama unduhan 6.000 foto, sekitar 2 jam. Kalau terputus, Run all lagi.',
-      'Kalau muncul peringatan lebih dari 3% foto gagal, tunggu sebentar lalu jalankan ulang sel itu.',
-      'Kabari pembimbing kalau label_subjek.csv sudah muncul.']},
-    {t:'Tahap 1, ringkasan jurnal',href:'https://docs.google.com/document/d/144FpXDQ0KTGR7yNd4YesgGmWiiuwvMiDqvDoTsvgghg/edit',items:[
-      'Sambil menunggu unduhan foto, perbaiki empat komentar baru: urutan SLR di Silva, ukuran data di Maurício, kutipan hasil DeepL di Maurício, dan halaman Aske, Net, dan Smits.',
-      'Sesuaikan semua kutipan dan nomor halaman dengan PDF versi terbit asli, bukan terjemahan DeepL lagi.',
-      'Kabari pembimbing supaya ringkasan bisa disetujui.']},
-    {t:'Folder skripsi',items:['Ganti nama folder skripsi yang masih memakai judul lama sesuai judul sekarang.']}]};
-// Arahan dari bimbingan untuk tahap yang belum berjalan; ditambahkan ke daftar tugas tahap itu saat pekannya tiba
-const TAMBAHAN={
-  Shalza:{
-    '4':['Siapkan pedoman anotasi: aspek diisi 1 atau 0, sentimen positif, negatif, atau netral, dan ulasan boleh tanpa aspek.','Siapkan salinan lembar sekitar 200 ulasan untuk anotator kedua sebagai bahan menghitung Cohen\'s kappa.'],
-    '7':['Ingat bahwa sampel anotasi sengaja tidak proporsional, jadi gambaran per aplikasi diambil dari prediksi model pada semua ulasan, bukan dari persentase data anotasi.'],
-    '10':['Tulis di batasan penelitian bahwa iPusnas mendominasi (91%), iJateng hanya 114 ulasan, dan rentang ulasan 2015 sampai 2026.']},
-  Erlinda:{
-    '4':['Pasang Label Studio, buat proyek, lalu tempel isi dataset/anotasi/konfigurasi_label_studio.xml di Settings, Labeling Interface.','Mulai dari 30 abstrak di uji_coba_dua_anotator.json bersama anotator kedua, lalu anotasi 300 abstrak di tugas_label_studio.json setelah pedoman stabil.','Tambahkan contoh entitas berbahasa Inggris di pedoman, misalnya qualitative descriptive sebagai METODE.'],
-    '10':['Tulis di batasan penelitian: skripsi IPII yang diunggah hingga 29 November 2026, dengan data diambil 5 Desember 2026.']}};
-function rvSec(m){const G=REVISI[m.n];if(!G)return '';const done=G.flatMap((g,gi)=>g.items.map((_,ii)=>gi+'.'+ii)).filter(id=>isDone(`revisi:${m.h}:${id}`));let first=null,n=0,k=0;
-  const body=G.map((g,gi)=>{const LK=lkList(m,(g.t.match(/Tahap (\d+)/)||[])[1]||0,g.items);return `<div class="rg2"><h3>${esc(g.t)}</h3><ol>${g.items.map((t,ii)=>{const id=gi+'.'+ii,d=done.includes(id);n++;if(d)k++;const nx=!d&&first===null;if(nx)first=id;
-    return `<li class="${d?'dn':''}${nx?' nx':''}"><label><input type="checkbox" data-rv="${id}"${d?' checked':''}><span class="bx" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="m4 8.4 2.6 2.6 5.4-5.8"/></svg></span><span class="tx">${nx?'<em>Kerjakan dulu</em>':''}${esc(t)}</span></label>${lkHTML(LK[ii])}</li>`}).join('')}</ol></div>`}).join('');
-  return `<section class="card tk rv"><div class="ch"><h2>Revisi dari bimbingan</h2><span>${esc(REVISI_DARI)}</span></div>${body}<div class="tkf"><span>${k===n?'Semua revisi sudah kamu centang. Kabari pembimbing supaya bisa diperiksa.':`${k} dari ${n} revisi dicentang. ${ckNote()}`}</span></div></section>`}
+function rvSec(m){const {on,old}=rvSplit(m.n);if(!on.length&&!old.length)return '';let first=null,n=0,k=0;
+  const grp=g=>{const LK=lkList(m,g.no||0,g.items.map(i=>i.x));return `<div class="rg2"><h3>${esc(g.t)}</h3><ol>${g.items.map((it,ii)=>{const d=isDone(it.k);n++;if(d)k++;const nx=!d&&first===null;if(nx)first=it.k;
+    return `<li class="${d?'dn':''}${nx?' nx':''}"><label><input type="checkbox" data-rv="${esc(it.k)}"${d?' checked':''}><span class="bx" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="m4 8.4 2.6 2.6 5.4-5.8"/></svg></span><span class="tx">${nx?'<em>Kerjakan dulu</em>':''}${esc(it.x)}</span></label>${lkHTML(LK[ii])}</li>`}).join('')}</ol></div>`};
+  const body=on.map(grp).join(''),dates=on.map(g=>g.tgl).filter(Boolean).sort(),head=dates.length?tglPanjang(dates[dates.length-1]):'';
+  const arsip=old.length?`<details class="ars"><summary><span>Bimbingan sebelumnya</span><em>${old.length} bagian</em></summary>${old.map(g=>`<div class="ao"><h3>${esc(g.t)}<span>${esc(tglPanjang(g.tgl))}${g.no&&okStage(m.n,g.no)?', disetujui':''}</span></h3><ul>${g.items.map(it=>`<li class="${isDone(it.k)?'dn':''}">${esc(it.x)}</li>`).join('')}</ul></div>`).join('')}</details>`:'';
+  if(!on.length)return `<section class="card tk rv"><div class="ch"><h2>Revisi dari bimbingan</h2><span>Tidak ada revisi terbuka</span></div>${arsip}</section>`;
+  return `<section class="card tk rv"><div class="ch"><h2>Revisi dari bimbingan</h2><span>${esc(head)}</span></div>${body}<div class="tkf"><span>${k===n?'Semua revisi sudah kamu centang. Tahapnya siap dicek pembimbing.':`${k} dari ${n} revisi dicentang. ${ckNote()}`}</span></div>${arsip}</section>`}
 document.addEventListener('change',e=>{const x=e.target.closest&&e.target.closest('input[data-rv]');if(!x)return;const m=M.find(q=>q.h===decodeURIComponent(HASH).toLowerCase());if(!m)return;
-  const [gi,ii]=x.dataset.rv.split('.').map(Number),g=REVISI[m.n][gi];ckSet(`revisi:${m.h}:${x.dataset.rv}`,x.checked,{mahasiswa:m.n,daftar:'Revisi',bagian:g.t,butir:g.items[ii]||''});
-  const t=document.createElement('div');t.innerHTML=rvSec(m);x.closest('.rv').replaceWith(t.firstElementChild);
-  const nb=document.querySelector(`.rv input[data-rv="${CSS.escape(x.dataset.rv)}"]`);if(nb)nb.focus({preventScroll:true})});
+  const key=x.dataset.rv,g=(RV[m.n]||[]).find(q=>q.items.some(i=>i.k===key));if(!g)return;const it=g.items.find(i=>i.k===key);
+  ckSet(key,x.checked,{mahasiswa:m.n,daftar:'Revisi',bagian:g.t,butir:it.x});
+  const t=document.createElement('div');t.innerHTML=rvSec(m);x.closest('.rv').replaceWith(t.firstElementChild);refreshFlow();
+  const nb=document.querySelector(`.rv input[data-rv="${CSS.escape(key)}"]`);if(nb)nb.focus({preventScroll:true})});
 
 
 // ===== Tabung melayang =====

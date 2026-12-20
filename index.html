@@ -691,6 +691,15 @@ html{-webkit-tap-highlight-color:transparent}a,button{touch-action:manipulation}
 /* Area tabung hanya selebar tabung dan namanya, jadi keterangan muncul saat kursor benar-benar di atas tabung */
 .gt{justify-items:center}
 .gi{width:max-content;min-width:56px;padding:0 4px;box-sizing:border-box}
+
+/* Tabung yang sudah penuh diberi kilau kaca: pantulan tipis di sisi kiri dan seberkas cahaya yang lewat pelan tiap beberapa detik, bergantian antartabung */
+.gi .bt.full::before{content:"";position:absolute;z-index:4;left:-60%;right:-60%;top:0;height:46%;pointer-events:none;
+  background:linear-gradient(160deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.34) 48%,rgba(255,255,255,.1) 56%,rgba(255,255,255,0) 70%);
+  transform:translateY(-110%);animation:kilau 7s cubic-bezier(.45,.05,.25,1) calc(1.6s + var(--sd,0s)) infinite}
+.gi .bt.full::after{opacity:.42;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.08) 70%,rgba(255,255,255,0))}
+.gi .bt.full{box-shadow:inset 0 0 0 1px rgba(214,240,190,.35),0 6px 22px -10px rgba(126,200,69,.55)}
+@keyframes kilau{0%{transform:translateY(-110%)}24%,100%{transform:translateY(330%)}}
+@media(prefers-reduced-motion:reduce){.gi .bt.full::before{animation:none;opacity:0}}
 </style>
 <main class="wrap" id="view"><div class="sk" role="status" aria-label="Memuat data" style="padding-top:40px"><div class="skb" style="width:190px;height:14px"></div><div class="skb" style="width:min(660px,92%);height:46px;margin-top:16px"></div><div class="skb" style="width:min(480px,72%);height:16px;margin-top:16px"></div><div class="skg"><div class="skb skc"></div><div class="skb skc"></div><div class="skb skc"></div></div><div class="skb" style="height:190px;margin-top:16px;border-radius:16px"></div><div class="skb" style="height:300px;margin-top:16px;border-radius:16px"></div></div></main>
 
@@ -1080,7 +1089,7 @@ const WAVE='<svg class="wv a" viewBox="0 0 120 12" preserveAspectRatio="none" ar
 // Target bersama: satu tabung untuk tiap mahasiswa pada tahap pekan ini, tanpa peringkat
 function groupHTML(){if(!CUR.length)return '';const done=M.filter(m=>m.p>=100).length,avg=Math.round(M.reduce((q,m)=>q+m.p,0)/M.length);
   return `<section class="card grp"><div class="ch"><h2>Target bersama</h2><span>${done} dari ${M.length} menyelesaikan ${curLabel.toLowerCase()}</span></div>
-  <div class="gt">${M.map(m=>`<a href="#${m.h}" class="gi" title="${esc(m.n)}, ${m.allEst?'berjalan':m.p+'%'}"><span class="bt">${m.p>0?`<span class="liq" style="--h:${m.p}%;--c:${m.p>=100?'#7ec845':m.p>=20?'#5b95d6':'#f37b67'};--d:${m.i*.08}s">${WAVE}${m.p<100?`<i class="bb" style="left:30%;animation-delay:${m.i*.5}s"></i><i class="bb" style="left:58%;animation-delay:${m.i*.5+1.4}s"></i>`:''}</span>`:''}</span><small>${esc(m.n)}</small></a>`).join('')}</div>
+  <div class="gt">${M.map(m=>`<a href="#${m.h}" class="gi" title="${esc(m.n)}, ${m.allEst?'berjalan':m.p+'%'}"><span class="bt${m.p>=100?' full':''}" style="--sd:${(m.i*.45).toFixed(2)}s">${m.p>0?`<span class="liq" style="--h:${m.p}%;--c:${m.p>=100?'#7ec845':m.p>=20?'#5b95d6':'#f37b67'};--d:${m.i*.08}s">${WAVE}${m.p<100?`<i class="bb" style="left:30%;animation-delay:${m.i*.5}s"></i><i class="bb" style="left:58%;animation-delay:${m.i*.5+1.4}s"></i>`:''}</span>`:''}</span><small>${esc(m.n)}</small></a>`).join('')}</div>
   <div class="tkf"><span>${done===M.length?'Semua sudah selesai pekan ini.':`Rata-rata kelompok ${avg}%. ${FLW?'Tabung ikut terisi setiap kali ada yang mencentang langkah.':'Tabung ikut terisi setiap kali ada yang menyimpan hasil di folder.'}`}</span></div></section>`}
 
 // Sejak kunjungan terakhir: membandingkan progres sekarang dengan yang tersimpan di perangkat ini saat dasbor terakhir dibuka

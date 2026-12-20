@@ -266,8 +266,8 @@ html.iv .top{opacity:var(--np);z-index:99}
 /* Perayaan */
 .cel{display:flex;align-items:center;gap:16px;padding:18px 22px;overflow:hidden;background:linear-gradient(100deg,rgba(126,200,69,.14),rgba(126,200,69,.03) 60%),rgba(255,255,255,.02);box-shadow:inset 0 0 0 1px rgba(126,200,69,.3)}
 .cel b{display:block;font-size:15px;color:#c4ecaa}.cel span{font-size:14px;color:var(--ink2)}
-.cfx{flex:none;display:flex;gap:4px;align-items:flex-end;height:30px}
-.cfx i{width:8px;height:30px;border-radius:4px;background:linear-gradient(#a6e07a,#5fa83a);transform-origin:bottom;animation:cfx .9s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--i)*.12s + .2s)}
+.cfx{flex:none;width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:rgba(126,200,69,.16);box-shadow:inset 0 0 0 1px rgba(126,200,69,.32)}.cfx svg{width:26px;height:26px;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.cfx .ax{stroke:rgba(196,236,170,.45)}.cfx .ln,.cfx .ar{stroke:#a6e07a}.cfx .ln{stroke-dasharray:1;animation:cfl .9s cubic-bezier(.22,1,.36,1) .25s both}.cfx .ar{animation:cfa .35s ease 1s both}@keyframes cfl{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@keyframes cfa{from{opacity:0;transform:translate(-2px,2px)}}@media(prefers-reduced-motion:reduce){.cfx .ln,.cfx .ar{animation:none}}
+
 .cel::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.14) 45%,transparent 60%);transform:translateX(-100%);animation:csh 1.6s .6s ease both}
 @keyframes cfx{from{transform:scaleY(0)}}@keyframes csh{to{transform:translateX(100%)}}
 /* Persiapan bimbingan dan aktivitas terbaru */
@@ -402,7 +402,7 @@ footer{color:var(--faint);font-size:13px;padding:28px 0 56px}
 .hero>div:not(.acts){display:contents}
 .hero .bigr{grid-column:1;grid-row:1/3;width:78px;height:78px;align-self:center}svg.bigr text{font-size:30px}svg.bigr text.lb2{font-size:19px}
 .hero .bigr text+text{display:none}
-.hero .bigr text:first-of-type{transform:translateY(6.5px)}
+.hero .bigr text:first-of-type:not(:only-of-type){transform:translateY(6.5px)}
 .hero .two2 div:only-child>svg,.hero .two2 div:only-child>b{display:none}
 .hero .two2 div:only-child{font-size:15.5px;color:var(--ink);font-weight:500;line-height:1.35}
 .hero .lb{grid-column:2;grid-row:1;align-self:end}
@@ -559,6 +559,24 @@ html{-webkit-tap-highlight-color:transparent}a,button{touch-action:manipulation}
 /* Di HP tabung terlalu sempit untuk tulisan "Berjalan"; keterangannya pindah ke kalimat di bawah grafik */
 .estk{display:none}
 @media(max-width:760px){.bv.est{visibility:hidden}.estk{display:block}}
+
+/* Kartu pekan ini: lingkaran kecil di samping judul tahap hanya muncul kalau pekan ini ada lebih dari satu tahap */
+.hero:not(.multi) .two2 div:only-child>svg,.hero:not(.multi) .two2 div:only-child>b{display:none}
+.hero:not(.multi) .two2 div:only-child{font-size:17px;color:var(--ink);font-weight:500}
+@media(max-width:760px){
+.hero{grid-template-columns:76px minmax(0,1fr);column-gap:18px;row-gap:0;align-items:center}
+.hero .bigr{grid-column:1;grid-row:1/3;width:76px;height:76px;align-self:center;justify-self:start}
+.hero.hc .bigr{grid-row:1/4}
+.hero .lb{grid-column:2;grid-row:1;align-self:end}
+.hero .two2{grid-column:2;grid-row:2;align-self:start;margin-top:2px}
+.hero:not(.multi) .two2 div:only-child{font-size:16px;line-height:1.35}
+.hero .row{grid-column:2;grid-row:3;align-self:start;margin-top:10px}
+.hero .cdl{grid-column:1/-1;margin-top:20px}
+.hero .acts{grid-column:1/-1}
+}
+/* Nama di dalam kalimat diberi area ketuk lebih tinggi tanpa mengubah jarak baris */
+.snc a,.prep a:not(.btn),.nt p a,.nt .tx a,.pr .nm a{padding:8px 0;margin:-8px 0;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+@media(max-width:760px){.sr .ic{grid-row:1/3;align-self:start;margin-top:2px}.sr b{align-self:end}.sr .d{align-self:start}}
 </style>
 <main class="wrap" id="view"><div class="sk" role="status" aria-label="Memuat data" style="padding-top:40px"><div class="skb" style="width:190px;height:14px"></div><div class="skb" style="width:min(660px,92%);height:46px;margin-top:16px"></div><div class="skb" style="width:min(480px,72%);height:16px;margin-top:16px"></div><div class="skg"><div class="skb skc"></div><div class="skb skc"></div><div class="skb skc"></div></div><div class="skb" style="height:190px;margin-top:16px;border-radius:16px"></div><div class="skb" style="height:300px;margin-top:16px;border-radius:16px"></div></div></main>
 
@@ -680,13 +698,18 @@ let frd=wib(now);frd=new Date(Date.UTC(frd.getUTCFullYear(),frd.getUTCMonth(),fr
 while(frd.getUTCDay()!==mt.weekday||frd.getTime()<wib(now).getTime())frd=new Date(frd.getTime()+DAY);
 const fri=`${frd.getUTCDate()} ${B[frd.getUTCMonth()]}`;
 const L=DATA.links||{};const SHEET=L.sheet||'#',BIMB=L.folder||'#',MEET=L.meet||'#';
+// File di folder bimbingan selain timeline. Kalau file diganti, perbarui ID-nya di sini.
+const DOK={pedoman:'https://drive.google.com/file/d/1ZbFqcE_KORgzuEnGtEO3C0V2ozDyjhX_/view',
+  judul:'https://docs.google.com/spreadsheets/d/1t6wFNiGTo8gcQVHwF9VKaW6JZg5roEvwDC8vV5zRddE/edit',judulTab:{Shalza:1102672634,Nanda:1032456510,Ayu:33044154,Erlinda:1993229438,Zakiyah:805117063},
+  jurnal:'https://docs.google.com/spreadsheets/d/1Q2OTXwYy6ncdoO-cGqunywLasKS5fMmvffmld7OMS1k/edit',
+  notebook:'https://docs.google.com/spreadsheets/d/1TnCXwtPoAoj3Fo61RnIu-21PSzof15A6MrtWDUOTcy4/edit'};
 const closed=()=>!end||Date.now()>end;
 
 // ===== Komponen =====
 const ring=(p,c,z=18)=>{const r=6,C=2*Math.PI*r;
   if(p>=100)return `<svg class="rg" viewBox="0 0 16 16" width="${z}" height="${z}" aria-hidden="true"><circle cx="8" cy="8" r="7.2" fill="${c}"/><path d="m5 8.2 2 2 4-4.2" fill="none" stroke="#0b0c0d" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   return `<svg class="rg" viewBox="0 0 16 16" width="${z}" height="${z}" aria-hidden="true">${p>0?`<circle cx="8" cy="8" r="${r}" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="2"/><circle cx="8" cy="8" r="${r}" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-dasharray="${(C*Math.min(p,88)/100).toFixed(2)} ${C.toFixed(2)}" transform="rotate(-90 8 8)"/>`:`<circle cx="8" cy="8" r="${r}" fill="none" stroke="${c}" stroke-width="2" stroke-dasharray="1.6 2.1"/>`}</svg>`};
-const bigRing=(p,c,lab)=>{const r=54,C=2*Math.PI*r;return `<svg class="bigr" viewBox="0 0 128 128" aria-hidden="true"><circle cx="64" cy="64" r="${r}" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="11"/>${p>0?`<circle cx="64" cy="64" r="${r}" fill="none" stroke="${c}" stroke-width="11" stroke-linecap="round" stroke-dasharray="${(C*Math.min(Math.max(p,1.5),p<100?93:100)/100).toFixed(2)} ${C.toFixed(2)}" transform="rotate(-90 64 64)"/>`:''}<text x="64" y="66" text-anchor="middle"${lab?' class="lb2"':''}>${lab||p+'%'}</text><text x="64" y="84" text-anchor="middle" style="font-size:11px;font-weight:500;fill:#8f8c86;letter-spacing:0">rata-rata</text></svg>`};
+const bigRing=(p,c,lab,sub)=>{const r=54,C=2*Math.PI*r;return `<svg class="bigr" viewBox="0 0 128 128" aria-hidden="true"><circle cx="64" cy="64" r="${r}" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="11"/>${p>0?`<circle cx="64" cy="64" r="${r}" fill="none" stroke="${c}" stroke-width="11" stroke-linecap="round" stroke-dasharray="${(C*Math.min(Math.max(p,1.5),p<100?93:100)/100).toFixed(2)} ${C.toFixed(2)}" transform="rotate(-90 64 64)"/>`:''}<text x="64" y="${sub?66:72}" text-anchor="middle"${lab?' class="lb2"':''}>${lab||p+'%'}</text>${sub?`<text x="64" y="84" text-anchor="middle" style="font-size:11px;font-weight:500;fill:#8f8c86;letter-spacing:0">${sub}</text>`:''}</svg>`};
 const chip=(t,c)=>`<span class="st ${c}"><i></i>${t}</span>`;
 const ar='<svg class="i" viewBox="0 0 16 16"><path d="M5 11 11 5M6 5h5v5"/></svg>';
 const IC={ok:'<svg class="i" viewBox="0 0 16 16"><path d="m3.5 8.5 3 3 6-6.5"/></svg>',rn:'<svg class="i" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3.2l2 1.3"/></svg>',no:'<svg class="i" viewBox="0 0 16 16"><path d="M8 4.5v4M8 11v.5"/><circle cx="8" cy="8" r="6"/></svg>',bl:'<svg class="i" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.8v2.4M10.5 1.8v2.4"/></svg>'};
@@ -710,8 +733,12 @@ const roadmap=(m)=>{const all=!m;
     const st=all&&active?chip(`${vals.filter(v=>v>=100).length}/${M.length} selesai`,s[2]==='now'?'s-nw':'s-ok'):m&&active?chip(isEst(m.progress[t.no])?'Berjalan':pp+'%',pp>=100?'s-ok':pp>=20?'s-rn':'s-no'):s[0]?chip(s[0],s[1]):t.tentative?chip('Sementara','s-nx'):'';
     return `<div class="rr ${s[2]}"><span class="nd">${ring(pp,m&&active?vc(pp):(s[2]?'#4f86c6':'#76736e'))}</span><span class="k">Tahap ${esc(t.no)}</span><span class="n">${esc(t.name)}<small>${t.range}${!all&&rl&&s[2]!=='now'?', '+rl.toLowerCase():''}</small></span>${mid}<span class="w${s[2]==='now'||rl==='Besok'?' hi':''}">${rl}</span><span>${st}</span></div>`}).join('')}</section>`};
 const src=(m)=>{const R=[...(m&&m.f?[['#6f8fb5,#4a6a90','<path d="M2 4.5A1.5 1.5 0 0 1 3.5 3h2.8l1.4 1.5h4.8A1.5 1.5 0 0 1 14 6v5.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 11.5z"/>',`Folder ${esc(m.n)}`,'Folder Drive pribadi untuk mengumpulkan tugas',m.f,'Buka']]:[]),
-  ['#5a9e2f,#3f7a1e','<rect x="2.5" y="2" width="11" height="12" rx="2"/><path d="M2.5 6h11M6.5 2v12"/>','Aset skripsi','Timeline skripsi dan progres semua mahasiswa',SHEET,'Buka'],
-  ['#f37b67,#c9503d','<path d="M2 4.5A1.5 1.5 0 0 1 3.5 3h2.8l1.4 1.5h4.8A1.5 1.5 0 0 1 14 6v5.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 11.5z"/>','Folder bimbingan','Panduan dan kerangka tiap tahap',BIMB,'Buka'],
+  ['#5a9e2f,#3f7a1e','<rect x="2.5" y="2" width="11" height="12" rx="2"/><path d="M2.5 6h11M6.5 2v12"/>','Timeline skripsi','Jadwal, progres, dan centang semua mahasiswa',SHEET,'Buka'],
+  ['#b07a2e,#875a17','<path d="M4 2h5.5L12 4.5V14H4z"/><path d="M9.5 2v2.5H12M6 8h4M6 10.5h4"/>','Pedoman penulisan tugas akhir','Aturan format dan sistematika skripsi dari kampus',DOK.pedoman,'Buka'],
+  ['#8a63c9,#6440a3','<path d="M3 4h10M3 8h10M3 12h6"/>','Pilihan judul skripsi',m?`Judul, novelty, dan sumber data ${esc(m.n)}`:'Judul, novelty, dan sumber data tiap mahasiswa',m&&DOK.judulTab[m.n]!=null?DOK.judul+'#gid='+DOK.judulTab[m.n]:DOK.judul,'Buka'],
+  ['#2f8f8a,#1d6a66','<circle cx="7" cy="7" r="4.25"/><path d="m10.2 10.2 3.3 3.3"/>','Panduan mencari jurnal','Tempat mencari jurnal dan cara cek Scopus',DOK.jurnal,'Buka'],
+  ['#c2547e,#99345b','<rect x="2" y="3" width="12" height="10" rx="2"/><path d="m6.75 6 3.25 2-3.25 2z"/>','Tutorial menjalankan notebook','Langkah membuka dan menjalankan notebook di Colab',DOK.notebook,'Buka'],
+  ['#f37b67,#c9503d','<path d="M2 4.5A1.5 1.5 0 0 1 3.5 3h2.8l1.4 1.5h4.8A1.5 1.5 0 0 1 14 6v5.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 11.5z"/>','Folder bimbingan','Semua file di atas dan pintasan folder mahasiswa',BIMB,'Buka'],
   ['#2a6fb5,#0f4c81','<rect x="1.5" y="4" width="9" height="8" rx="1.5"/><path d="m10.5 7 4-2.5v7l-4-2.5"/>','Google Meet',`Setiap ${esc(mt.label)}, berikutnya ${fri}. <a class="cal-in" href="${esc(calMeet())}">Tambah ke kalender</a>`,MEET,'Gabung']];
   return `<section class="card" id="sumber" style="padding-bottom:6px"><div class="ch"><h2>Sumber skripsi</h2>${m?'':'<span>Folder pribadi ada di halaman tiap mahasiswa</span>'}</div><div class="th" style="grid-template-columns:36px minmax(0,1fr) minmax(0,1.2fr) 92px"><span></span><span>Nama</span><span>Isi</span><span></span></div>${R.map(r=>`<div class="sr"><span class="ic" style="background:linear-gradient(150deg,${r[0]})"><svg class="i" viewBox="0 0 16 16">${r[1]}</svg></span><b>${r[2]}</b><span class="d">${r[3]}</span><a class="btn" href="${esc(r[4])}" aria-label="${r[5]} ${r[2].replace(/^Folder /,"folder ").replace(/^Aset /,"aset ")}"><em style="font-style:normal">${r[5]}</em>${ar}</a></div>`).join('')}</section>`};
 const upd=DATA.updatedAt?Date.parse(DATA.updatedAt):now;
@@ -781,7 +808,7 @@ const lkHTML=l=>l?`<a class="lk" href="${esc(l.href)}" target="_blank" rel="noop
 // Tahap diagram: kalimat "Ikuti panduan" diganti langkah dari dokumen panduan_diagram_sistem tiap mahasiswa
 const stepsOf=(m,c)=>{const X=((TAMBAHAN[m.n]||{})[c.no])||[],L=sentences(descOf(m,c.no));if((c.short||'')!=='diagram')return [...L,...X];const n=m.h;
   return [...X,...L.filter(t=>!/^Ikuti panduan/.test(t)),`Buka ${(BERKAS[m.n]||{drawio:['kerangka_diagram_'+n+'.drawio']}).drawio[0]} di folder diagram_sistem dengan diagrams.net.`,'Jawab pertanyaan pemandu di panduan, lalu isi tiap kotak dengan jawabannya beserta jumlah data penting.',`Ekspor gambar sebagai PNG, Zoom 300% dan Border Width 10, lalu simpan sebagai diagram_sistem_${n}.png di folder yang sama.`,'Cek daftar periksa di panduan, lalu tambahkan _final di akhir nama kedua file saat siap diperiksa.']};
-// Centang disimpan bersama di tab Centang pada sheet aset skripsi lewat Apps Script, jadi terlihat di semua perangkat.
+// Centang disimpan bersama di tab Centang pada sheet Timeline Skripsi lewat Apps Script, jadi terlihat di semua perangkat.
 // Selama belum tersambung, centang disimpan sementara di perangkat ini dan dikirim ulang saat tersambung.
 const CK_API='https://script.google.com/macros/s/AKfycbzlVq-j8RWhmJHEFMQBCCTaN3_sjhIhTTcmfaIqCnSMHKLSnmkPtHfnGKYvFPfkBtIxew/exec';
 const CK={on:false,map:LS.get('dasbor:ck',{}),wait:LS.get('dasbor:ck:antre',{})};
@@ -827,7 +854,7 @@ function etaHTML(m){const e=eta(m),d=wib(e.at),tgl=`${d.getUTCDate()} ${B[d.getU
 function celebrateHTML(m){const k=`dasbor:raya:${m.h}`,seen=LS.get(k,null),fin=T.filter(t=>pctOf(m.progress[t.no])>=100).map(t=>t.no);
   let show=fin.filter(no=>!(seen||[]).includes(no));if(seen===null)show=show.slice(-1);if(DEMOFX&&!show.length&&fin.length)show=fin.slice(-1);
   LS.set(k,fin);if(!show.length)return '';const t=T.find(x=>x.no===show[show.length-1]);
-  return `<section class="card cel" role="status"><div class="cfx" aria-hidden="true">${[0,1,2].map(i=>`<i style="--i:${i}"></i>`).join('')}</div><div><b>Tahap ${esc(t.no)} selesai.</b><span>${esc(t.name)} sudah lengkap${show.length>1?`, bersama tahap ${esc(show.slice(0,-1).join(', '))}`:''}. Satu langkah lagi lebih dekat ke sidang.</span></div></section>`}
+  return `<section class="card cel" role="status"><div class="cfx" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="ax" d="M4 4.5V19.5H19.5"/><path class="ln" pathLength="1" d="M7.5 15.5l3.5-4 3 2.5 5-6"/><path class="ar" d="M15.5 8H19v3.5"/></svg></div><div><b>Tahap ${esc(t.no)} selesai.</b><span>${esc(t.name)} sudah lengkap${show.length>1?`, bersama tahap ${esc(show.slice(0,-1).join(', '))}`:''}. Satu langkah lagi lebih dekat ke sidang.</span></div></section>`}
 
 // Persiapan bimbingan: muncul mulai dua hari sebelum jadwal Meet sampai bimbingan dimulai
 const meetAt=frd.getTime()-TZ;
@@ -909,7 +936,7 @@ document.addEventListener('change',e=>{const x=e.target.closest&&e.target.closes
   const nb=document.querySelector(`.rv input[data-rv="${CSS.escape(x.dataset.rv)}"]`);if(nb)nb.focus({preventScroll:true})});
 
 // ===== Halaman tiap mahasiswa =====
-// Judul skripsi terpilih, diambil dari sheet aset skripsi (baris berwarna hijau; Erlinda dari sheetnya). Perbarui di sini kalau judul berubah.
+// Judul skripsi terpilih, diambil dari sheet Pilihan Judul Skripsi (baris berwarna hijau; Erlinda dari tabnya). Perbarui di sini kalau judul berubah.
 const JUDUL={
   Shalza:'Klasifikasi Aspek Multilabel dan Sentimen per Aspek pada Ulasan Aplikasi Perpustakaan Digital di Google Play Berbasis Dimensi DigiQUAL Menggunakan IndoBERT',
   Nanda:'Klasifikasi Abstrak Skripsi Berbahasa Indonesia sebagai Tulisan Manusia, Hasil Generate AI, atau Hasil Parafrase AI Menggunakan IndoBERT',
@@ -918,9 +945,9 @@ const JUDUL={
   Erlinda:'Named Entity Recognition untuk Ekstraksi Metadata Penelitian pada Abstrak Skripsi Ilmu Perpustakaan dan Informasi Islam Menggunakan XLM-RoBERTa'};
 function page(m){const s=S(m),pv=M[(m.i+M.length-1)%M.length],nx=M[(m.i+1)%M.length];
   const n1=m.p>=100?note('n-gr',IC.ok,`${curLabel} lengkap`,`Semua tugas pekan ini sudah lengkap. Siap dicek di bimbingan ${esc(mt.label.split(',')[0])} ${fri}.`):m.k?note('n-ho',IC.rn,`Kurang ${m.k.n} ${esc(m.k.u)} lagi`,`${esc(m.d)} selesai. Lengkapi sebelum ${end?fmtDay(end):''} pukul 23.59 WIB.`):m.p<20?note('n-rd',IC.no,`${esc(m.first?m.first.c.name:'Tugas pekan ini')} belum mulai`,'Segera mulai dan kabari pembimbing kalau ada kendala.'):note('n-ho',IC.rn,'Masih berjalan',`${m.allEst?esc(m.first?m.first.c.name:'Tugas pekan ini')+' sudah mulai dikerjakan':'Progres pekan ini '+m.p+'%'}. Lengkapi sebelum ${end?fmtDay(end):''} pukul 23.59 WIB.`);
-  const n2=nextStage?note('n-bl',IC.bl,`Tahap ${esc(nextStage.no)} dimulai ${rel(nextStage).toLowerCase()||fmtDay(nextStage.a)}`,`${esc(nextStage.name)}, ${nextStage.range}. ${esc(nextStage.note||'Panduan ada di folder bimbingan.')}`,.05):'';
+  const n2=nextStage?note('n-bl',IC.bl,`Tahap ${esc(nextStage.no)} dimulai ${rel(nextStage).toLowerCase()||fmtDay(nextStage.a)}`,`${esc(nextStage.name)}, ${nextStage.range}. ${esc(nextStage.note||'Uraian tugasnya muncul di halaman ini saat tahapnya dimulai.')}`,.05):'';
   return `<header class="hd"><div class="crumb"><a href="#mahasiswa">Mahasiswa</a><span>›</span><span style="color:var(--ink2)">${esc(m.n)}</span></div><h1>${esc(m.n)}</h1>${JUDUL[m.n]?`<div class="ttl"><span>Judul skripsi</span><p>${esc(JUDUL[m.n])}</p></div>`:`<p>Progres skripsi ${esc(m.n)} dan tautan yang dibutuhkan pekan ini.</p>`}<nav class="sw glass" aria-label="Pilih mahasiswa">${M.map(x=>`<a href="#${x.h}"${x===m?' class="on" aria-current="page"':''}>${ring(x.p,x.c,16)}${esc(x.n)}</a>`).join('')}</nav></header>
-  <section class="card hero" style="--c:${s[3]}">${bigRing(m.p,m.c,m.allEst?'Berjalan':'')}<div><div class="lb">Pekan ini, ${curLabel.toLowerCase()}</div><div class="two2">${CUR.map((c,j)=>`<div>${ring(m.sp[j],vc(m.sp[j]),18)}<span>Tahap ${esc(c.no)}, ${esc(c.name.toLowerCase())}</span><b>${m.estJ[j]?'':m.sp[j]+'%'}</b></div>`).join('')}</div><div class="row">${chip(s[0],s[1])}</div><div class="cdl">Batas ${end?fmtDay(end):''}, 23.59 WIB. Sisa waktu <b id="mel"></b></div>${end&&!closed()?calBtn(calDue(),'Tambah batas ke kalender'):''}${etaHTML(m)}</div><div class="acts">${m.f?`<a class="btn p" href="${esc(m.f)}">Folder Drive ${ar}</a>`:''}<a class="btn" href="${esc(SHEET)}">Aset skripsi ${ar}</a></div></section>
+  <section class="card hero${CUR.length>1?' multi':''}${m.allEst&&s[0]==='Berjalan'?'':' hc'}" style="--c:${s[3]}">${bigRing(m.p,m.c,m.allEst?'Berjalan':'',CUR.length>1?'rata-rata':'')}<div><div class="lb">${CUR.length>1?'Pekan ini, '+curLabel.toLowerCase():'Pekan ini'}</div><div class="two2">${CUR.map((c,j)=>`<div>${ring(m.sp[j],vc(m.sp[j]),18)}<span>Tahap ${esc(c.no)}, ${esc(c.name.toLowerCase())}</span><b>${m.estJ[j]?'':m.sp[j]+'%'}</b></div>`).join('')}</div>${m.allEst&&s[0]==='Berjalan'?'':`<div class="row">${chip(s[0],s[1])}</div>`}<div class="cdl">Batas ${end?fmtDay(end):''}, 23.59 WIB. Sisa waktu <b id="mel"></b></div>${end&&!closed()?calBtn(calDue(),'Tambah batas ke kalender'):''}${etaHTML(m)}</div><div class="acts">${m.f?`<a class="btn p" href="${esc(m.f)}">Folder Drive ${ar}</a>`:''}<a class="btn" href="${esc(SHEET)}">Timeline ${ar}</a></div></section>
   <div class="nts${(m.od.length?1:0)+1+(n2?1:0)===2?' two':''}">${m.od.length?note('n-rd',IC.no,'Tunggakan tahap sebelumnya',`${esc(m.odText)}. Selesaikan bersama tugas pekan ini.`):''}${n1}${n2}</div>
   ${celebrateHTML(m)}${prepHTML(m)}${rvSec(m)}${tasksHTML(m)}
   ${trend(m)}${roadmap(m)}${src(m)}
@@ -956,7 +983,10 @@ function route(){const h=decodeURIComponent(HASH).toLowerCase(),ni=M.findIndex(x
 function swEdges(){const w=document.querySelector('.sw');if(!w)return;const f=()=>{const max=w.scrollWidth-w.clientWidth;w.classList.toggle('fl',w.scrollLeft>2);w.classList.toggle('fr',w.scrollLeft<max-2)};if(!w.dataset.e){w.dataset.e=1;w.addEventListener('scroll',f,{passive:true})}f()}
 addEventListener('resize',()=>swEdges(),{passive:true});
 function renderRoute(){const h=decodeURIComponent(HASH).toLowerCase(),m=M.find(x=>x.h===h);
-  if(m){cur='m';E('view').innerHTML=page(m);document.title=`${m.n} – Bimbingan Skripsi`;mark('mahasiswa');const o=document.querySelector('.sw a.on');if(o)o.scrollIntoView({inline:'center',block:'nearest'});scrollTo({top:0});swEdges()}
+  if(m){cur='m';const w0=document.querySelector('.sw'),sl=w0?w0.scrollLeft:null;E('view').innerHTML=page(m);document.title=`${m.n} – Bimbingan Skripsi`;mark('mahasiswa');scrollTo({top:0});
+    // Deret nama tetap di posisi geser sebelumnya, lalu bergeser halus ke nama yang dipilih supaya tidak melompat saat pindah halaman
+    const w=document.querySelector('.sw'),o=w&&w.querySelector('a.on');if(w&&o){const t=Math.max(0,o.getBoundingClientRect().left-w.getBoundingClientRect().left+w.scrollLeft-(w.clientWidth-o.offsetWidth)/2);
+      if(sl!==null&&window.__vt){w.scrollLeft=sl;setTimeout(()=>w.scrollTo({left:t,behavior:RM.matches?'auto':'smooth'}),280)}else w.scrollLeft=t}swEdges()}
   else if(h==='mahasiswa'){cur='s';E('view').innerHTML=students();document.title='Mahasiswa – Bimbingan Skripsi';mark('mahasiswa');scrollTo({top:0})}
   else{if(cur!=='o'){cur='o';E('view').innerHTML=overview();document.title='Dasbor Bimbingan Skripsi'}
     const el=h&&document.getElementById(h);if(el)el.scrollIntoView({behavior:'smooth'});else scrollTo({top:0,behavior:'smooth'});spy()}
@@ -965,10 +995,16 @@ function renderRoute(){const h=decodeURIComponent(HASH).toLowerCase(),m=M.find(x
 const RM=matchMedia('(prefers-reduced-motion: reduce)');let rgIO=null;
 const RG_ROW='.rr,.sr,.pr,.pk,.sw a,.who,.hero,.strip>div';
 function popWho(){if(window.__calm){window.__calm=false;document.querySelectorAll('#view svg.rg,#view svg.bigr').forEach(g=>g.dataset.a=1);return}if(RM.matches||!('IntersectionObserver' in window)||!Element.prototype.animate)return;
-  const gs=new Set();document.querySelectorAll('#view svg.rg:not([data-a]),#view svg.bigr:not([data-a])').forEach(g=>{g.dataset.a=1;g.classList.add('pre');gs.add(g.closest('section,.pick,.sw,.nts')||g.parentElement)});
+  // Saat pindah halaman, lingkaran yang sudah terlihat tidak dimunculkan ulang dari kecil supaya tidak tampak melompat.
+  // Lingkaran besar cukup terisi dari nol, lingkaran di bawah layar tetap muncul saat digulir.
+  const later=!!window.__vt,gs=new Set();document.querySelectorAll('#view svg.rg:not([data-a]),#view svg.bigr:not([data-a])').forEach(g=>{g.dataset.a=1;
+    if(later){const b=g.getBoundingClientRect();if(b.top<innerHeight&&b.bottom>0){if(g.classList.contains('bigr'))fillBig(g);return}}
+    g.classList.add('pre');gs.add(g.closest('section,.pick,.sw,.nts')||g.parentElement)});
   if(!gs.size)return;
   rgIO=rgIO||new IntersectionObserver(es=>{for(const e of es){if(!e.isIntersecting)continue;rgIO.unobserve(e.target);playRings(e.target)}},{rootMargin:'0px 0px -10% 0px'});
   gs.forEach(g=>rgIO.observe(g))}
+function fillBig(g){const ci=g.querySelectorAll('circle')[1];if(!ci||!Element.prototype.animate)return;const t=ci.getAttribute('stroke-dasharray');
+  ci.animate([{strokeDasharray:'0 '+t.split(' ')[1]},{strokeDasharray:t}],{duration:900,delay:220,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'})}
 function playRings(box){if(document.documentElement.classList.contains('iv')){setTimeout(()=>playRings(box),150);return}
   const ez='cubic-bezier(.22,1,.36,1)';let row=null,r=-1,c=0;
   box.querySelectorAll('svg.rg.pre,svg.bigr.pre').forEach(g=>{const rw=g.closest(RG_ROW)||g.parentElement;if(rw!==row){row=rw;r++;c=0}else c++;

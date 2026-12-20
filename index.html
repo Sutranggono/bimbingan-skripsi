@@ -983,7 +983,7 @@ const ckRefresh=()=>{const m=M.find(q=>q.h===decodeURIComponent(HASH).toLowerCas
   document.querySelectorAll('.tk[data-no]').forEach(el=>{const c=CUR.find(q=>q.no===el.dataset.no);if(!c)return;const t=document.createElement('div');t.innerHTML=taskSec(m,c);el.replaceWith(t.firstElementChild)});
   const rv=document.querySelector('.rv');if(rv){const t=document.createElement('div');t.innerHTML=rvSec(m);rv.replaceWith(t.firstElementChild)}};
 const ckFlush=()=>Promise.all(Object.entries(CK.wait).map(([k,v])=>ckPost(Object.assign({aksi:'centang'},v)).then(j=>{delete CK.wait[k];LS.set('dasbor:ck:antre',CK.wait);return j}))).catch(()=>null);
-ckPost({aksi:'baca'}).then(j=>{ckApply(j);return Object.keys(CK.wait).length?ckFlush().then(()=>ckPost({aksi:'baca'}).then(ckApply)):0}).then(ckRefresh).catch(()=>{});
+ckPost({aksi:'baca'}).then(j=>{ckApply(j);return Object.keys(CK.wait).length?ckFlush().then(()=>ckPost({aksi:'baca'}).then(ckApply)):0}).then(()=>{ckRefresh();refreshFlow()}).catch(()=>{});
 function ckSet(k,done,info){CK.map[k]=done;if(!done)delete CK.map[k];LS.set('dasbor:ck',CK.map);
   const body=Object.assign({aksi:'centang',kunci:k,selesai:done},info);
   ckPost(body).then(j=>{delete CK.wait[k];LS.set('dasbor:ck:antre',CK.wait);ckApply(j);ckRefresh()}).catch(()=>{CK.wait[k]=body;LS.set('dasbor:ck:antre',CK.wait);CK.on=false;ckRefresh()})}
@@ -1021,9 +1021,12 @@ function applyFlow(){if(!FLW)return;
         else if(pctOf(pr)>=100)P[t.no]=Object.assign({},pr,{fl:'siap'})}}})}
 applyFlow();buildM();
 // Setelah mencentang, angka dan status di bagian atas halaman diperbarui di tempat tanpa memuat ulang
-function refreshFlow(){if(!FLW)return;applyFlow();buildM();const m=M.find(q=>q.h===decodeURIComponent(HASH).toLowerCase());if(!m)return;
-  const t=document.createElement('div');t.innerHTML=page(m);
-  for(const sel of ['.hero','.nts']){const a=document.querySelector('#view '+sel),b=t.querySelector(sel);if(a&&b){b.querySelectorAll('svg.rg,svg.bigr').forEach(g=>g.dataset.a=1);a.replaceWith(b)}}}
+function refreshFlow(){if(!FLW)return;applyFlow();buildM();const mark=b=>{b.querySelectorAll('svg.rg,svg.bigr').forEach(g=>g.dataset.a=1);return b};
+  const swap=(html,sels)=>{const t=document.createElement('div');t.innerHTML=html;for(const sel of sels){const a=document.querySelector('#view '+sel),b=t.querySelector(sel);if(a&&b)a.replaceWith(mark(b))}};
+  const m=M.find(q=>q.h===decodeURIComponent(HASH).toLowerCase());
+  if(m){swap(page(m),['.hero','.nts']);return}
+  // Di Beranda, kartu yang angkanya bergantung pada centang ikut diperbarui tanpa memuat ulang
+  if(cur==='o'){swap(overview(),['.rvw','.nts','.grp','#progres']);try{sortRows(false)}catch(e){}externals()}}
 // Antrean pemeriksaan untuk pembimbing di Beranda: siapa yang siap dicek, siapa yang perlu revisi, dan siapa yang masih mengerjakan
 function reviewHTML(){if(!FLW)return '';const Q={siap:[],revisi:[],jalan:[]};
   for(const m of M)for(const t of T){const pr=m.progress[t.no]||{};if(!pr.fl||pr.fl==='ok')continue;if(!(CUR.includes(t)||now>t.b))continue;

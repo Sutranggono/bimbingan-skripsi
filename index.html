@@ -1030,7 +1030,7 @@ function reviewHTML(){if(!FLW)return '';const Q={siap:[],revisi:[],jalan:[]};
   const belum=M.filter(m=>CUR.some(c=>{const pr=m.progress[c.no]||{};return !pr.fl}));
   return `<section class="card rvw" id="pemeriksaan"><div class="ch"><h2>Pemeriksaan</h2><span>${Q.siap.length?Q.siap.length+' tahap siap dicek':'Belum ada yang siap dicek'}</span></div>
   ${grp('siap','Siap dicek','q-ok')}${grp('revisi','Perlu revisi','q-rv')}${grp('jalan','Masih mengerjakan','q-rn')}${belum.length?`<div class="rq q-no"><h3>Belum mencentang<span>${belum.length}</span></h3><p>${nlink(belum)} belum mencentang langkah apa pun pekan ini.</p></div>`:''}
-  <div class="tkf"><span>Setujui tahap dengan mencentang kolom Disetujui di tab Timeline Skripsi. Untuk revisi, tambahkan baris Revisi di tab Centang.</span><a class="btn" href="${esc(SHEET)}">Timeline ${ar}</a></div></section>`}
+  <div class="tkf"><span>Kalau hasilnya aman, centang kolom Disetujui di tab Timeline Skripsi. Kalau perlu perbaikan, tulis tiap poin revisi sebagai baris baru di tab Centang.</span><a class="btn" href="${esc(SHEET)}">Timeline ${ar}</a></div></section>`}
 
 // Tugas pekan ini: uraian dipecah per kalimat jadi daftar yang bisa dicentang sendiri; langkah pertama yang belum dicentang ditandai sebagai langkah berikutnya
 const taskSec=(m,c,anim)=>{const L=stepsOf(m,c);if(!L.length)return '';

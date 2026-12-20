@@ -678,7 +678,16 @@ html{-webkit-tap-highlight-color:transparent}a,button{touch-action:manipulation}
 .ao{padding:0 18px 14px}
 }
 @media(prefers-reduced-motion:reduce){.tk .lw{transition:none}.tk.selesai .fin{animation:none}}
-.tk.selesai .tkf span:empty{display:none}.tk.selesai .tkf:not(:has(.btn)){display:none}.tk.selesai .tkf{justify-content:flex-end;padding-top:14px}.tk.selesai:not(:has(.tkf .btn)) .fin{margin-bottom:22px}@media(max-width:760px){.tk.selesai:not(:has(.tkf .btn)) .fin{margin-bottom:18px}}
+.tk.selesai .tkf span:empty{display:none}.tk.selesai .tkf:not(:has(.btn)){display:none}.tk.selesai .tkf{justify-content:flex-end;padding-top:14px}
+
+/* Kartu Pemeriksaan: jarak teks ke garis pemisah sama dengan garis ke judul kelompok berikutnya, 16px di layar lebar dan 14px di HP */
+.rq{padding:16px 22px 5px}
+.rq p{margin:0 0 11px}
+.rvw .tkf{padding-top:15px}
+.tk.selesai .fin{margin-bottom:20px}
+@media(max-width:760px){.rq{padding:14px 18px 4px}.rq p{margin-bottom:10px}.rvw .tkf{padding-top:14px}.tk.selesai .fin{margin-bottom:18px;padding:16px}}
+.rvw .rq:has(+.tkf){padding-bottom:0}.rvw .rq:has(+.tkf) p{margin-bottom:13px}.rvw .tkf{padding-top:0}
+@media(max-width:760px){.rvw .rq:has(+.tkf) p{margin-bottom:10px}.rvw .tkf{padding-top:8px}}
 </style>
 <main class="wrap" id="view"><div class="sk" role="status" aria-label="Memuat data" style="padding-top:40px"><div class="skb" style="width:190px;height:14px"></div><div class="skb" style="width:min(660px,92%);height:46px;margin-top:16px"></div><div class="skb" style="width:min(480px,72%);height:16px;margin-top:16px"></div><div class="skg"><div class="skb skc"></div><div class="skb skc"></div><div class="skb skc"></div></div><div class="skb" style="height:190px;margin-top:16px;border-radius:16px"></div><div class="skb" style="height:300px;margin-top:16px;border-radius:16px"></div></div></main>
 

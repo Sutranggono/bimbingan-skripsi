@@ -266,8 +266,8 @@ html.iv .top{opacity:var(--np);z-index:99}
 /* Perayaan */
 .cel{display:flex;align-items:center;gap:16px;padding:18px 22px;overflow:hidden;background:linear-gradient(100deg,rgba(126,200,69,.14),rgba(126,200,69,.03) 60%),rgba(255,255,255,.02);box-shadow:inset 0 0 0 1px rgba(126,200,69,.3)}
 .cel b{display:block;font-size:15px;color:#c4ecaa}.cel span{font-size:14px;color:var(--ink2)}
-.cfx{flex:none;display:flex;gap:4px;align-items:flex-end;height:30px}
-.cfx i{width:8px;height:30px;border-radius:4px;background:linear-gradient(#a6e07a,#5fa83a);transform-origin:bottom;animation:cfx .9s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--i)*.12s + .2s)}
+.cfx{flex:none;width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:rgba(126,200,69,.16);box-shadow:inset 0 0 0 1px rgba(126,200,69,.32)}.cfx svg{width:26px;height:26px;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.cfx .ax{stroke:rgba(196,236,170,.45)}.cfx .ln,.cfx .ar{stroke:#a6e07a}.cfx .ln{stroke-dasharray:1;animation:cfl .9s cubic-bezier(.22,1,.36,1) .25s both}.cfx .ar{animation:cfa .35s ease 1s both}@keyframes cfl{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@keyframes cfa{from{opacity:0;transform:translate(-2px,2px)}}@media(prefers-reduced-motion:reduce){.cfx .ln,.cfx .ar{animation:none}}
+
 .cel::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.14) 45%,transparent 60%);transform:translateX(-100%);animation:csh 1.6s .6s ease both}
 @keyframes cfx{from{transform:scaleY(0)}}@keyframes csh{to{transform:translateX(100%)}}
 /* Persiapan bimbingan dan aktivitas terbaru */
@@ -854,7 +854,7 @@ function etaHTML(m){const e=eta(m),d=wib(e.at),tgl=`${d.getUTCDate()} ${B[d.getU
 function celebrateHTML(m){const k=`dasbor:raya:${m.h}`,seen=LS.get(k,null),fin=T.filter(t=>pctOf(m.progress[t.no])>=100).map(t=>t.no);
   let show=fin.filter(no=>!(seen||[]).includes(no));if(seen===null)show=show.slice(-1);if(DEMOFX&&!show.length&&fin.length)show=fin.slice(-1);
   LS.set(k,fin);if(!show.length)return '';const t=T.find(x=>x.no===show[show.length-1]);
-  return `<section class="card cel" role="status"><div class="cfx" aria-hidden="true">${[0,1,2].map(i=>`<i style="--i:${i}"></i>`).join('')}</div><div><b>Tahap ${esc(t.no)} selesai.</b><span>${esc(t.name)} sudah lengkap${show.length>1?`, bersama tahap ${esc(show.slice(0,-1).join(', '))}`:''}. Satu langkah lagi lebih dekat ke sidang.</span></div></section>`}
+  return `<section class="card cel" role="status"><div class="cfx" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="ax" d="M4 4.5V19.5H19.5"/><path class="ln" pathLength="1" d="M7.5 15.5l3.5-4 3 2.5 5-6"/><path class="ar" d="M15.5 8H19v3.5"/></svg></div><div><b>Tahap ${esc(t.no)} selesai.</b><span>${esc(t.name)} sudah lengkap${show.length>1?`, bersama tahap ${esc(show.slice(0,-1).join(', '))}`:''}. Satu langkah lagi lebih dekat ke sidang.</span></div></section>`}
 
 // Persiapan bimbingan: muncul mulai dua hari sebelum jadwal Meet sampai bimbingan dimulai
 const meetAt=frd.getTime()-TZ;

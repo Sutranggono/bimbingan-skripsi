@@ -577,6 +577,40 @@ html{-webkit-tap-highlight-color:transparent}a,button{touch-action:manipulation}
 /* Nama di dalam kalimat diberi area ketuk lebih tinggi tanpa mengubah jarak baris */
 .snc a,.prep a:not(.btn),.nt p a,.nt .tx a,.pr .nm a{padding:8px 0;margin:-8px 0;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 @media(max-width:760px){.sr .ic{grid-row:1/3;align-self:start;margin-top:2px}.sr b{align-self:end}.sr .d{align-self:start}}
+
+/* Jarak di kartu pekan ini dibuat seragam: judul 6px, status 10px, batas waktu 16px, lalu tiap baris berikutnya 12px */
+.hero .lb{margin:0}
+.hero .two2{margin-top:6px}
+.hero .row{margin-top:10px}
+.hero .cdl{margin-top:16px}
+.hero .cdl b{white-space:nowrap}
+.hero .cal{margin-top:12px}
+.hero .eta{margin-top:12px}
+@media(max-width:760px){.hero .cdl{margin-top:20px}.hero .acts{margin-top:20px}}
+
+/* Satu ukuran jarak untuk seluruh halaman: 24px di bawah judul halaman, 16px antarkartu dan antarcatatan */
+#view>.hd+*{margin-top:24px}
+.nts{gap:16px}
+.card+.nts,.nts+.card,.card+.pn{margin-top:16px}
+.pick{gap:16px}
+.pn{gap:16px}
+@media(max-width:760px){.pick{gap:12px}}
+@media(min-width:761px){.pl .ch .srt{margin-top:-6px;margin-bottom:-6px}}
+
+/* Ruang dalam kartu seragam: 20px atas bawah dan 22px kiri kanan di layar lebar, 18px di HP */
+.hero{padding:20px 22px}
+.cel{padding:20px 22px}
+.nt{padding:20px 22px}
+.strip>div{padding:20px 22px}
+.tr{padding-bottom:20px}
+@media(max-width:760px){.hero,.cel,.nt,.strip>div{padding:18px}.tr{padding-bottom:18px}}
+
+/* Kartu tahap selesai memakai ukuran ikon, jarak, dan perataan yang sama dengan kartu catatan */
+.cel{align-items:flex-start;gap:14px}
+.cfx{width:36px;height:36px;border-radius:9px}
+.cfx svg{width:22px;height:22px}
+/* Daftar revisi dan daftar tugas sejajar: lingkaran centang dan kotak sorotan berada di posisi yang sama */
+@media(max-width:760px){.card.rv .rg2{padding-left:18px;padding-right:18px}.card.rv ol{margin-left:-18px;margin-right:-18px}}
 </style>
 <main class="wrap" id="view"><div class="sk" role="status" aria-label="Memuat data" style="padding-top:40px"><div class="skb" style="width:190px;height:14px"></div><div class="skb" style="width:min(660px,92%);height:46px;margin-top:16px"></div><div class="skb" style="width:min(480px,72%);height:16px;margin-top:16px"></div><div class="skg"><div class="skb skc"></div><div class="skb skc"></div><div class="skb skc"></div></div><div class="skb" style="height:190px;margin-top:16px;border-radius:16px"></div><div class="skb" style="height:300px;margin-top:16px;border-radius:16px"></div></div></main>
 
@@ -709,7 +743,7 @@ const closed=()=>!end||Date.now()>end;
 const ring=(p,c,z=18)=>{const r=6,C=2*Math.PI*r;
   if(p>=100)return `<svg class="rg" viewBox="0 0 16 16" width="${z}" height="${z}" aria-hidden="true"><circle cx="8" cy="8" r="7.2" fill="${c}"/><path d="m5 8.2 2 2 4-4.2" fill="none" stroke="#0b0c0d" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   return `<svg class="rg" viewBox="0 0 16 16" width="${z}" height="${z}" aria-hidden="true">${p>0?`<circle cx="8" cy="8" r="${r}" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="2"/><circle cx="8" cy="8" r="${r}" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-dasharray="${(C*Math.min(p,88)/100).toFixed(2)} ${C.toFixed(2)}" transform="rotate(-90 8 8)"/>`:`<circle cx="8" cy="8" r="${r}" fill="none" stroke="${c}" stroke-width="2" stroke-dasharray="1.6 2.1"/>`}</svg>`};
-const bigRing=(p,c,lab,sub)=>{const r=54,C=2*Math.PI*r;return `<svg class="bigr" viewBox="0 0 128 128" aria-hidden="true"><circle cx="64" cy="64" r="${r}" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="11"/>${p>0?`<circle cx="64" cy="64" r="${r}" fill="none" stroke="${c}" stroke-width="11" stroke-linecap="round" stroke-dasharray="${(C*Math.min(Math.max(p,1.5),p<100?93:100)/100).toFixed(2)} ${C.toFixed(2)}" transform="rotate(-90 64 64)"/>`:''}<text x="64" y="${sub?66:72}" text-anchor="middle"${lab?' class="lb2"':''}>${lab||p+'%'}</text>${sub?`<text x="64" y="84" text-anchor="middle" style="font-size:11px;font-weight:500;fill:#8f8c86;letter-spacing:0">${sub}</text>`:''}</svg>`};
+const bigRing=(p,c,lab,sub)=>{const r=54,C=2*Math.PI*r;return `<svg class="bigr" viewBox="4.5 4.5 119 119" aria-hidden="true"><circle cx="64" cy="64" r="${r}" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="11"/>${p>0?`<circle cx="64" cy="64" r="${r}" fill="none" stroke="${c}" stroke-width="11" stroke-linecap="round" stroke-dasharray="${(C*Math.min(Math.max(p,1.5),p<100?93:100)/100).toFixed(2)} ${C.toFixed(2)}" transform="rotate(-90 64 64)"/>`:''}<text x="64" y="${sub?66:72}" text-anchor="middle"${lab?' class="lb2"':''}>${lab||p+'%'}</text>${sub?`<text x="64" y="84" text-anchor="middle" style="font-size:11px;font-weight:500;fill:#8f8c86;letter-spacing:0">${sub}</text>`:''}</svg>`};
 const chip=(t,c)=>`<span class="st ${c}"><i></i>${t}</span>`;
 const ar='<svg class="i" viewBox="0 0 16 16"><path d="M5 11 11 5M6 5h5v5"/></svg>';
 const IC={ok:'<svg class="i" viewBox="0 0 16 16"><path d="m3.5 8.5 3 3 6-6.5"/></svg>',rn:'<svg class="i" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3.2l2 1.3"/></svg>',no:'<svg class="i" viewBox="0 0 16 16"><path d="M8 4.5v4M8 11v.5"/><circle cx="8" cy="8" r="6"/></svg>',bl:'<svg class="i" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.8v2.4M10.5 1.8v2.4"/></svg>'};

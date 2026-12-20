@@ -247,7 +247,7 @@ html.iv .top{opacity:var(--np);z-index:99}
 /* Tugas pekan ini */
 .tk ol{list-style:none;margin:0;padding:12px 10px 0;display:grid;gap:2px}
 .tk li label{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;align-items:start;padding:10px 12px;border-radius:10px;cursor:pointer;transition:background .15s}
-.tk li label:hover{background:rgba(255,255,255,.035)}
+.tk li{border-radius:10px;transition:background .15s}.tk li:hover{background:rgba(255,255,255,.035)}.tk li label:hover{background:none}.tk .lk{display:inline-flex;align-items:center;gap:4px;min-height:32px;box-sizing:border-box;margin:-4px 0 10px 46px;padding:4px 12px;border-radius:999px;font-size:12.5px;font-weight:500;color:#8fb6e3;background:rgba(79,134,198,.12);text-decoration:none;transition:background .15s}.tk .lk:hover{background:rgba(79,134,198,.22)}.tk .lk:focus-visible{outline:2px solid #8fb6e3;outline-offset:2px}.tk li.dn .lk{opacity:.55}
 .tk input{position:absolute;opacity:0;width:1px;height:1px}
 .tk .bx{width:20px;height:20px;margin-top:1px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.22);display:grid;place-items:center;transition:background .2s,box-shadow .2s}
 .tk .bx svg{width:14px;height:14px;fill:none;stroke:#08090b;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:14;stroke-dashoffset:14;transition:stroke-dashoffset .25s ease .05s}
@@ -255,11 +255,11 @@ html.iv .top{opacity:var(--np);z-index:99}
 .tk li.dn .bx{background:#7ec845;box-shadow:none}.tk li.dn .bx svg{stroke-dashoffset:0}
 .tk .tx{font-size:14.5px;line-height:1.55;color:var(--ink2);text-wrap:pretty}
 .tk li.dn .tx{color:var(--faint);text-decoration:line-through;text-decoration-color:rgba(255,255,255,.18)}
-.tk li.nx label{background:rgba(79,134,198,.10);box-shadow:inset 0 0 0 1px rgba(79,134,198,.28)}
+.tk li.nx{background:rgba(79,134,198,.10);box-shadow:inset 0 0 0 1px rgba(79,134,198,.28)}
 .tk li.nx .bx{box-shadow:inset 0 0 0 1.5px #8fb6e3}
 .tk .tx em{display:block;font-style:normal;font-size:12.5px;font-weight:600;color:#8fb6e3;margin-bottom:2px}
 /* Revisi dari bimbingan */
-.rv .rg2{padding:16px 22px 0}.rv .rg2+.rg2{margin-top:6px;border-top:1px solid var(--line)}.rv h3{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0;font-size:13.5px;font-weight:600;color:var(--ink2)}.rv h3 a{font-weight:500;font-size:13px;color:var(--mute);display:inline-flex;align-items:center;gap:4px;white-space:nowrap}.rv h3 a:hover{color:var(--ink)}.rv h3 a .i{width:12px;height:12px}.rv ol{padding:8px 0 0;margin:0 -12px}.rv li.nx label{background:rgba(243,123,103,.09);box-shadow:inset 0 0 0 1px rgba(243,123,103,.28)}.rv li.nx .bx{box-shadow:inset 0 0 0 1.5px #f5a08f}.rv .tx em{color:#f5a08f}@media(max-width:760px){.rv .rg2{padding:14px 18px 0}.rv ol{margin:0 -10px}.rv h3{flex-wrap:wrap}}
+.rv .rg2{padding:16px 22px 0}.rv .rg2+.rg2{margin-top:6px;border-top:1px solid var(--line)}.rv h3{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0;font-size:13.5px;font-weight:600;color:var(--ink2)}.rv h3 a{font-weight:500;font-size:13px;color:var(--mute);display:inline-flex;align-items:center;gap:4px;white-space:nowrap}.rv h3 a:hover{color:var(--ink)}.rv h3 a .i{width:12px;height:12px}.rv ol{padding:8px 0 0;margin:0 -12px}.rv li.nx{background:rgba(243,123,103,.09);box-shadow:inset 0 0 0 1px rgba(243,123,103,.28)}.rv li.nx .bx{box-shadow:inset 0 0 0 1.5px #f5a08f}.rv .tx em{color:#f5a08f}@media(max-width:760px){.rv .rg2{padding:14px 18px 0}.rv ol{margin:0 -10px}.rv h3{flex-wrap:wrap}}
 /* Proyeksi selesai */
 .eta{margin-top:12px;font-size:13.5px;line-height:1.5;color:var(--mute);max-width:60ch}
 .eta b{font-weight:600}.eta.ok b{color:#9fdc6f}.eta.lg b{color:#f5a08f}
@@ -730,9 +730,44 @@ const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.par
 const DEMOFX=!!window.__DEMOFX;
 const sentences=t=>String(t||'').replace(/\s+/g,' ').trim().split(/(?<=\.)\s+(?=[A-Z])/).filter(Boolean);
 const descOf=(m,no)=>{const pr=m.progress[no];return pr&&pr.desc?pr.desc:(URAIAN[m.n]||{})[no]||''};
+// Pintasan file dan folder tiap mahasiswa (ID Drive, diambil 20 Desember 2026). Kalau file dibuat ulang, perbarui ID-nya di sini.
+const BERKAS={
+  Shalza:{nb:'1AL4UvdLdbQYdZOOOh5YQI90ngFlLCozd',drawio:['diagram_sistem_shalza.drawio','1KrjbXeQtZohtou0A57sN7VFFkmn5Jbk9'],panduan:'1ZDNs_TeZBBIAzinh78B5eN5oAG07qt2f6h43YHqQOOM',ringkasan:'1DC8AViR7EJRL-VMMfa2hP5_NCL0-471iZJ6JdEyyNtY',
+    f:{referensi_jurnal:'19i2voYjE1XDuglHOdkLWw95CDA3NkmUh',dataset:'1ZzbQ03B8azT91QSYayguKSYRLZaxTOnB',diagram_sistem:'1S02FUPPYk_ucoXX4j5V0FGeah0NGua4t',anotasi:'1NkSquy5tw39QNbYuBjmuyNoeUZklr3PA',eksperimen:'1U_jY7DYiUhRsD-9qEFtPTornVsznDqMb',draf_skripsi:'1gXGjdgEcfwUMBczfk3PXywIOtmIglte0'}},
+  Nanda:{nb:'1kCIuO10G55lAII2PJZ1jVWcyZtAW3WDD',drawio:['diagram_sistem_nanda.drawio','1oKtnG4Wn1idJnOQ27hBZOt7DiUjp1HFo'],panduan:'1XU0PEarx4Tf99wIOewAr-qGDU9AYJ5_goMmYgPEs31I',ringkasan:'1pptLIN2-EVxQ_qPvffqlTRBgGSAmzJQUheygT2fSwsU',
+    f:{referensi_jurnal:'170s4o-uWi-Kz9SDHZXyx05TWvtk_psb-',dataset:'1rN1cTdahELw9Z0cqWtKl02ld5_-K1ZHm',diagram_sistem:'1klSHa2nS-m-pVKsKBBj-udIqKM25I978',anotasi:'19t-IpY5_--_u6vif00OR1qPyx--dhA0C',eksperimen:'1GZaiDsYBbYsU3Jf7C_yUprcHTifxqjSP',draf_skripsi:'1j_5u3kYMuPa-oj00nZIEn3E_AMI1weY7'}},
+  Ayu:{nb:'1vjoTtUzG7FuM-8kkh_3DYdCFfi2j3CpQ',drawio:['diagram_sistem_ayu.drawio','1XMra2-A8zcOfAi3yJK-mzXNsSaj5hgoy'],panduan:'158kOLm4C4N_fMtegElrnTn1Y1CINBRPtXQoyiERu4HY',ringkasan:'1AFl5ppIv3iHvpMRA9LVCzcD5B6wToTsi0iqJYbpSDkc',
+    f:{referensi_jurnal:'1ahMtsMb_3xSl7AZXKKciuhEMR__7TlAz',dataset:'1B62oP7JGl67K-Xy8GHJYas2gwsmsqPEI',diagram_sistem:'1NyFevotauH0_vnd6fq0V0BJA8U57QpzH',anotasi:'1owXXVWTYsELA0SUzWcHF-piDPCWGHHYo',eksperimen:'1b7OEQC6izOasj2_r1rLC-lxQPldpsB9U',draf_skripsi:'14v5lLJt1qR8XCK-lVUA6cnhE1lUq3ubA',tanda_tangan:'1AE2CPu1zop6MATLfovP0KpAh24ecA3_i'}},
+  Erlinda:{nb:'1EvdK5wQM8rqTSYEtNdzfYHkwznjPZyeM',drawio:['kerangka_diagram_erlinda.drawio','1EPJxgHaUhFYBKoSwmbIXflwEnwxwWB7x'],panduan:'1qO2xv0oZ8RDQWnSzZ_Ije4bXJmjLOU5HU44JGVgv89A',ringkasan:'1pcm4BxZCgkTqeEFULajV3XUuJVf4tYPvvfZoROi7b7Q',
+    f:{referensi_jurnal:'1J_kwuUEzVtQqwNjs-eAr2-34vsX44UBT',dataset:'1xUHENg0ZQ-VPwud7Hi2pznYj0nHqTbhj',diagram_sistem:'15bv7vDYpVntEkfIqkJu8kcVRrllnViu0',anotasi:'1jDZJ1OCaZenuPzxOd1q1CPiaOfhVukDm',eksperimen:'16L1pAnsrm9V9BJOFuxCb_OhKGzZYf0VU',draf_skripsi:'1X_k6lYsw5fFSl8hSA6K7rLi4RynHME15'}},
+  Zakiyah:{nb:'1UgGYF26XwVWkn2jFsbpp6xd1d3sgfPBW',drawio:['kerangka_diagram_zakiyah.drawio','1pPLZ1cGF9fAJ4vo67uzzjNqtCg29mgBI'],panduan:'1i0JfEtF5O--yzFijhsBTHial4Np82OFXspMcKplwXiY',ringkasan:'144FpXDQ0KTGR7yNd4YesgGmWiiuwvMiDqvDoTsvgghg',
+    f:{referensi_jurnal:'1iDaRcW98Q2ZzEa5MEXQ8eiiP_mYf531z',dataset:'1Qefk4KTQ9wvH6RszCuQe0Bz_6Q9hcR2B',diagram_sistem:'1aKciZG9jj8j_M3YjDyCQ15k4OqJ1WPW7',anotasi:'1nwuKMti7h9Eq6hf7B0BCUCZgMO7ZJUyP',eksperimen:'1sEgRqcDEw9_i7IH2tNhT6IkVQUMgeKNt',draf_skripsi:'1BAgMsKWWWFMkREHC4IGFDIsFemnLW8k3'}}};
+const U={fd:id=>'https://drive.google.com/drive/folders/'+id,nb:id=>'https://colab.research.google.com/drive/'+id,dw:id=>'https://app.diagrams.net/#G'+id,dc:id=>'https://docs.google.com/document/d/'+id+'/edit'};
+// Folder utama tiap tahap, dipakai tombol Buka folder di bawah daftar tugas
+const FOLDER_TAHAP={1:'referensi_jurnal',2:'dataset',3:'diagram_sistem',4:'anotasi',5:'eksperimen',6:'eksperimen',7:'eksperimen',8:'eksperimen',9:'eksperimen',10:'draf_skripsi'};
+const stageFolder=(m,no)=>{const B=BERKAS[m.n],k=FOLDER_TAHAP[+no];return B&&k&&B.f[k]?{href:U.fd(B.f[k]),label:'Buka folder '+k}:m.f?{href:m.f,label:'Buka folder'}:null};
+// Pintasan tiap langkah ditebak dari isi kalimatnya; langkah seperti Kabari pembimbing tidak diberi pintasan
+const linkOf=(m,no,t)=>{const B=BERKAS[m.n];if(!B)return null;const F=k=>B.f[k]?{href:U.fd(B.f[k]),label:'Buka folder '+k}:null;
+  if(/^Kabari/.test(t))return null;
+  if(/nama folder skripsi/.test(t)&&m.f)return {href:m.f,label:'Buka folder skripsi'};
+  if(/aistudio\.google\.com\/apikey/.test(t))return {href:'https://aistudio.google.com/apikey',label:'Buka AI Studio'};
+  if(/\.drawio/.test(t))return {href:U.dw(B.drawio[1]),label:'Buka di diagrams.net'};
+  if(/panduan/i.test(t)&&+no===3)return {href:U.dc(B.panduan),label:'Buka panduan'};
+  if(/\.ipynb|notebook dataset_|Run all|Secrets|runtime|sel /i.test(t)&&+no===2)return {href:U.nb(B.nb),label:'Buka di Colab'};
+  if(/tanda_tangan/.test(t))return F('tanda_tangan');
+  if(/ringkasan|kolom Jawaban|komentar|nomor halaman|kutipan/i.test(t)&&+no===1)return {href:U.dc(B.ringkasan),label:'Buka ringkasan'};
+  if(/folder anotasi/.test(t))return F('anotasi');
+  if(/folder eksperimen/.test(t))return F('eksperimen');
+  if(/draf_skripsi/.test(t))return F('draf_skripsi');
+  if(+no===3&&/folder|_final|\.png/.test(t))return F('diagram_sistem');
+  if(/\.csv|\.zip|label_subjek/.test(t)&&+no<=2)return F('dataset');
+  return null};
+// Pintasan yang sama dengan langkah sebelumnya tidak diulang supaya daftar tetap ringkas
+const lkList=(m,no,L)=>{let prev='';return L.map(t=>{const l=linkOf(m,no,t),h=l?l.href:'';const r=l&&h!==prev?l:null;prev=h;return r})};
+const lkHTML=l=>l?`<a class="lk" href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)} ${ar}</a>`:'';
 // Tahap diagram: kalimat "Ikuti panduan" diganti langkah dari dokumen panduan_diagram_sistem tiap mahasiswa
 const stepsOf=(m,c)=>{const X=((TAMBAHAN[m.n]||{})[c.no])||[],L=sentences(descOf(m,c.no));if((c.short||'')!=='diagram')return [...L,...X];const n=m.h;
-  return [...X,...L.filter(t=>!/^Ikuti panduan/.test(t)),`Buka kerangka_diagram_${n}.drawio di folder diagram_sistem dengan diagrams.net.`,'Jawab pertanyaan pemandu di panduan, lalu isi tiap kotak dengan jawabannya beserta jumlah data penting.',`Ekspor gambar sebagai PNG, Zoom 300% dan Border Width 10, lalu simpan sebagai diagram_sistem_${n}.png di folder yang sama.`,'Cek daftar periksa di panduan, lalu tambahkan _final di akhir nama kedua file saat siap diperiksa.']};
+  return [...X,...L.filter(t=>!/^Ikuti panduan/.test(t)),`Buka ${(BERKAS[m.n]||{drawio:['kerangka_diagram_'+n+'.drawio']}).drawio[0]} di folder diagram_sistem dengan diagrams.net.`,'Jawab pertanyaan pemandu di panduan, lalu isi tiap kotak dengan jawabannya beserta jumlah data penting.',`Ekspor gambar sebagai PNG, Zoom 300% dan Border Width 10, lalu simpan sebagai diagram_sistem_${n}.png di folder yang sama.`,'Cek daftar periksa di panduan, lalu tambahkan _final di akhir nama kedua file saat siap diperiksa.']};
 // Centang disimpan bersama di tab Centang pada sheet aset skripsi lewat Apps Script, jadi terlihat di semua perangkat.
 // Selama belum tersambung, centang disimpan sementara di perangkat ini dan dikirim ulang saat tersambung.
 const CK_API='https://script.google.com/macros/s/AKfycbzlVq-j8RWhmJHEFMQBCCTaN3_sjhIhTTcmfaIqCnSMHKLSnmkPtHfnGKYvFPfkBtIxew/exec';
@@ -752,10 +787,10 @@ const ckNote=()=>CK.on?'Centang tersimpan di sheet dan terlihat oleh pembimbing.
 
 // Tugas pekan ini: uraian dipecah per kalimat jadi daftar yang bisa dicentang sendiri; langkah pertama yang belum dicentang ditandai sebagai langkah berikutnya
 const taskSec=(m,c)=>{const L=stepsOf(m,c);if(!L.length)return '';
-  const done=L.map((_,i)=>i).filter(i=>isDone(`tugas:${m.h}:${c.no}:${i}`)),nx=L.findIndex((_,i)=>!done.includes(i)),v=pctOf(m.progress[c.no]);
+  const LK=lkList(m,c.no,L),done=L.map((_,i)=>i).filter(i=>isDone(`tugas:${m.h}:${c.no}:${i}`)),nx=L.findIndex((_,i)=>!done.includes(i)),v=pctOf(m.progress[c.no]);
   return `<section class="card tk" data-no="${esc(c.no)}"><div class="ch"><h2>Tugas pekan ini</h2><span>Tahap ${esc(c.no)}, ${esc(c.name.toLowerCase())}</span></div>
-  <ol>${L.map((t,i)=>`<li class="${done.includes(i)?'dn':''}${i===nx?' nx':''}"><label><input type="checkbox" data-ck="${esc(c.no)}" data-i="${i}"${done.includes(i)?' checked':''}><span class="bx" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="m4 8.4 2.6 2.6 5.4-5.8"/></svg></span><span class="tx">${i===nx?'<em>Langkah berikutnya</em>':''}${esc(t)}</span></label></li>`).join('')}</ol>
-  <div class="tkf"><span>${nx<0?(v>=100?'Semua langkah selesai dan sudah terbaca di sheet.':'Semua langkah sudah kamu centang. Pastikan file tersimpan di folder supaya progresnya terbaca.'):`${done.length} dari ${L.length} langkah dicentang. ${ckNote()}`}</span>${m.f?`<a class="btn" href="${esc(m.f)}">Buka folder ${ar}</a>`:''}</div></section>`};
+  <ol>${L.map((t,i)=>`<li class="${done.includes(i)?'dn':''}${i===nx?' nx':''}"><label><input type="checkbox" data-ck="${esc(c.no)}" data-i="${i}"${done.includes(i)?' checked':''}><span class="bx" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="m4 8.4 2.6 2.6 5.4-5.8"/></svg></span><span class="tx">${i===nx?'<em>Langkah berikutnya</em>':''}${esc(t)}</span></label>${lkHTML(LK[i])}</li>`).join('')}</ol>
+  <div class="tkf"><span>${nx<0?(v>=100?'Semua langkah selesai dan sudah terbaca di sheet.':'Semua langkah sudah kamu centang. Pastikan file tersimpan di folder supaya progresnya terbaca.'):`${done.length} dari ${L.length} langkah dicentang. ${ckNote()}`}</span>${(sf=>sf?`<a class="btn" href="${esc(sf.href)}" target="_blank" rel="noopener">${esc(sf.label)} ${ar}</a>`:'')(stageFolder(m,c.no))}</div></section>`};
 const tasksHTML=m=>CUR.map(c=>taskSec(m,c)).join('');
 document.addEventListener('change',e=>{const x=e.target.closest&&e.target.closest('input[data-ck]');if(!x)return;const m=M.find(q=>q.h===decodeURIComponent(HASH).toLowerCase()),c=CUR.find(q=>q.no===x.dataset.ck);if(!m||!c)return;
   const i=+x.dataset.i,L=stepsOf(m,c);ckSet(`tugas:${m.h}:${c.no}:${i}`,x.checked,{mahasiswa:m.n,daftar:'Tugas pekan',bagian:`Tahap ${c.no}, ${c.name.toLowerCase()}`,butir:L[i]||''});
@@ -846,8 +881,8 @@ const TAMBAHAN={
     '4':['Pasang Label Studio, buat proyek, lalu tempel isi dataset/anotasi/konfigurasi_label_studio.xml di Settings, Labeling Interface.','Mulai dari 30 abstrak di uji_coba_dua_anotator.json bersama anotator kedua, lalu anotasi 300 abstrak di tugas_label_studio.json setelah pedoman stabil.','Tambahkan contoh entitas berbahasa Inggris di pedoman, misalnya qualitative descriptive sebagai METODE.'],
     '10':['Tulis di batasan penelitian: skripsi IPII yang diunggah hingga 29 November 2026, dengan data diambil 5 Desember 2026.']}};
 function rvSec(m){const G=REVISI[m.n];if(!G)return '';const done=G.flatMap((g,gi)=>g.items.map((_,ii)=>gi+'.'+ii)).filter(id=>isDone(`revisi:${m.h}:${id}`));let first=null,n=0,k=0;
-  const body=G.map((g,gi)=>`<div class="rg2"><h3>${esc(g.t)}${g.href?` <a href="${esc(g.href)}">Buka dokumen ${ar}</a>`:''}</h3><ol>${g.items.map((t,ii)=>{const id=gi+'.'+ii,d=done.includes(id);n++;if(d)k++;const nx=!d&&first===null;if(nx)first=id;
-    return `<li class="${d?'dn':''}${nx?' nx':''}"><label><input type="checkbox" data-rv="${id}"${d?' checked':''}><span class="bx" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="m4 8.4 2.6 2.6 5.4-5.8"/></svg></span><span class="tx">${nx?'<em>Kerjakan dulu</em>':''}${esc(t)}</span></label></li>`}).join('')}</ol></div>`).join('');
+  const body=G.map((g,gi)=>{const LK=lkList(m,(g.t.match(/Tahap (\d+)/)||[])[1]||0,g.items);return `<div class="rg2"><h3>${esc(g.t)}</h3><ol>${g.items.map((t,ii)=>{const id=gi+'.'+ii,d=done.includes(id);n++;if(d)k++;const nx=!d&&first===null;if(nx)first=id;
+    return `<li class="${d?'dn':''}${nx?' nx':''}"><label><input type="checkbox" data-rv="${id}"${d?' checked':''}><span class="bx" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="m4 8.4 2.6 2.6 5.4-5.8"/></svg></span><span class="tx">${nx?'<em>Kerjakan dulu</em>':''}${esc(t)}</span></label>${lkHTML(LK[ii])}</li>`}).join('')}</ol></div>`}).join('');
   return `<section class="card tk rv"><div class="ch"><h2>Revisi dari bimbingan</h2><span>${esc(REVISI_DARI)}</span></div>${body}<div class="tkf"><span>${k===n?'Semua revisi sudah kamu centang. Kabari pembimbing supaya bisa diperiksa.':`${k} dari ${n} revisi dicentang. ${ckNote()}`}</span></div></section>`}
 document.addEventListener('change',e=>{const x=e.target.closest&&e.target.closest('input[data-rv]');if(!x)return;const m=M.find(q=>q.h===decodeURIComponent(HASH).toLowerCase());if(!m)return;
   const [gi,ii]=x.dataset.rv.split('.').map(Number),g=REVISI[m.n][gi];ckSet(`revisi:${m.h}:${x.dataset.rv}`,x.checked,{mahasiswa:m.n,daftar:'Revisi',bagian:g.t,butir:g.items[ii]||''});

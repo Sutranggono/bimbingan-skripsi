@@ -4,6 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Progres tiap mahasiswa, tenggat pekan ini, dan semua sumber bimbingan dalam satu halaman.">
 <meta name="theme-color" content="#08090b">
+<script>(function(){var t;try{t=localStorage.getItem("dasbor:tema")}catch(e){}if(t!=="terang"&&t!=="gelap")t=matchMedia("(prefers-color-scheme: light)").matches?"terang":"gelap";document.documentElement.dataset.tema=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==="terang"?"#f5f5f7":"#08090b"})()</script>
 <meta name="robots" content="noindex, nofollow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Dasbor Bimbingan Skripsi">
@@ -169,8 +170,23 @@ html.iv .top{opacity:var(--np);z-index:99}
 <div class="top"><div class="wrap"><nav class="cap glass" aria-label="Menu">
 <a class="logo" href="#" data-go="" aria-label="Dasbor Bimbingan Skripsi, ke beranda"><svg class="mk" viewBox="0 0 32 32" aria-hidden="true"><rect x=".5" y=".5" width="31" height="31" rx="8" fill="#15161a" stroke="#fff" stroke-opacity=".14"/><rect x="7" y="6" width="5" height="20" rx="2.5" fill="#fff" fill-opacity=".09"/><rect class="tf" style="--i:0" x="7" y="6.0" width="5" height="20.0" rx="2.5" fill="#7ec845"/><rect x="13.5" y="6" width="5" height="20" rx="2.5" fill="#fff" fill-opacity=".09"/><rect class="tf" style="--i:1" x="13.5" y="13.6" width="5" height="12.4" rx="2.5" fill="#4f86c6"/><rect x="20" y="6" width="5" height="20" rx="2.5" fill="#fff" fill-opacity=".09"/><rect class="tf" style="--i:2" x="20" y="19.6" width="5" height="6.4" rx="2.5" fill="#8fb6e3"/></svg></a>
 <div class="seg" id="seg"><span class="knob" id="knob"></span><a href="#" data-nav="">Beranda</a><a href="#mahasiswa" data-nav="mahasiswa">Mahasiswa</a><a href="#roadmap" data-nav="roadmap">Roadmap</a><a href="#sumber" data-nav="sumber">Sumber</a></div>
-<a class="meet" href="https://meet.google.com/ibk-kosp-dnr"><svg class="i" viewBox="0 0 16 16"><rect x="1.5" y="4" width="9" height="8" rx="1.5"/><path d="m10.5 7 4-2.5v7l-4-2.5"/></svg><span>Gabung Meet</span></a>
+<div class="act"><button class="tema" type="button" aria-label="Ganti ke mode terang"><svg viewBox="0 0 24 24" aria-hidden="true"><mask id="tmA"><rect width="24" height="24" fill="#fff"/><circle class="tb" cx="17" cy="8.4" r="7" fill="#000"/></mask><g mask="url(#tmA)"><circle class="ts" cx="12" cy="12" r="5"/></g><path class="tr" d="M20.40 12.00L22.60 12.00M17.94 17.94L19.50 19.50M12.00 20.40L12.00 22.60M6.06 17.94L4.50 19.50M3.60 12.00L1.40 12.00M6.06 6.06L4.50 4.50M12.00 3.60L12.00 1.40M17.94 6.06L19.50 4.50"/></svg></button><a class="meet" href="https://meet.google.com/ibk-kosp-dnr"><svg class="i" viewBox="0 0 16 16"><rect x="1.5" y="4" width="9" height="8" rx="1.5"/><path d="m10.5 7 4-2.5v7l-4-2.5"/></svg><span>Gabung Meet</span></a></div>
 </nav></div></div>
+<div class="dock" id="dock"><button class="tema" type="button" aria-label="Ganti ke mode terang"><svg viewBox="0 0 24 24" aria-hidden="true"><mask id="tmB"><rect width="24" height="24" fill="#fff"/><circle class="tb" cx="17" cy="8.4" r="7" fill="#000"/></mask><g mask="url(#tmB)"><circle class="ts" cx="12" cy="12" r="5"/></g><path class="tr" d="M20.40 12.00L22.60 12.00M17.94 17.94L19.50 19.50M12.00 20.40L12.00 22.60M6.06 17.94L4.50 19.50M3.60 12.00L1.40 12.00M6.06 6.06L4.50 4.50M12.00 3.60L12.00 1.40M17.94 6.06L19.50 4.50"/></svg></button></div>
+<script>(function(){var H=document.documentElement,K="dasbor:tema",mq=matchMedia("(prefers-color-scheme: light)"),rm=matchMedia("(prefers-reduced-motion: reduce)");
+function sync(){var t=H.dataset.tema==="terang",m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t?"#f5f5f7":"#08090b";document.querySelectorAll(".tema").forEach(function(b){var l=t?"Ganti ke mode gelap":"Ganti ke mode terang";b.setAttribute("aria-label",l);b.title=l})}
+function set(t,b){if(H.dataset.tema===t)return;var go=function(){H.dataset.tema=t;sync()};
+if(!b||!document.startViewTransition||rm.matches||document.hidden){go();return}
+var r=b.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+H.dataset.vt="tema";var v;try{v=document.startViewTransition(go)}catch(e){delete H.dataset.vt;go();return}
+v.ready.then(function(){H.animate({clipPath:["circle(0px at "+x+"px "+y+"px)","circle("+R+"px at "+x+"px "+y+"px)"]},{duration:640,easing:"cubic-bezier(.7,0,.25,1)",pseudoElement:"::view-transition-new(root)"})}).catch(function(){});
+v.finished.finally(function(){delete H.dataset.vt})}
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".tema");if(!b)return;var t=H.dataset.tema==="terang"?"gelap":"terang";try{localStorage.setItem(K,t)}catch(x){}set(t,b)});
+var sys=function(){var s;try{s=localStorage.getItem(K)}catch(x){}if(s!=="terang"&&s!=="gelap")set(mq.matches?"terang":"gelap")};
+mq.addEventListener?mq.addEventListener("change",sys):mq.addListener(sys);
+addEventListener("storage",function(e){if(e.key===K&&(e.newValue==="terang"||e.newValue==="gelap"))set(e.newValue)});
+sync()})()</script>
+
 
 <style>
 .hd{padding:40px 0 8px}
@@ -700,6 +716,161 @@ html{-webkit-tap-highlight-color:transparent}a,button{touch-action:manipulation}
 .gi .bt.full{box-shadow:inset 0 0 0 1px rgba(214,240,190,.35),0 6px 22px -10px rgba(126,200,69,.55)}
 @keyframes kilau{0%{transform:translateY(-110%)}24%,100%{transform:translateY(330%)}}
 @media(prefers-reduced-motion:reduce){.gi .bt.full::before{animation:none;opacity:0}}
+</style>
+<style id="tema-css">
+html[data-tema=terang]{color-scheme:light;--bg:#f5f5f7;--solid:#ffffff;--card:rgba(0,0,0,0.032);--ink:#1d1d1f;--ink2:#3a3a3c;--mute:#5e5e63;--faint:#6e6e73;--line:rgba(0,0,0,0.072);--line2:rgba(0,0,0,0.108);--hov:rgba(0,0,0,0.027);--track:rgba(0,0,0,0.072)}
+html[data-tema=terang] .glass{background:rgba(255,255,255,0.72);box-shadow:inset 0 0 0 1px var(--line),inset 0 1px 0 rgba(0,0,0,0.045),0 12px 32px -14px rgba(16,24,40,0.154)}
+html[data-tema=terang] .s-ok{color:#3c7a1d}
+html[data-tema=terang] .s-rn{color:#4a5a70}
+html[data-tema=terang] .s-no{color:#c0412c}
+html[data-tema=terang] .s-nw{color:#2b5a91}
+html[data-tema=terang] .s-nx{background:rgba(0,0,0,0.054);color:#3a3a3c}
+html[data-tema=terang] .btn.p{background:#1d1d1f;color:#f5f5f7}
+html[data-tema=terang] #introbg{background:#f5f5f7}
+html[data-tema=terang] .meet{color:#f5f5f7;background:#1d1d1f}
+html[data-tema=terang] .knob{background:rgba(0,0,0,0.072);box-shadow:inset 0 0 0 1px rgba(0,0,0,0.054)}
+html[data-tema=terang] .meet:hover{background:#000}
+html[data-tema=terang] .nt{background:#ffffff;box-shadow:-18px 0 36px -16px color-mix(in srgb,var(--c) calc(var(--o,.5)*160%),transparent),0 0 34px -12px color-mix(in srgb,var(--c) calc(var(--o,.5)*90%),transparent),0 10px 30px -14px rgba(16,24,40,0.132)}
+html[data-tema=terang] .nt p{color:#5e5e63}
+html[data-tema=terang] .nt p a{text-decoration-color:rgba(0,0,0,0.225)}
+html[data-tema=terang] .n-bl{--t:#2f6db3}
+html[data-tema=terang] .n-gr{--t:#3c7a1d}
+html[data-tema=terang] .n-ho{--t:#4a5a70}
+html[data-tema=terang] .n-rd{--t:#c0412c;--h:#c0412c}
+html[data-tema=terang] .pr .nm small.w{color:#c0412c}
+html[data-tema=terang] .tk li:hover{background:rgba(0,0,0,0.032)}
+html[data-tema=terang] .tk .lk{color:#2f6db3}
+html[data-tema=terang] .tk .lk:focus-visible{outline:2px solid #2f6db3}
+html[data-tema=terang] .tk .bx{box-shadow:inset 0 0 0 1.5px rgba(0,0,0,0.198)}
+html[data-tema=terang] .tk .bx svg{stroke:#f5f5f7}
+html[data-tema=terang] .tk input:focus-visible+.bx{outline:2px solid #2f6db3}
+html[data-tema=terang] .tk li.dn .tx{text-decoration-color:rgba(0,0,0,0.162)}
+html[data-tema=terang] .tk li.nx .bx{box-shadow:inset 0 0 0 1.5px #2f6db3}
+html[data-tema=terang] .tk .tx em{color:#2f6db3}
+html[data-tema=terang] .rv li.nx .bx{box-shadow:inset 0 0 0 1.5px #c0412c}
+html[data-tema=terang] .rv .tx em{color:#c0412c}
+html[data-tema=terang] .eta.lg b{color:#c0412c}
+html[data-tema=terang] .cel{background:linear-gradient(100deg,rgba(126,200,69,.14),rgba(126,200,69,.03) 60%),rgba(0,0,0,0.018)}
+html[data-tema=terang] .prep li::marker{color:#2f6db3}
+html[data-tema=terang] .pn a:hover{background:rgba(0,0,0,0.036)}
+html[data-tema=terang] .sw a.on{background:rgba(0,0,0,0.072);box-shadow:inset 0 0 0 1px rgba(0,0,0,0.054)}
+html[data-tema=terang] .pk{background:#ffffff;box-shadow:inset 0 0 0 1px rgba(0,0,0,0.063),0 12px 30px -16px rgba(16,24,40,0.132)}
+html[data-tema=terang] .pk:hover{box-shadow:inset 0 0 0 1px rgba(0,0,0,0.126),0 20px 40px -16px rgba(16,24,40,0.154)}
+html[data-tema=terang] .nt{background:radial-gradient(260px circle at var(--mx,-600px) var(--my,-600px),rgba(0,0,0,0.063),transparent 60%),#ffffff}
+html[data-tema=terang] .card::before{background:radial-gradient(420px circle at var(--mx,-900px) var(--my,-900px),rgba(0,0,0,0.041),transparent 60%)}
+html[data-tema=terang] .nt.z{box-shadow:0 10px 30px -14px rgba(16,24,40,0.132)}
+html[data-tema=terang] .nt.z .ic{background:rgba(0,0,0,0.036);box-shadow:inset 0 0 0 1px rgba(0,0,0,0.072)}
+@media(max-width:760px){html[data-tema=terang] .fab{color:#f5f5f7;background:#1d1d1f;box-shadow:0 10px 30px -8px rgba(16,24,40,0.154),0 0 0 1px rgba(0,0,0,0.18)}}
+html[data-tema=terang] .skb{background:linear-gradient(100deg,rgba(0,0,0,0.032) 20%,rgba(0,0,0,0.077) 40%,rgba(0,0,0,0.032) 60%)}
+html[data-tema=terang] .cap.glass{background:rgba(255,255,255,0.78)}
+html[data-tema=terang] .cal-in{text-decoration-color:rgba(0,0,0,0.225)}
+html[data-tema=terang] .srt{background:rgba(0,0,0,0.036)}
+html[data-tema=terang] .srt button[aria-pressed="true"]{background:rgba(0,0,0,0.081);box-shadow:inset 0 0 0 1px rgba(0,0,0,0.054)}
+html[data-tema=terang] .keys kbd{background:rgba(0,0,0,0.054);box-shadow:inset 0 -1px 0 rgba(0,0,0,0.072),inset 0 0 0 1px rgba(0,0,0,0.054)}
+html[data-tema=terang] .live.off i{background:#5e5e63}
+html[data-tema=terang] .s-rv{color:#95580c}
+html[data-tema=terang] .q-ok h3{color:#3c7a1d}
+html[data-tema=terang] .q-rv h3{color:#95580c}
+html[data-tema=terang] .q-rn h3{color:#4a5a70}
+html[data-tema=terang] .q-no h3{color:#c0412c}
+html[data-tema=terang] .rqr:hover{background:rgba(0,0,0,0.032)}
+html[data-tema=terang] .rqr:focus-visible{outline:2px solid #2f6db3}
+html[data-tema=terang] .fin b{color:#2f6b12}
+html[data-tema=terang] .ars summary:focus-visible{outline:2px solid #2f6db3}
+html[data-tema=terang] .ao li::before{box-shadow:inset 0 0 0 1.5px rgba(0,0,0,0.225)}
+/* Tombol tema: matahari berubah jadi bulan sabit, warna halaman terbuka melingkar dari tombol */
+.act{justify-self:end;display:flex;align-items:center;gap:8px}
+.tema{position:relative;display:grid;place-items:center;width:36px;height:36px;padding:0;border:0;border-radius:8px;cursor:pointer;color:#d9dce6;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);-webkit-tap-highlight-color:transparent;transition:background .2s,box-shadow .2s,transform .15s}
+.tema:hover{background:rgba(255,255,255,.1)}
+.tema:active{transform:scale(.92)}
+.tema:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.tema::before{content:"";position:absolute;inset:-1px;border-radius:inherit;opacity:0;background:radial-gradient(closest-side,rgba(150,180,255,.28),transparent);transition:opacity .3s;pointer-events:none}
+.tema:hover::before{opacity:1}
+.tema svg{position:relative;width:20px;height:20px;overflow:visible;fill:currentColor;transform:rotate(-14deg);transition:transform .6s cubic-bezier(.3,1.35,.45,1)}
+.tema .ts{transform-box:view-box;transform-origin:12px 12px;transform:scale(1.62);transition:transform .6s cubic-bezier(.3,1.35,.45,1)}
+.tema .tb{transform:translate(0,0);transition:transform .6s cubic-bezier(.3,1.25,.45,1)}
+.tema .tr{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;transform-box:view-box;transform-origin:12px 12px;opacity:0;transform:rotate(-90deg) scale(.4);transition:transform .55s cubic-bezier(.3,1.35,.45,1),opacity .25s}
+html[data-tema=terang] .tema{color:#c26a0a}
+html[data-tema=terang] .tema svg{transform:rotate(0)}
+html[data-tema=terang] .tema .ts{transform:scale(1)}
+html[data-tema=terang] .tema .tb{transform:translate(9px,-9px)}
+html[data-tema=terang] .tema .tr{opacity:1;transform:rotate(0) scale(1);transition-delay:.08s}
+html[data-tema=terang] .tema::before{background:radial-gradient(closest-side,rgba(255,170,60,.32),transparent)}
+html[data-tema=terang] .tema{background:rgba(0,0,0,.04);box-shadow:inset 0 0 0 1px rgba(0,0,0,.07)}
+html[data-tema=terang] .tema:hover{background:rgba(0,0,0,.07)}
+.dock{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;gap:10px}
+.dock>.tema{display:none}
+@media(max-width:760px){
+.act{display:none}
+.dock .fab{position:static}
+.dock>.tema{display:grid;width:48px;height:48px;border-radius:999px;background:rgba(22,23,27,.82);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 10px 30px -8px rgba(0,0,0,.7);animation:in .5s .4s cubic-bezier(.2,.8,.2,1) both}
+.dock>.tema svg{width:22px;height:22px}
+html[data-tema=terang] .dock>.tema{background:rgba(255,255,255,.86);box-shadow:inset 0 0 0 1px rgba(0,0,0,.07),0 10px 28px -10px rgba(16,24,40,.28)}
+}
+html[data-vt=tema] *{view-transition-name:none!important}
+html[data-vt=tema]::view-transition-old(root),html[data-vt=tema]::view-transition-new(root){animation:none;mix-blend-mode:normal}
+@media(prefers-reduced-motion:reduce){.tema svg,.tema .ts,.tema .tb,.tema .tr{transition:none}}
+
+/* Mode terang, penyesuaian manual */
+html[data-tema=terang] body{background:var(--bg)}
+html[data-tema=terang] .card{background:#fff;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06),0 1px 2px rgba(16,24,40,.04),0 12px 32px -18px rgba(16,24,40,.14)}
+html[data-tema=terang] .card::before{background:radial-gradient(420px circle at var(--mx,-900px) var(--my,-900px),rgba(79,134,198,.05),transparent 60%)}
+html[data-tema=terang] .glass{box-shadow:inset 0 0 0 1px rgba(0,0,0,.06),0 1px 2px rgba(16,24,40,.04),0 12px 32px -16px rgba(16,24,40,.16)}
+html[data-tema=terang] .cap.glass{background:rgba(255,255,255,.72)}
+html[data-tema=terang] .knob{background:#fff;box-shadow:0 1px 2px rgba(16,24,40,.08),0 2px 8px -2px rgba(16,24,40,.12),inset 0 0 0 1px rgba(0,0,0,.05)}
+html[data-tema=terang] .logo .mk rect:first-child{fill:#fff;stroke:#000;stroke-opacity:.1}
+html[data-tema=terang] .logo .mk rect[fill-opacity]{fill:#000;fill-opacity:.07}
+html[data-tema=terang] .meet:hover,html[data-tema=terang] .btn.p:hover{background:#3a3a3c}
+html[data-tema=terang] .nt{background:#fff}
+html[data-tema=terang] .nt{background:radial-gradient(260px circle at var(--mx,-600px) var(--my,-600px),color-mix(in srgb,var(--c) 7%,transparent),transparent 60%),#fff}
+html[data-tema=terang] .nt.z{background:#fff;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06),0 10px 30px -16px rgba(16,24,40,.14)}
+html[data-tema=terang] .cel::after{background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.7) 45%,transparent 60%)}
+html[data-tema=terang] .cel{background:linear-gradient(100deg,rgba(126,200,69,.16),rgba(126,200,69,.04) 60%),#fff}
+html[data-tema=terang] .tk .bx svg{stroke:#fff}
+html[data-tema=terang] svg circle[stroke="rgba(255,255,255,.08)"],html[data-tema=terang] svg circle[stroke="rgba(255,255,255,.12)"],html[data-tema=terang] svg circle[stroke="rgba(255,255,255,.13)"]{stroke:rgba(0,0,0,.08)}
+html[data-tema=terang] svg circle[stroke="#a5b8d0"]{stroke:#6f8fb8}
+html[data-tema=terang] #introbg{background:#f5f5f7}
+html[data-tema=terang] ::selection{background:rgba(79,134,198,.22)}
+@media(max-width:760px){html[data-tema=terang] .fab{box-shadow:0 10px 28px -10px rgba(16,24,40,.35)}}
+/* Kartu catatan versi terang: putih bersih, rona warna lembut dari kiri, tanpa halo pekat */
+html[data-tema=terang] .nt{box-shadow:0 1px 2px rgba(16,24,40,.05),0 14px 30px -18px color-mix(in srgb,var(--c) 55%,transparent)}
+html[data-tema=terang] .nt::before{background:radial-gradient(70% 150% at 0% 50%,color-mix(in srgb,var(--c) 13%,transparent) 0%,transparent 72%)}
+html[data-tema=terang] .nt::after{background:linear-gradient(90deg,color-mix(in srgb,var(--t) 34%,transparent),color-mix(in srgb,var(--t) 14%,transparent) 45%,rgba(0,0,0,.07))}
+html[data-tema=terang] .nt>.lg{opacity:.45}
+html[data-tema=terang] .nt>.lr{opacity:.55}
+html[data-tema=terang] .nt .ic{background:color-mix(in srgb,var(--c) 11%,#fff);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--t) 22%,transparent)}
+html[data-tema=terang] .nt.z::before,html[data-tema=terang] .nt.z::after{opacity:1}
+html[data-tema=terang] .nt.z::after{background:rgba(0,0,0,.07)}
+html[data-tema=terang] .nt.z::before{background:none}
+html[data-tema=terang] .nt.z .ic{background:rgba(0,0,0,.035);box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+html[data-tema=terang] .cdw.urgent div .big,html[data-tema=terang] #mel.urgent{color:#d4492f}
+html[data-tema=terang] .cdw.urgent>.big{color:color-mix(in srgb,#d4492f 55%,transparent)}
+html[data-tema=terang] .trk b{background:#d4492f}
+html[data-tema=terang] .live i{background:#5aa62e}
+html[data-tema=terang] .odt{color:#b7381f;background:rgba(224,83,62,.08);box-shadow:inset 0 0 0 1px rgba(224,83,62,.24)}
+/* Tabung kaca versi terang */
+html[data-tema=terang] .bt{background:linear-gradient(90deg,rgba(16,24,40,.05),rgba(16,24,40,.025) 60%,rgba(16,24,40,.045));box-shadow:inset 0 0 0 1px rgba(16,24,40,.1),inset 0 -10px 18px -12px rgba(16,24,40,.08)}
+html[data-tema=terang] .gi .bt{box-shadow:inset 0 0 0 1px rgba(16,24,40,.1),inset 0 -10px 18px -12px rgba(16,24,40,.08)}
+html[data-tema=terang] .bt::after{background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,0));opacity:.8}
+html[data-tema=terang] .bw.fut .bt{background:transparent;box-shadow:inset 0 0 0 1px rgba(16,24,40,.09)}
+html[data-tema=terang] .bw.now .bt{box-shadow:inset 0 0 0 1px rgba(79,134,198,.55),0 0 0 1px rgba(79,134,198,.25),0 6px 20px -8px rgba(79,134,198,.5)}
+html[data-tema=terang] .gi .bt.full{box-shadow:inset 0 0 0 1px rgba(80,150,40,.35),0 8px 20px -10px rgba(110,180,60,.6)}
+html[data-tema=terang] .cel b{color:#2f6b12}
+html[data-tema=terang] .eta.ok b{color:#3c7a1d}
+html[data-tema=terang] .cel{box-shadow:inset 0 0 0 1px rgba(90,160,50,.3),0 1px 2px rgba(16,24,40,.04)}
+html[data-tema=terang] .cfx{background:rgba(126,200,69,.14);box-shadow:inset 0 0 0 1px rgba(90,160,50,.3)}
+html[data-tema=terang] .cfx .ax{stroke:rgba(60,122,29,.35)}
+html[data-tema=terang] .cfx .ln,html[data-tema=terang] .cfx .ar{stroke:#4a9a22}
+html[data-tema=terang] .tk.selesai .fin{background:rgba(126,200,69,.1);box-shadow:inset 0 0 0 1px rgba(90,160,50,.28)}
+html[data-tema=terang] .fin .fi{background:#5aa62e}
+html[data-tema=terang] .fin .fi svg{stroke:#fff}
+html[data-tema=terang] .tk li.dn .bx{background:#5aa62e}
+html[data-tema=terang] .hero::before{opacity:.1}
+html[data-tema=terang] .srt{background:rgba(16,24,40,.05)}
+html[data-tema=terang] .srt button[aria-pressed="true"],html[data-tema=terang] .sw a.on{background:#fff;box-shadow:0 1px 2px rgba(16,24,40,.08),0 2px 8px -2px rgba(16,24,40,.12),inset 0 0 0 1px rgba(0,0,0,.05)}
+@media(min-width:761px) and (max-width:900px){.act .meet{width:36px;padding:0;justify-content:center}.act .meet span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+html[data-tema=terang] .pk::before{opacity:.13}
+
 </style>
 <main class="wrap" id="view"><div class="sk" role="status" aria-label="Memuat data" style="padding-top:40px"><div class="skb" style="width:190px;height:14px"></div><div class="skb" style="width:min(660px,92%);height:46px;margin-top:16px"></div><div class="skb" style="width:min(480px,72%);height:16px;margin-top:16px"></div><div class="skg"><div class="skb skc"></div><div class="skb skc"></div><div class="skb skc"></div></div><div class="skb" style="height:190px;margin-top:16px;border-radius:16px"></div><div class="skb" style="height:300px;margin-top:16px;border-radius:16px"></div></div></main>
 
@@ -1297,7 +1468,7 @@ addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey||e.isComposing)
   else if(e.key==='ArrowLeft'||e.key==='ArrowRight'){const a=pn(e.key==='ArrowRight'?1:0);if(a){e.preventDefault();a.click()}}});
 function keysHint(){const f=view.querySelector('footer');if(!f||f.querySelector('.keys'))return;const n=slugs().length;if(!n)return;const d=document.createElement('div');d.className='keys';d.innerHTML=`Pintasan: tekan <kbd>1</kbd> sampai <kbd>${n}</kbd> untuk membuka halaman mahasiswa, <kbd>0</kbd> untuk kembali ke beranda, dan <kbd>←</kbd> <kbd>→</kbd> untuk pindah mahasiswa.`;f.appendChild(d)}
 function afterRender(){keepStageLabelsTogether();live();sortRows(false);keysHint();if(RM)return;party();if(window.__quiet){window.__quiet=false;return}rings();counts()}
-new MutationObserver(afterRender).observe(view,{childList:true});const mt=document.querySelector('.meet');if(mt){const f=mt.cloneNode(true);f.className='fab';f.setAttribute('aria-label','Gabung Google Meet');const fw=document.createElement('aside');fw.setAttribute('aria-label','Google Meet');fw.appendChild(f);document.body.appendChild(fw);let ly=scrollY;addEventListener('scroll',()=>{const y=scrollY;if(Math.abs(y-ly)<8)return;f.classList.toggle('mini',y>120&&y>ly);ly=y},{passive:true})}if(view.children.length)afterRender();
+new MutationObserver(afterRender).observe(view,{childList:true});const mt=document.querySelector('.meet');if(mt){const f=mt.cloneNode(true);f.className='fab';f.setAttribute('aria-label','Gabung Google Meet');const fw=document.createElement('aside');fw.setAttribute('aria-label','Google Meet');fw.appendChild(f);(document.getElementById('dock')||document.body).appendChild(fw);let ly=scrollY;addEventListener('scroll',()=>{const y=scrollY;if(Math.abs(y-ly)<8)return;f.classList.toggle('mini',y>120&&y>ly);ly=y},{passive:true})}if(view.children.length)afterRender();
 })();
 </script>
 <script>

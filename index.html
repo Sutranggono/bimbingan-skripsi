@@ -1247,7 +1247,7 @@ const okStage=(n,no)=>!!(FLW&&FLW.setuju&&FLW.setuju[n]&&FLW.setuju[n][no]);
 function rvSplit(n){const G=RV[n]||[],last=G.reduce((q,g)=>g.tgl>q?g.tgl:q,''),on=[],old=[];
   for(const g of G){const all=g.items.every(i=>isDone(i.k));(all&&((g.no&&okStage(n,g.no))||g.tgl<last)?old:on).push(g)}return {on,old}}
 function applyFlow(){if(!FLW)return;
-  DATA.students.forEach(s=>{const n=s.name,h=String(n).toLowerCase().replace(/[^a-z0-9]+/g,'-'),P=s.progress=Object.assign({},s.progress||{}),mm={n,h,progress:P},{on}=rvSplit(n);
+  DATA.students.forEach(s=>{const n=s.name,h=String(n).toLowerCase().replace(/[^a-z0-9]+/g,'-'),P=s.progress=Object.assign({},s._p0||(s._p0=JSON.parse(JSON.stringify(s.progress||{})))),mm={n,h,progress:P},{on}=rvSplit(n);
     for(const t of T){const pr=P[t.no]||{},cur=CUR.includes(t),past=now>t.b&&!cur,rv=on.filter(g=>g.no===t.no).flatMap(g=>g.items),rd=rv.filter(i=>isDone(i.k)).length;
       if(okStage(n,t.no)){P[t.no]=Object.assign({},pr,{pct:100,done:null,target:null,fl:'ok'});continue}
       if(cur){const L=stepsOf(mm,t),td=L.filter((_,i)=>isDone(`tugas:${h}:${t.no}:${i}`)).length,tot=L.length+rv.length,dn=td+rd;

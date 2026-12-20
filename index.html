@@ -622,6 +622,17 @@ html{-webkit-tap-highlight-color:transparent}a,button{touch-action:manipulation}
 .pk{padding:20px 22px}
 .pn a{padding:20px 22px}
 @media(max-width:760px){.pk,.pn a{padding:18px}}
+
+/* Tabung target bersama melayang pelan dan bergantian, ayunan 3px tiap 5 detik */
+@keyframes mel{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+html[data-fl="terus"] .gt .bt{animation:mel 5s ease-in-out var(--fd) infinite}
+@property --amp{syntax:'<length>';inherits:true;initial-value:0px}
+@keyframes mel2{0%,100%{transform:translateY(0)}50%{transform:translateY(calc(-1*var(--amp)))}}
+@keyframes ampsekali{0%,70%{--amp:3px}100%{--amp:0px}}
+html[data-fl="sentuh"] .gt .bt{--amp:0px;animation:mel2 5s ease-in-out var(--fd) infinite;transition:--amp .9s ease}
+html[data-fl="sentuh"] .gt:hover .bt,html[data-fl="sentuh"] .gt:focus-within .bt{--amp:3px}
+@media(hover:none){html[data-fl="sentuh"] .gt .bt{animation:mel2 5s ease-in-out var(--fd) infinite,ampsekali 10s ease both}}
+@media(prefers-reduced-motion:reduce){.gt .bt{animation:none!important}}
 </style>
 <main class="wrap" id="view"><div class="sk" role="status" aria-label="Memuat data" style="padding-top:40px"><div class="skb" style="width:190px;height:14px"></div><div class="skb" style="width:min(660px,92%);height:46px;margin-top:16px"></div><div class="skb" style="width:min(480px,72%);height:16px;margin-top:16px"></div><div class="skg"><div class="skb skc"></div><div class="skb skc"></div><div class="skb skc"></div></div><div class="skb" style="height:190px;margin-top:16px;border-radius:16px"></div><div class="skb" style="height:300px;margin-top:16px;border-radius:16px"></div></div></main>
 
@@ -913,7 +924,7 @@ const WAVE='<svg class="wv a" viewBox="0 0 120 12" preserveAspectRatio="none" ar
 // Target bersama: satu tabung untuk tiap mahasiswa pada tahap pekan ini, tanpa peringkat
 function groupHTML(){if(!CUR.length)return '';const done=M.filter(m=>m.p>=100).length,avg=Math.round(M.reduce((q,m)=>q+m.p,0)/M.length);
   return `<section class="card grp"><div class="ch"><h2>Target bersama</h2><span>${done} dari ${M.length} menyelesaikan ${curLabel.toLowerCase()}</span></div>
-  <div class="gt">${M.map(m=>`<a href="#${m.h}" class="gi" title="${esc(m.n)}, ${m.allEst?'berjalan':m.p+'%'}"><span class="bt">${m.p>0?`<span class="liq" style="--h:${m.p}%;--c:${m.p>=100?'#7ec845':m.p>=20?'#5b95d6':'#f37b67'};--d:${m.i*.08}s">${WAVE}${m.p<100?`<i class="bb" style="left:30%;animation-delay:${m.i*.5}s"></i><i class="bb" style="left:58%;animation-delay:${m.i*.5+1.4}s"></i>`:''}</span>`:''}</span><small>${esc(m.n)}</small></a>`).join('')}</div>
+  <div class="gt">${M.map(m=>`<a href="#${m.h}" class="gi" title="${esc(m.n)}, ${m.allEst?'berjalan':m.p+'%'}"><span class="bt" style="--fd:${-m.i*1.1}s">${m.p>0?`<span class="liq" style="--h:${m.p}%;--c:${m.p>=100?'#7ec845':m.p>=20?'#5b95d6':'#f37b67'};--d:${m.i*.08}s">${WAVE}${m.p<100?`<i class="bb" style="left:30%;animation-delay:${m.i*.5}s"></i><i class="bb" style="left:58%;animation-delay:${m.i*.5+1.4}s"></i>`:''}</span>`:''}</span><small>${esc(m.n)}</small></a>`).join('')}</div>
   <div class="tkf"><span>${done===M.length?'Semua sudah selesai pekan ini.':`Rata-rata kelompok ${avg}%. Tabung ikut terisi setiap kali ada yang menyimpan hasil di folder.`}</span></div></section>`}
 
 // Sejak kunjungan terakhir: membandingkan progres sekarang dengan yang tersimpan di perangkat ini saat dasbor terakhir dibuka

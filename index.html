@@ -881,6 +881,12 @@ html[data-tema=terang] body::before{background:radial-gradient(60vw 50vh at 8% -
 html[data-vt=tema]::view-transition-group(temabtn){animation:none;z-index:2}
 html[data-vt=tema]::view-transition-old(temabtn){display:none}
 html[data-vt=tema]::view-transition-new(temabtn){animation:none}
+/* Tombol tema di menu atas dibuat polos tanpa kotak supaya tidak menyaingi logo; latar bundar hanya muncul saat disorot */
+.act .tema{border-radius:999px;background:transparent;box-shadow:none;color:var(--mute)}
+.act .tema:hover{background:rgba(255,255,255,.07);color:#e6e3db}
+.act .tema svg{width:19px;height:19px}
+html[data-tema=terang] .act .tema{background:transparent;box-shadow:none;color:var(--mute)}
+html[data-tema=terang] .act .tema:hover{background:rgba(0,0,0,.05);color:#c26a0a}
 
 </style>
 <main class="wrap" id="view"><div class="sk" role="status" aria-label="Memuat data" style="padding-top:40px"><div class="skb" style="width:190px;height:14px"></div><div class="skb" style="width:min(660px,92%);height:46px;margin-top:16px"></div><div class="skb" style="width:min(480px,72%);height:16px;margin-top:16px"></div><div class="skg"><div class="skb skc"></div><div class="skb skc"></div><div class="skb skc"></div></div><div class="skb" style="height:190px;margin-top:16px;border-radius:16px"></div><div class="skb" style="height:300px;margin-top:16px;border-radius:16px"></div></div></main>

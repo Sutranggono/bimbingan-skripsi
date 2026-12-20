@@ -623,16 +623,9 @@ html{-webkit-tap-highlight-color:transparent}a,button{touch-action:manipulation}
 .pn a{padding:20px 22px}
 @media(max-width:760px){.pk,.pn a{padding:18px}}
 
-/* Tabung target bersama melayang pelan dan bergantian, ayunan 3px tiap 5 detik */
-@keyframes mel{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
-html[data-fl="terus"] .gt .bt{animation:mel 5s ease-in-out var(--fd) infinite}
-@property --amp{syntax:'<length>';inherits:true;initial-value:0px}
-@keyframes mel2{0%,100%{transform:translateY(0)}50%{transform:translateY(calc(-1*var(--amp)))}}
-@keyframes ampsekali{0%,70%{--amp:3px}100%{--amp:0px}}
-html[data-fl="sentuh"] .gt .bt{--amp:0px;animation:mel2 5s ease-in-out var(--fd) infinite;transition:--amp .9s ease}
-html[data-fl="sentuh"] .gt:hover .bt,html[data-fl="sentuh"] .gt:focus-within .bt{--amp:3px}
-@media(hover:none){html[data-fl="sentuh"] .gt .bt{animation:mel2 5s ease-in-out var(--fd) infinite,ampsekali 10s ease both}}
-@media(prefers-reduced-motion:reduce){.gt .bt{animation:none!important}}
+/* Tabung target bersama digerakkan lewat skrip supaya mulai dan berhentinya melayang selalu halus */
+.gt .bt{will-change:transform}
+
 </style>
 <main class="wrap" id="view"><div class="sk" role="status" aria-label="Memuat data" style="padding-top:40px"><div class="skb" style="width:190px;height:14px"></div><div class="skb" style="width:min(660px,92%);height:46px;margin-top:16px"></div><div class="skb" style="width:min(480px,72%);height:16px;margin-top:16px"></div><div class="skg"><div class="skb skc"></div><div class="skb skc"></div><div class="skb skc"></div></div><div class="skb" style="height:190px;margin-top:16px;border-radius:16px"></div><div class="skb" style="height:300px;margin-top:16px;border-radius:16px"></div></div></main>
 
@@ -924,7 +917,7 @@ const WAVE='<svg class="wv a" viewBox="0 0 120 12" preserveAspectRatio="none" ar
 // Target bersama: satu tabung untuk tiap mahasiswa pada tahap pekan ini, tanpa peringkat
 function groupHTML(){if(!CUR.length)return '';const done=M.filter(m=>m.p>=100).length,avg=Math.round(M.reduce((q,m)=>q+m.p,0)/M.length);
   return `<section class="card grp"><div class="ch"><h2>Target bersama</h2><span>${done} dari ${M.length} menyelesaikan ${curLabel.toLowerCase()}</span></div>
-  <div class="gt">${M.map(m=>`<a href="#${m.h}" class="gi" title="${esc(m.n)}, ${m.allEst?'berjalan':m.p+'%'}"><span class="bt" style="--fd:${-m.i*1.1}s">${m.p>0?`<span class="liq" style="--h:${m.p}%;--c:${m.p>=100?'#7ec845':m.p>=20?'#5b95d6':'#f37b67'};--d:${m.i*.08}s">${WAVE}${m.p<100?`<i class="bb" style="left:30%;animation-delay:${m.i*.5}s"></i><i class="bb" style="left:58%;animation-delay:${m.i*.5+1.4}s"></i>`:''}</span>`:''}</span><small>${esc(m.n)}</small></a>`).join('')}</div>
+  <div class="gt">${M.map(m=>`<a href="#${m.h}" class="gi" title="${esc(m.n)}, ${m.allEst?'berjalan':m.p+'%'}"><span class="bt">${m.p>0?`<span class="liq" style="--h:${m.p}%;--c:${m.p>=100?'#7ec845':m.p>=20?'#5b95d6':'#f37b67'};--d:${m.i*.08}s">${WAVE}${m.p<100?`<i class="bb" style="left:30%;animation-delay:${m.i*.5}s"></i><i class="bb" style="left:58%;animation-delay:${m.i*.5+1.4}s"></i>`:''}</span>`:''}</span><small>${esc(m.n)}</small></a>`).join('')}</div>
   <div class="tkf"><span>${done===M.length?'Semua sudah selesai pekan ini.':`Rata-rata kelompok ${avg}%. Tabung ikut terisi setiap kali ada yang menyimpan hasil di folder.`}</span></div></section>`}
 
 // Sejak kunjungan terakhir: membandingkan progres sekarang dengan yang tersimpan di perangkat ini saat dasbor terakhir dibuka
@@ -991,6 +984,26 @@ document.addEventListener('change',e=>{const x=e.target.closest&&e.target.closes
   const t=document.createElement('div');t.innerHTML=rvSec(m);x.closest('.rv').replaceWith(t.firstElementChild);
   const nb=document.querySelector(`.rv input[data-rv="${CSS.escape(x.dataset.rv)}"]`);if(nb)nb.focus({preventScroll:true})});
 
+
+// ===== Tabung melayang =====
+// Saat kursor masuk ke kartu Target bersama, tabung mulai melayang 3px bergantian. Besar ayunan digerakkan pegas teredam,
+// jadi mulai dan berhentinya selalu dari kecepatan nol tanpa sentakan. Di layar sentuh tabung melayang sebentar setelah halaman dibuka.
+const FL={a:0,v:0,goal:0,t0:0,raf:0,last:0,hold:0};
+function flTick(now){const box=document.querySelector('.gt');if(!box||RM.matches){FL.raf=0;return}
+  const dt=Math.min(.05,(now-(FL.last||now))/1000);FL.last=now;
+  if(FL.hold&&now>FL.hold){FL.hold=0;FL.goal=0}
+  const k=10,c=2*Math.sqrt(k);FL.v+=(k*(FL.goal-FL.a)-c*FL.v)*dt;FL.a+=FL.v*dt;
+  const tubes=box.querySelectorAll('.bt'),t=now/1000;
+  tubes.forEach((e,i)=>{const y=-FL.a*(1-Math.cos(2*Math.PI*t/5+i*1.35))/2;e.style.transform=FL.a<.01&&FL.goal===0?'':`translateY(${y.toFixed(2)}px)`});
+  if(FL.goal===0&&FL.a<.01&&Math.abs(FL.v)<.01){FL.a=0;FL.v=0;FL.raf=0;FL.last=0;return}
+  FL.raf=requestAnimationFrame(flTick)}
+function flSet(goal){FL.goal=goal;if(!FL.raf&&!RM.matches&&!document.hidden){FL.last=0;FL.raf=requestAnimationFrame(flTick)}}
+document.addEventListener('pointerover',e=>{if(e.pointerType==='mouse'&&e.target.closest&&e.target.closest('.gt'))flSet(3)});
+document.addEventListener('pointerout',e=>{if(e.pointerType==='mouse'&&e.target.closest&&e.target.closest('.gt')&&!(e.relatedTarget&&e.relatedTarget.closest&&e.relatedTarget.closest('.gt')))flSet(0)});
+document.addEventListener('focusin',e=>{if(e.target.closest&&e.target.closest('.gt'))flSet(3)});
+document.addEventListener('focusout',e=>{if(e.target.closest&&e.target.closest('.gt')&&!(e.relatedTarget&&e.relatedTarget.closest&&e.relatedTarget.closest('.gt')))flSet(0)});
+function flWatch(){const g=document.querySelector('.gt');if(!g||g.dataset.fw||!matchMedia('(hover:none)').matches||!('IntersectionObserver' in window))return;g.dataset.fw=1;
+  const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();FL.hold=performance.now()+7000;flSet(3)}},{threshold:.6});io.observe(g)}
 // ===== Halaman tiap mahasiswa =====
 // Judul skripsi terpilih, diambil dari sheet Pilihan Judul Skripsi (baris berwarna hijau; Erlinda dari tabnya). Perbarui di sini kalau judul berubah.
 const JUDUL={
@@ -1046,7 +1059,7 @@ function renderRoute(){const h=decodeURIComponent(HASH).toLowerCase(),m=M.find(x
   else if(h==='mahasiswa'){cur='s';E('view').innerHTML=students();document.title='Mahasiswa – Bimbingan Skripsi';mark('mahasiswa');scrollTo({top:0})}
   else{if(cur!=='o'){cur='o';E('view').innerHTML=overview();document.title='Dasbor Bimbingan Skripsi'}
     const el=h&&document.getElementById(h);if(el)el.scrollIntoView({behavior:'smooth'});else scrollTo({top:0,behavior:'smooth'});spy()}
-  externals();tick();popWho()}
+  externals();tick();popWho();flWatch()}
 // Semua lingkaran progres memakai efek muncul yang sama: ceklis tergambar, lingkaran terisi sampai nilainya, lingkaran putus-putus berputar masuk
 const RM=matchMedia('(prefers-reduced-motion: reduce)');let rgIO=null;
 const RG_ROW='.rr,.sr,.pr,.pk,.sw a,.who,.hero,.strip>div';

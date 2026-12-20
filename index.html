@@ -924,6 +924,8 @@ html[data-tema=terang] #intro .am i{filter:none;background:linear-gradient(90deg
 html[data-tema=terang] #intro .am.c i{filter:brightness(.9)}
 html[data-tema=terang] #intro .am.c{mix-blend-mode:normal;opacity:.5}
 html[data-tema=terang] #intro .gr{opacity:.025}
+/* Gulir lebih ringan: kartu tidak memakai efek kaca buram karena latar di belakangnya polos, jadi hasil tampilannya sama tetapi browser tidak perlu mengaburkan ulang tiap kali halaman digulir */
+.card{-webkit-backdrop-filter:none;backdrop-filter:none}
 </style>
 <main class="wrap" id="view"><div class="sk" role="status" aria-label="Memuat data" style="padding-top:40px"><div class="skb" style="width:190px;height:14px"></div><div class="skb" style="width:min(660px,92%);height:46px;margin-top:16px"></div><div class="skb" style="width:min(480px,72%);height:16px;margin-top:16px"></div><div class="skg"><div class="skb skc"></div><div class="skb skc"></div><div class="skb skc"></div></div><div class="skb" style="height:190px;margin-top:16px;border-radius:16px"></div><div class="skb" style="height:300px;margin-top:16px;border-radius:16px"></div></div></main>
 

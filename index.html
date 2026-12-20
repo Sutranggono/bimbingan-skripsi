@@ -77,7 +77,7 @@ html.ih body>*:not(#intro):not(#introbg){opacity:0}
 html.gq .knob{transition:none!important}html.gq .nt>.lg::before,html.gq .nt>.lr::before{animation-play-state:paused}
 html.iv .top{opacity:var(--np);z-index:99}
 </style>
-<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('skw')</script>
+<script>(function(){let q=false;try{q=!!sessionStorage.getItem('dasbor:data')}catch(e){}if(!q&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('skw')})()</script>
 <script>
 // Ditampilkan sekali per sesi, saat dasbor pertama kali dibuka. Ketuk, klik, atau tekan tombol apa saja untuk melewati.
 (function(){let pre=false;try{pre=!!sessionStorage.getItem('dasbor:data')||!!sessionStorage.getItem('dasbor:intro')}catch(e){}
@@ -565,21 +565,34 @@ html{-webkit-tap-highlight-color:transparent}a,button{touch-action:manipulation}
 <div id="dashboard-data" hidden data-json=""></div>
 <script>
 // Halaman ini disajikan di luar Apps Script. Data diambil dari web app dalam bentuk JSON, lalu skrip dasbor dijalankan.
-// Data dicek ulang tiap 3 menit. Kalau isinya berubah, halaman dimuat ulang memakai data baru tanpa kerangka memuat.
+// Data dicek ulang tiap menit dan versi halaman tiap 2 menit selama tab terlihat. Kalau ada yang berubah, halaman diganti diam-diam
+// saat aman, yaitu ketika tab tidak dilihat atau pengguna diam 15 detik tanpa mengetik atau memilih teks, memakai data yang sudah ada
+// sehingga tanpa kerangka memuat, tanpa animasi pembuka, dan posisi gulir tetap.
 (function(){const LAST='dasbor:terakhir',API="https://script.google.com/macros/s/AKfycbzlVq-j8RWhmJHEFMQBCCTaN3_sjhIhTTcmfaIqCnSMHKLSnmkPtHfnGKYvFPfkBtIxew/exec",K='dasbor:data',Y='dasbor:y';
 const strip=d=>JSON.stringify(Object.assign({},d,{updatedAt:0}));
-function start(d,quiet){window.__upd=d.updatedAt;try{localStorage.setItem(LAST,JSON.stringify(d))}catch(e){}window.__raw=strip(d);window.__quiet=!!quiet;
+function start(d,quiet){window.__upd=d.updatedAt;window.__calm=!!quiet;try{localStorage.setItem(LAST,JSON.stringify(d))}catch(e){}window.__raw=strip(d);window.__quiet=!!quiet;
   document.getElementById("dashboard-data").dataset.json=JSON.stringify(d);
   const s=document.createElement("script");s.textContent=document.getElementById("app").textContent;document.body.appendChild(s);
+  try{const y=sessionStorage.getItem(Y);if(y!==null)scrollTo(0,+y)}catch(e){}
   setTimeout(()=>{window.__vt=1;try{const y=sessionStorage.getItem(Y);if(y!==null){scrollTo(0,+y);sessionStorage.removeItem(Y)}}catch(e){}},60)}
 const get=()=>fetch(API+"?format=json",{credentials:"omit",cache:"no-store"}).then(r=>r.json());
 let pre=null;try{pre=JSON.parse(sessionStorage.getItem(K)||"null");sessionStorage.removeItem(K)}catch(e){}
-if(pre&&pre.students)start(pre,true);
+if(pre&&pre.students){if(document.getElementById("app"))start(pre,true);else document.addEventListener("DOMContentLoaded",()=>start(pre,true))}
 else get().then(d=>{if(!d||!d.students)throw 0;window.__offline=false;start(d)}).catch(()=>{let last=null;try{last=JSON.parse(localStorage.getItem(LAST)||'null')}catch(e){}if(last&&last.students){window.__offline=true;start(last)}else if(navigator.onLine)location.replace(API);else document.getElementById('view').innerHTML='<header class="hd"><small>Tidak ada koneksi</small><h1>Dasbor belum bisa dimuat.</h1><p>Sambungkan perangkat ke internet, lalu buka halaman ini lagi.</p></header>'});
-let busy=0;function poll(){if(busy||document.visibilityState!=="visible"||!window.__raw)return;busy=1;
-  get().then(d=>{if(!d||!d.students)return;window.__offline=false;if(strip(d)!==window.__raw){try{sessionStorage.setItem(K,JSON.stringify(d));sessionStorage.setItem(Y,scrollY)}catch(e){}location.reload()}else window.__upd=d.updatedAt})
-  .catch(()=>{if(!navigator.onLine)window.__offline=true}).finally(()=>{busy=0})}
-setInterval(poll,180000);document.addEventListener("visibilitychange",poll);addEventListener("online",poll);addEventListener("offline",()=>{window.__offline=true});
+let busy=0,pend=0,n=0,tag=null,lastIn=Date.now();
+["pointerdown","keydown","wheel","touchstart"].forEach(t=>addEventListener(t,()=>{lastIn=Date.now()},{passive:true,capture:true}));
+const idle=()=>{const a=document.activeElement,sel=(getSelection&&String(getSelection()))||"";return Date.now()-lastIn>15000&&!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.type!=="checkbox")&&!sel};
+function swap(){if(!pend||!(document.hidden||idle()))return;pend=0;
+  try{sessionStorage.setItem(K,document.getElementById("dashboard-data").dataset.json);sessionStorage.setItem(Y,scrollY)}catch(e){}location.reload()}
+const ver=()=>fetch("./",{method:"HEAD",cache:"no-store",credentials:"omit"}).then(r=>r.ok?(r.headers.get("etag")||r.headers.get("last-modified")):null).catch(()=>null);
+function poll(){if(busy||document.visibilityState!=="visible"||!window.__raw)return;busy=1;const cv=n++%2===0;
+  Promise.all([get().catch(()=>{if(!navigator.onLine)window.__offline=true;return null}),cv?ver():null]).then(([d,v])=>{
+    if(d&&d.students){window.__offline=false;if(strip(d)!==window.__raw){document.getElementById("dashboard-data").dataset.json=JSON.stringify(d);window.__raw=strip(d);pend=1}else window.__upd=d.updatedAt}
+    if(v){if(tag===null)tag=v;else if(v!==tag)pend=1}
+    swap()}).finally(()=>{busy=0})}
+ver().then(v=>{if(v&&tag===null)tag=v});
+setInterval(poll,60000);setInterval(swap,3000);
+document.addEventListener("visibilitychange",()=>{if(document.hidden)swap();else poll()});addEventListener("online",poll);addEventListener("offline",()=>{window.__offline=true});
 if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 })();
 </script>
@@ -783,6 +796,12 @@ ckPost({aksi:'baca'}).then(j=>{ckApply(j);return Object.keys(CK.wait).length?ckF
 function ckSet(k,done,info){CK.map[k]=done;if(!done)delete CK.map[k];LS.set('dasbor:ck',CK.map);
   const body=Object.assign({aksi:'centang',kunci:k,selesai:done},info);
   ckPost(body).then(j=>{delete CK.wait[k];LS.set('dasbor:ck:antre',CK.wait);ckApply(j);ckRefresh()}).catch(()=>{CK.wait[k]=body;LS.set('dasbor:ck:antre',CK.wait);CK.on=false;ckRefresh()})}
+// Centang dari perangkat lain ikut diambil tiap menit selama tab terlihat, lalu daftar diperbarui di tempat tanpa memuat ulang halaman.
+// Kotak centang yang sedang fokus dikembalikan fokusnya supaya pengguna keyboard tidak kehilangan posisi.
+function ckPoll(){if(document.hidden||Object.keys(CK.wait).length)return;const b=JSON.stringify(CK.map);
+  ckPost({aksi:'baca'}).then(j=>{ckApply(j);if(JSON.stringify(CK.map)===b)return;const a=document.activeElement,q=a&&a.matches&&a.matches('.tk input')?(a.dataset.rv!=null?`.rv input[data-rv="${CSS.escape(a.dataset.rv)}"]`:`.tk input[data-ck="${CSS.escape(a.dataset.ck)}"][data-i="${CSS.escape(a.dataset.i)}"]`):null;
+    ckRefresh();if(q){const x=document.querySelector(q);if(x)x.focus({preventScroll:true})}}).catch(()=>{})}
+setInterval(ckPoll,60000);document.addEventListener('visibilitychange',ckPoll);
 const ckNote=()=>CK.on?'Centang tersimpan di sheet dan terlihat oleh pembimbing.':'Belum tersambung ke sheet, centang disimpan dulu di perangkat ini.';
 
 // Tugas pekan ini: uraian dipecah per kalimat jadi daftar yang bisa dicentang sendiri; langkah pertama yang belum dicentang ditandai sebagai langkah berikutnya
@@ -945,7 +964,7 @@ function renderRoute(){const h=decodeURIComponent(HASH).toLowerCase(),m=M.find(x
 // Semua lingkaran progres memakai efek muncul yang sama: ceklis tergambar, lingkaran terisi sampai nilainya, lingkaran putus-putus berputar masuk
 const RM=matchMedia('(prefers-reduced-motion: reduce)');let rgIO=null;
 const RG_ROW='.rr,.sr,.pr,.pk,.sw a,.who,.hero,.strip>div';
-function popWho(){if(RM.matches||!('IntersectionObserver' in window)||!Element.prototype.animate)return;
+function popWho(){if(window.__calm){window.__calm=false;document.querySelectorAll('#view svg.rg,#view svg.bigr').forEach(g=>g.dataset.a=1);return}if(RM.matches||!('IntersectionObserver' in window)||!Element.prototype.animate)return;
   const gs=new Set();document.querySelectorAll('#view svg.rg:not([data-a]),#view svg.bigr:not([data-a])').forEach(g=>{g.dataset.a=1;g.classList.add('pre');gs.add(g.closest('section,.pick,.sw,.nts')||g.parentElement)});
   if(!gs.size)return;
   rgIO=rgIO||new IntersectionObserver(es=>{for(const e of es){if(!e.isIntersecting)continue;rgIO.unobserve(e.target);playRings(e.target)}},{rootMargin:'0px 0px -10% 0px'});

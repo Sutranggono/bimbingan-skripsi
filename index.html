@@ -733,18 +733,33 @@ const descOf=(m,no)=>{const pr=m.progress[no];return pr&&pr.desc?pr.desc:(URAIAN
 // Tahap diagram: kalimat "Ikuti panduan" diganti langkah dari dokumen panduan_diagram_sistem tiap mahasiswa
 const stepsOf=(m,c)=>{const X=((TAMBAHAN[m.n]||{})[c.no])||[],L=sentences(descOf(m,c.no));if((c.short||'')!=='diagram')return [...L,...X];const n=m.h;
   return [...X,...L.filter(t=>!/^Ikuti panduan/.test(t)),`Buka kerangka_diagram_${n}.drawio di folder diagram_sistem dengan diagrams.net.`,'Jawab pertanyaan pemandu di panduan, lalu isi tiap kotak dengan jawabannya beserta jumlah data penting.',`Ekspor gambar sebagai PNG, Zoom 300% dan Border Width 10, lalu simpan sebagai diagram_sistem_${n}.png di folder yang sama.`,'Cek daftar periksa di panduan, lalu tambahkan _final di akhir nama kedua file saat siap diperiksa.']};
-const ckKey=(m,no)=>`dasbor:cek:${m.h}:${no}`;
+// Centang disimpan bersama di tab Centang pada sheet aset skripsi lewat Apps Script, jadi terlihat di semua perangkat.
+// Selama belum tersambung, centang disimpan sementara di perangkat ini dan dikirim ulang saat tersambung.
+const CK_API='https://script.google.com/macros/s/AKfycbzlVq-j8RWhmJHEFMQBCCTaN3_sjhIhTTcmfaIqCnSMHKLSnmkPtHfnGKYvFPfkBtIxew/exec';
+const CK={on:false,map:LS.get('dasbor:ck',{}),wait:LS.get('dasbor:ck:antre',{})};
+const isDone=k=>!!CK.map[k];
+const ckPost=b=>fetch(CK_API,{method:'POST',body:JSON.stringify(b),credentials:'omit',cache:'no-store'}).then(r=>r.json()).then(j=>{if(!j||!j.ok)throw 0;return j});
+const ckApply=j=>{CK.on=true;const m=Object.assign({},j.centang||{});for(const [k,v] of Object.entries(CK.wait)){if(v.selesai)m[k]=true;else delete m[k]}CK.map=m;LS.set('dasbor:ck',CK.map)};
+const ckRefresh=()=>{const m=M.find(q=>q.h===decodeURIComponent(HASH).toLowerCase());if(!m)return;
+  document.querySelectorAll('.tk[data-no]').forEach(el=>{const c=CUR.find(q=>q.no===el.dataset.no);if(!c)return;const t=document.createElement('div');t.innerHTML=taskSec(m,c);el.replaceWith(t.firstElementChild)});
+  const rv=document.querySelector('.rv');if(rv){const t=document.createElement('div');t.innerHTML=rvSec(m);rv.replaceWith(t.firstElementChild)}};
+const ckFlush=()=>Promise.all(Object.entries(CK.wait).map(([k,v])=>ckPost(Object.assign({aksi:'centang'},v)).then(j=>{delete CK.wait[k];LS.set('dasbor:ck:antre',CK.wait);return j}))).catch(()=>null);
+ckPost({aksi:'baca'}).then(j=>{ckApply(j);return Object.keys(CK.wait).length?ckFlush().then(()=>ckPost({aksi:'baca'}).then(ckApply)):0}).then(ckRefresh).catch(()=>{});
+function ckSet(k,done,info){CK.map[k]=done;if(!done)delete CK.map[k];LS.set('dasbor:ck',CK.map);
+  const body=Object.assign({aksi:'centang',kunci:k,selesai:done},info);
+  ckPost(body).then(j=>{delete CK.wait[k];LS.set('dasbor:ck:antre',CK.wait);ckApply(j);ckRefresh()}).catch(()=>{CK.wait[k]=body;LS.set('dasbor:ck:antre',CK.wait);CK.on=false;ckRefresh()})}
+const ckNote=()=>CK.on?'Centang tersimpan di sheet dan terlihat oleh pembimbing.':'Belum tersambung ke sheet, centang disimpan dulu di perangkat ini.';
 
 // Tugas pekan ini: uraian dipecah per kalimat jadi daftar yang bisa dicentang sendiri; langkah pertama yang belum dicentang ditandai sebagai langkah berikutnya
 const taskSec=(m,c)=>{const L=stepsOf(m,c);if(!L.length)return '';
-  const done=LS.get(ckKey(m,c.no),[]),nx=L.findIndex((_,i)=>!done.includes(i)),v=pctOf(m.progress[c.no]);
+  const done=L.map((_,i)=>i).filter(i=>isDone(`tugas:${m.h}:${c.no}:${i}`)),nx=L.findIndex((_,i)=>!done.includes(i)),v=pctOf(m.progress[c.no]);
   return `<section class="card tk" data-no="${esc(c.no)}"><div class="ch"><h2>Tugas pekan ini</h2><span>Tahap ${esc(c.no)}, ${esc(c.name.toLowerCase())}</span></div>
   <ol>${L.map((t,i)=>`<li class="${done.includes(i)?'dn':''}${i===nx?' nx':''}"><label><input type="checkbox" data-ck="${esc(c.no)}" data-i="${i}"${done.includes(i)?' checked':''}><span class="bx" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="m4 8.4 2.6 2.6 5.4-5.8"/></svg></span><span class="tx">${i===nx?'<em>Langkah berikutnya</em>':''}${esc(t)}</span></label></li>`).join('')}</ol>
-  <div class="tkf"><span>${nx<0?(v>=100?'Semua langkah selesai dan sudah terbaca di sheet.':'Semua langkah sudah kamu centang. Pastikan file tersimpan di folder supaya progresnya terbaca.'):`${done.length} dari ${L.length} langkah dicentang. Centangnya hanya tersimpan di perangkat ini.`}</span>${m.f?`<a class="btn" href="${esc(m.f)}">Buka folder ${ar}</a>`:''}</div></section>`};
+  <div class="tkf"><span>${nx<0?(v>=100?'Semua langkah selesai dan sudah terbaca di sheet.':'Semua langkah sudah kamu centang. Pastikan file tersimpan di folder supaya progresnya terbaca.'):`${done.length} dari ${L.length} langkah dicentang. ${ckNote()}`}</span>${m.f?`<a class="btn" href="${esc(m.f)}">Buka folder ${ar}</a>`:''}</div></section>`};
 const tasksHTML=m=>CUR.map(c=>taskSec(m,c)).join('');
 document.addEventListener('change',e=>{const x=e.target.closest&&e.target.closest('input[data-ck]');if(!x)return;const m=M.find(q=>q.h===decodeURIComponent(HASH).toLowerCase()),c=CUR.find(q=>q.no===x.dataset.ck);if(!m||!c)return;
-  const k=ckKey(m,c.no),i=+x.dataset.i,d=new Set(LS.get(k,[]));x.checked?d.add(i):d.delete(i);LS.set(k,[...d]);
-  const t=document.createElement('div');t.innerHTML=taskSec(m,c);const sec=x.closest('.tk');sec.replaceWith(t.firstElementChild);
+  const i=+x.dataset.i,L=stepsOf(m,c);ckSet(`tugas:${m.h}:${c.no}:${i}`,x.checked,{mahasiswa:m.n,daftar:'Tugas pekan',bagian:`Tahap ${c.no}, ${c.name.toLowerCase()}`,butir:L[i]||''});
+  const t=document.createElement('div');t.innerHTML=taskSec(m,c);x.closest('.tk').replaceWith(t.firstElementChild);
   const nb=document.querySelector(`.tk[data-no="${CSS.escape(c.no)}"] input[data-i="${i}"]`);if(nb)nb.focus({preventScroll:true})});
 
 // Proyeksi selesai: satu tahap direncanakan satu pekan; selisih antara tahap yang seharusnya sudah selesai dan yang benar-benar selesai menggeser perkiraan tanggal sidang
@@ -830,13 +845,12 @@ const TAMBAHAN={
   Erlinda:{
     '4':['Pasang Label Studio, buat proyek, lalu tempel isi dataset/anotasi/konfigurasi_label_studio.xml di Settings, Labeling Interface.','Mulai dari 30 abstrak di uji_coba_dua_anotator.json bersama anotator kedua, lalu anotasi 300 abstrak di tugas_label_studio.json setelah pedoman stabil.','Tambahkan contoh entitas berbahasa Inggris di pedoman, misalnya qualitative descriptive sebagai METODE.'],
     '10':['Tulis di batasan penelitian: skripsi IPII yang diunggah hingga 29 November 2026, dengan data diambil 5 Desember 2026.']}};
-const rvKey=m=>`dasbor:rev:${m.h}`;
-function rvSec(m){const G=REVISI[m.n];if(!G)return '';const done=LS.get(rvKey(m),[]);let first=null,n=0,k=0;
+function rvSec(m){const G=REVISI[m.n];if(!G)return '';const done=G.flatMap((g,gi)=>g.items.map((_,ii)=>gi+'.'+ii)).filter(id=>isDone(`revisi:${m.h}:${id}`));let first=null,n=0,k=0;
   const body=G.map((g,gi)=>`<div class="rg2"><h3>${esc(g.t)}${g.href?` <a href="${esc(g.href)}">Buka dokumen ${ar}</a>`:''}</h3><ol>${g.items.map((t,ii)=>{const id=gi+'.'+ii,d=done.includes(id);n++;if(d)k++;const nx=!d&&first===null;if(nx)first=id;
     return `<li class="${d?'dn':''}${nx?' nx':''}"><label><input type="checkbox" data-rv="${id}"${d?' checked':''}><span class="bx" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="m4 8.4 2.6 2.6 5.4-5.8"/></svg></span><span class="tx">${nx?'<em>Kerjakan dulu</em>':''}${esc(t)}</span></label></li>`}).join('')}</ol></div>`).join('');
-  return `<section class="card tk rv"><div class="ch"><h2>Revisi dari bimbingan</h2><span>${esc(REVISI_DARI)}</span></div>${body}<div class="tkf"><span>${k===n?'Semua revisi sudah kamu centang. Kabari pembimbing supaya bisa diperiksa.':`${k} dari ${n} revisi dicentang. Selesaikan bersama tugas pekan ini.`}</span></div></section>`}
+  return `<section class="card tk rv"><div class="ch"><h2>Revisi dari bimbingan</h2><span>${esc(REVISI_DARI)}</span></div>${body}<div class="tkf"><span>${k===n?'Semua revisi sudah kamu centang. Kabari pembimbing supaya bisa diperiksa.':`${k} dari ${n} revisi dicentang. ${ckNote()}`}</span></div></section>`}
 document.addEventListener('change',e=>{const x=e.target.closest&&e.target.closest('input[data-rv]');if(!x)return;const m=M.find(q=>q.h===decodeURIComponent(HASH).toLowerCase());if(!m)return;
-  const d=new Set(LS.get(rvKey(m),[]));x.checked?d.add(x.dataset.rv):d.delete(x.dataset.rv);LS.set(rvKey(m),[...d]);
+  const [gi,ii]=x.dataset.rv.split('.').map(Number),g=REVISI[m.n][gi];ckSet(`revisi:${m.h}:${x.dataset.rv}`,x.checked,{mahasiswa:m.n,daftar:'Revisi',bagian:g.t,butir:g.items[ii]||''});
   const t=document.createElement('div');t.innerHTML=rvSec(m);x.closest('.rv').replaceWith(t.firstElementChild);
   const nb=document.querySelector(`.rv input[data-rv="${CSS.escape(x.dataset.rv)}"]`);if(nb)nb.focus({preventScroll:true})});
 

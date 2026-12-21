@@ -933,6 +933,8 @@ html[data-tema=terang] #intro .gr{opacity:.025}
 .rwy .ars summary .st{margin-left:auto;height:24px;font-size:12.5px;flex:none}
 /* Judul kartu ke garis daftar pertama berjarak 16px, sama dengan judul ke isi di kartu Revisi */
 .card .ch+.ars{margin-top:16px}
+/* Dua revisi untuk bagian yang sama dibedakan dengan tanggal bimbingannya */
+.rv h3 .tg{font-weight:500;font-size:13px;color:var(--faint);white-space:nowrap}
 .rwy .ao+.ao{padding-top:4px}
 .rwy .ao li{overflow-wrap:anywhere}
 .rwy .ao ul.nl li::before{width:6px;height:6px;left:6px;top:12px;background:var(--faint);box-shadow:none}
@@ -1352,7 +1354,7 @@ function sinceHTML(){if(!SINCE)return '';const dd=-dayDiff(SINCE.t),ago=dd<=0?'h
   return `<section class="card snc"><div class="ch"><h2>Sejak kamu terakhir membuka</h2><span>${ago}</span></div><ul>${SINCE.items.map(o=>`<li>${o.t}.</li>`).join('')}</ul>${SINCE.more?`<div class="tkf"><span>Dan ${SINCE.more} perubahan lainnya.</span></div>`:''}</section>`}
 
 function rvSec(m){const {on,old}=rvSplit(m.n);if(!on.length&&!old.length)return '';let first=null,n=0,k=0;
-  const grp=g=>{const LK=lkList(m,g.no||0,g.items.map(i=>i.x));return `<div class="rg2"><h3>${esc(g.t)}</h3><ol>${g.items.map((it,ii)=>{const d=isDone(it.k);n++;if(d)k++;const nx=!d&&first===null;if(nx)first=it.k;
+  const dup=t=>on.filter(q=>q.t===t).length>1,grp=g=>{const LK=lkList(m,g.no||0,g.items.map(i=>i.x));return `<div class="rg2"><h3>${esc(g.t)}${dup(g.t)?`<span class="tg">${esc(tglPanjang(g.tgl))}</span>`:''}</h3><ol>${g.items.map((it,ii)=>{const d=isDone(it.k);n++;if(d)k++;const nx=!d&&first===null;if(nx)first=it.k;
     return `<li class="${d?'dn':''}${nx?' nx':''}"><label><input type="checkbox" data-rv="${esc(it.k)}"${d?' checked':''}><span class="bx" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="m4 8.4 2.6 2.6 5.4-5.8"/></svg></span><span class="tx">${nx?'<em>Kerjakan dulu</em>':''}${esc(it.x)}</span></label>${lkHTML(LK[ii])}</li>`}).join('')}</ol></div>`};
   const body=on.map(grp).join(''),dates=on.map(g=>g.tgl).filter(Boolean).sort(),head=dates.length?tglPanjang(dates[dates.length-1]):'';
   const arsip=old.length?`<details class="ars"><summary><span>Bimbingan sebelumnya</span><em>${old.length} bagian</em></summary>${old.map(g=>`<div class="ao"><h3>${esc(g.t)}<span>${esc(tglPanjang(g.tgl))}${g.no&&okStage(m.n,g.no)?', disetujui':''}</span></h3><ul>${g.items.map(it=>`<li class="${isDone(it.k)?'dn':''}">${esc(it.x)}</li>`).join('')}</ul></div>`).join('')}</details>`:'';

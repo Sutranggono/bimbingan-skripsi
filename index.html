@@ -1221,6 +1221,8 @@ const linkOf=(m,no,t)=>{const B=BERKAS[m.n];if(!B)return null;const F=k=>B.f[k]?
   if(/draf_skripsi/.test(t))return F('draf_skripsi');
   if(+no===3&&/folder|_final|\.png/.test(t))return F('diagram_sistem');
   if(/\.csv|\.zip|label_subjek/.test(t)&&+no<=2)return F('dataset');
+  if(+no===3&&B.drawio&&B.drawio[1])return {href:U.dw(B.drawio[1]),label:'Buka di diagrams.net'};
+  if(+no===1&&B.ringkasan)return {href:U.dc(B.ringkasan),label:'Buka ringkasan'};
   return null};
 // Pintasan yang sama dengan langkah sebelumnya tidak diulang supaya daftar tetap ringkas
 const lkList=(m,no,L)=>{let prev='';return L.map(t=>{const l=linkOf(m,no,t),h=l?l.href:'';const r=l&&h!==prev?l:null;prev=h;return r})};

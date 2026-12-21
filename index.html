@@ -926,6 +926,15 @@ html[data-tema=terang] #intro .am.c{mix-blend-mode:normal;opacity:.5}
 html[data-tema=terang] #intro .gr{opacity:.025}
 /* Gulir lebih ringan: kartu tidak memakai efek kaca buram karena latar di belakangnya polos, jadi hasil tampilannya sama tetapi browser tidak perlu mengaburkan ulang tiap kali halaman digulir */
 .card{-webkit-backdrop-filter:none;backdrop-filter:none}
+
+/* Riwayat tahap: tiap tahap lama satu baris yang bisa dibuka, status di kanan sejajar panah */
+.rwy .ars summary{gap:10px}
+.rwy .ars summary>span:first-child{flex:1;min-width:0;color:var(--ink);font-weight:600}
+.rwy .ars summary .st{margin-left:auto;height:24px;font-size:12.5px;flex:none}
+.rwy .ao+.ao{padding-top:4px}
+.rwy .ao li{overflow-wrap:anywhere}
+.rwy .ao ul.nl li::before{width:6px;height:6px;left:6px;top:12px;background:var(--faint);box-shadow:none}
+@media(max-width:760px){.rwy .ars summary .st{height:22px;padding:0 8px;font-size:12px}}
 </style>
 <main class="wrap" id="view"><div class="sk" role="status" aria-label="Memuat data" style="padding-top:40px"><div class="skb" style="width:190px;height:14px"></div><div class="skb" style="width:min(660px,92%);height:46px;margin-top:16px"></div><div class="skb" style="width:min(480px,72%);height:16px;margin-top:16px"></div><div class="skg"><div class="skb skc"></div><div class="skb skc"></div><div class="skb skc"></div></div><div class="skb" style="height:190px;margin-top:16px;border-radius:16px"></div><div class="skb" style="height:300px;margin-top:16px;border-radius:16px"></div></div></main>
 
@@ -1347,6 +1356,15 @@ function rvSec(m){const {on,old}=rvSplit(m.n);if(!on.length&&!old.length)return 
   const arsip=old.length?`<details class="ars"><summary><span>Bimbingan sebelumnya</span><em>${old.length} bagian</em></summary>${old.map(g=>`<div class="ao"><h3>${esc(g.t)}<span>${esc(tglPanjang(g.tgl))}${g.no&&okStage(m.n,g.no)?', disetujui':''}</span></h3><ul>${g.items.map(it=>`<li class="${isDone(it.k)?'dn':''}">${esc(it.x)}</li>`).join('')}</ul></div>`).join('')}</details>`:'';
   if(!on.length)return `<section class="card tk rv"><div class="ch"><h2>Revisi dari bimbingan</h2><span>Tidak ada revisi terbuka</span></div>${arsip}</section>`;
   return `<section class="card tk rv"><div class="ch"><h2>Revisi dari bimbingan</h2><span>${esc(head)}</span></div>${body}<div class="tkf"><span>${k===n?'Semua revisi sudah kamu centang. Tahapnya siap dicek pembimbing.':`${k} dari ${n} revisi dicentang. ${ckNote()}`}</span></div>${arsip}</section>`}
+// Riwayat tahap: tahap yang jadwalnya sudah lewat tetap bisa dibuka lagi, lengkap dengan langkah, centang, revisi, dan statusnya
+function riwayatHTML(m){if(!FLW)return '';const P=T.filter(t=>now>t.b&&!CUR.includes(t));if(!P.length)return '';
+  const s0=(DATA.students.find(s=>s.name===m.n)||{})._p0||{};
+  const row=t=>{const L=stepsOf(m,t),pr=m.progress[t.no]||{},ks=L.map((_,i)=>`tugas:${m.h}:${t.no}:${i}`),tk=ks.some(isDone),G=(RV[m.n]||[]).filter(g=>g.no===t.no),p0=s0[t.no]||{};
+    const st=pr.fl==='ok'?['Disetujui','s-ok']:pr.fl==='siap'?['Siap dicek','s-nw']:pr.fl==='revisi'?['Perlu revisi','s-rv']:['Belum selesai','s-no'];
+    const info=tk?`${ks.filter(isDone).length} dari ${L.length} langkah dicentang`:p0.target?`${p0.done||0} dari ${p0.target} ${p0.unit||'butir'} terisi`:`Progres ${pctOf(p0)}% dari folder`;
+    const ok=pr.fl==='ok'||pctOf(p0)>=100||(p0.target>0&&p0.done>=p0.target),li=(x,d)=>`<li class="${d?'dn':''}">${esc(x)}</li>`;
+    return `<details class="ars rh"><summary><span>Tahap ${esc(t.no)}, ${esc(t.name.toLowerCase())}</span>${chip(st[0],st[1])}</summary><div class="ao"><h3>Langkah<span>${esc(info)}</span></h3><ul${tk||ok?'':' class="nl"'}>${L.map((x,i)=>li(x,isDone(ks[i])||(!tk&&ok))).join('')}</ul></div>${G.map(g=>`<div class="ao"><h3>Revisi<span>${esc(tglPanjang(g.tgl))}</span></h3><ul>${g.items.map(it=>li(it.x,isDone(it.k))).join('')}</ul></div>`).join('')}</details>`};
+  return `<section class="card tk rwy"><div class="ch"><h2>Riwayat tahap</h2><span>${P.length} tahap sebelumnya</span></div>${P.map(row).join('')}</section>`}
 document.addEventListener('change',e=>{const x=e.target.closest&&e.target.closest('input[data-rv]');if(!x)return;const m=M.find(q=>q.h===decodeURIComponent(HASH).toLowerCase());if(!m)return;
   const key=x.dataset.rv,g=(RV[m.n]||[]).find(q=>q.items.some(i=>i.k===key));if(!g)return;const it=g.items.find(i=>i.k===key);
   ckSet(key,x.checked,{mahasiswa:m.n,daftar:'Revisi',bagian:g.t,butir:it.x});
@@ -1387,7 +1405,7 @@ function page(m){const s=S(m),pv=M[(m.i+M.length-1)%M.length],nx=M[(m.i+1)%M.len
   return `<header class="hd"><div class="crumb"><a href="#mahasiswa">Mahasiswa</a><span>›</span><span style="color:var(--ink2)">${esc(m.n)}</span></div><h1>${esc(m.n)}</h1>${JUDUL[m.n]?`<div class="ttl"><span>Judul skripsi</span><p>${esc(JUDUL[m.n])}</p></div>`:`<p>Progres skripsi ${esc(m.n)} dan tautan yang dibutuhkan pekan ini.</p>`}<nav class="sw glass" aria-label="Pilih mahasiswa">${M.map(x=>`<a href="#${x.h}"${x===m?' class="on" aria-current="page"':''}>${ring(x.p,x.c,16)}${esc(x.n)}</a>`).join('')}</nav></header>
   <section class="card hero${CUR.length>1?' multi':''}${m.allEst&&s[0]==='Berjalan'?'':' hc'}" style="--c:${s[3]}">${bigRing(m.p,m.c,m.allEst?'Berjalan':'',CUR.length>1?'rata-rata':'')}<div><div class="lb">${CUR.length>1?'Pekan ini, '+curLabel.toLowerCase():'Pekan ini'}</div><div class="two2">${CUR.map((c,j)=>`<div>${ring(m.sp[j],vc(m.sp[j]),18)}<span>Tahap ${esc(c.no)}, ${esc(c.name.toLowerCase())}</span><b>${m.estJ[j]?'':m.sp[j]+'%'}</b></div>`).join('')}</div>${m.allEst&&s[0]==='Berjalan'?'':`<div class="row">${chip(s[0],s[1])}</div>`}<div class="cdl">Batas ${end?fmtDay(end):''}, 23.59 WIB. Sisa waktu <b id="mel"></b></div>${end&&!closed()?calBtn(calDue(),'Tambah batas ke kalender'):''}${etaHTML(m)}</div><div class="acts">${m.f?`<a class="btn p" href="${esc(m.f)}">Folder Drive ${ar}</a>`:''}<a class="btn" href="${esc(SHEET)}">Timeline ${ar}</a></div></section>
   <div class="nts${(m.od.length?1:0)+1+(n2?1:0)===2?' two':''}">${m.od.length?note('n-rd',IC.no,'Tunggakan tahap sebelumnya',`${esc(m.odText)}. Selesaikan bersama tugas pekan ini.`):''}${n1}${n2}</div>
-  ${celebrateHTML(m)}${prepHTML(m)}${rvSec(m)}${tasksHTML(m)}
+  ${celebrateHTML(m)}${prepHTML(m)}${rvSec(m)}${tasksHTML(m)}${riwayatHTML(m)}
   ${trend(m)}${roadmap(m)}${src(m)}
   <nav class="pn" aria-label="Mahasiswa lain"><a href="#${pv.h}"><small>← Sebelumnya</small><b>${esc(pv.n)}</b></a><a href="#${nx.h}"><small>Berikutnya →</small><b>${esc(nx.n)}</b></a></nav>${foot}`}
 

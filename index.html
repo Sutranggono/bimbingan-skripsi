@@ -954,6 +954,61 @@ html[data-tema=terang] #intro .gr{opacity:.025}
 .rwy .ao:has(+.pl){padding-bottom:3.5px}
 .rwy .pl{padding:0 22px 18px 48px}.rwy .pl .lk{margin:0}
 @media(max-width:760px){.rwy .ars summary .st{height:22px;padding:0 8px;font-size:12px}.rwy .ao:has(+.pl){padding-bottom:3.5px}.rwy .pl{padding:0 18px 16px 44px}}
+/* ===== Lari menuju sidang ===== */
+.lari .sc{--l0:#bcd3ee;--l1:#b0cbea;--ln:rgba(255,255,255,.85);--sk0:#d7eafb;--sk1:#f4f9fe;--h0:#cfe5c0;--h1:#b4d79c;--cl:#fff;--sun:#ffd873;--nm:#1d2b3d;
+  --s:88px;--e:46px;--lh:62px;position:relative;margin:16px 22px 0;border-radius:14px;overflow:hidden;background:linear-gradient(var(--sk0),var(--sk1) 110px);isolation:isolate}
+html:not([data-tema=terang]) .lari .sc{--l0:#263b56;--l1:#21344d;--ln:rgba(255,255,255,.2);--sk0:#0f1a2b;--sk1:#1b2c44;--h0:#1c3a38;--h1:#234a3c;--cl:rgba(255,255,255,.12);--sun:#f1ecd9;--nm:#eef3fa}
+.lari .sky{position:relative;height:86px}
+.lari .sun{position:absolute;left:50%;top:16px;width:26px;height:26px;border-radius:50%;background:var(--sun)}
+.lari .hl{position:absolute;left:0;bottom:-1px;width:100%;height:52px;display:block}
+.lari .aw{position:absolute;top:0;left:0;width:64px;height:24px;overflow:visible;fill:var(--cl);animation:lrAw 70s linear infinite}
+.lari .aw.b{top:22px;width:44px;height:17px;animation-duration:95s;animation-delay:-48s}
+.lari .aw.a{top:12px;animation-delay:-14s}
+@keyframes lrAw{from{transform:translateX(-80px)}to{transform:translateX(1180px)}}
+.lari .ln{position:relative;display:block;height:var(--lh);background:var(--l0);box-shadow:inset 0 1.5px 0 var(--ln);color:var(--nm);text-decoration:none}
+.lari .ln:nth-child(even){background:var(--l1)}
+.lari .ln b{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:14px;font-weight:600;letter-spacing:-.01em}
+.lari .ln:focus-visible{outline:2px solid #2f6db3;outline-offset:-3px}
+.lari .jl{position:absolute;left:var(--s);right:var(--e);top:0;bottom:0;pointer-events:none;transform:translateX(calc(var(--x)*100%));transition:transform 2.6s cubic-bezier(.25,.6,.25,1);z-index:2}
+.lari .rn{position:absolute;left:0;bottom:4px;width:46px;height:52px;margin-left:-25px;overflow:visible;display:block}
+.lari .rn *{transform-box:view-box}
+.lari .bd{animation:lrBd var(--d) ease-in-out infinite;transform-origin:30px 66px}
+.lari .f1,.lari .f2{transform-origin:29px 53px;animation:lrKk calc(var(--d)*2) ease-in-out infinite}
+.lari .k1,.lari .k2{transform-origin:29px 60px;animation:lrLt calc(var(--d)*2) ease-in-out infinite}
+.lari .f2,.lari .k2,.lari .t1{animation-delay:calc(var(--d)*-1)}
+.lari .t1,.lari .t2{transform-origin:30px 43px;animation:lrTg calc(var(--d)*2) ease-in-out infinite}
+.lari .t1{animation-delay:calc(var(--d)*-1)}
+.lari .ek{transform-origin:20px 51px;animation:lrEk calc(var(--d)*2) ease-in-out infinite}
+.lari .ku{transform-origin:30px 14px;animation:lrEk var(--d) ease-in-out infinite}
+.lari .mt{transform-origin:40px 24px;animation:lrMt 4.6s linear infinite;animation-delay:var(--m)}
+.lari .by{transform-origin:29px 68px;animation:lrBy var(--d) ease-in-out infinite;fill:#0b1a2c;opacity:.16}
+.lari .db{fill:var(--cl);opacity:0;animation:lrDb calc(var(--d)*2) ease-out infinite;transform-origin:16px 66px}
+.lari .db.b{animation-delay:calc(var(--d)*-1)}
+@keyframes lrBd{0%,100%{transform:translateY(0) rotate(3deg)}50%{transform:translateY(-3.4px) rotate(4.5deg)}}
+@keyframes lrKk{0%,100%{transform:rotate(-46deg)}50%{transform:rotate(40deg)}}
+@keyframes lrLt{0%,100%{transform:rotate(14deg)}25%{transform:rotate(8deg)}50%{transform:rotate(46deg)}75%{transform:rotate(86deg)}}
+@keyframes lrTg{0%,100%{transform:rotate(44deg)}50%{transform:rotate(-42deg)}}
+@keyframes lrEk{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(8deg)}}
+@keyframes lrMt{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+@keyframes lrBy{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.8)}}
+@keyframes lrDb{0%{opacity:.75;transform:translate(0,0) scale(.5)}100%{opacity:0;transform:translate(-13px,-5px) scale(1.5)}}
+.lari .lp{position:absolute;inset:0;display:block;transform-origin:50% 100%}
+@keyframes lrLp{0%,100%{transform:none}18%{transform:scale(1.06,.9)}50%{transform:translateY(-15px) scale(.97,1.04)}84%{transform:scale(1.05,.93)}}
+@media(hover:hover){.lari .ln:hover .lp{animation:lrLp .62s ease-in-out}.lari .ln:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}}
+.lari .sm .lp{animation:lrLp 1s ease-in-out infinite}
+.lari .tg0{display:none}.lari .sm .tg0{display:block}
+.lari .lrt{position:relative}
+.lari .fn{position:absolute;right:calc(var(--e) - 6px);top:0;bottom:0;width:12px;z-index:1;pointer-events:none;background:conic-gradient(#1d1d1f 25%,#fff 0 50%,#1d1d1f 0 75%,#fff 0) 0 0/12px 12px}
+.lari .gb{position:absolute;right:calc(var(--e) - 34px);bottom:-1px;width:68px;height:58px;z-index:1;display:block}
+.lari .nr{position:relative;height:30px;margin:0 22px;color:var(--mute);font-size:12.5px;font-variant-numeric:tabular-nums}
+.lari .nr span{position:absolute;top:8px;left:14px}
+.lari .nr div{position:absolute;left:88px;right:46px;top:8px;bottom:0}
+.lari .nr i{position:absolute;font-style:normal;transform:translateX(-50%);left:calc(var(--i)*100%)}
+.lari:not(.on) .sc *{animation-play-state:paused}
+.lari .kb{margin:0;padding:8px 22px 20px;color:var(--ink2);font-size:14px;line-height:1.55}
+.lari .kb b{color:var(--ink);font-weight:600}.lari .kb a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--faint);text-underline-offset:3px}
+@media(max-width:760px){.lari .sc{--s:78px;--e:40px;--lh:58px;margin:14px 18px 0}.lari .sky{height:76px}.lari .nr{margin:0 18px;font-size:12px}.lari .nr span{left:12px}.lari .nr div{left:78px;right:40px}.lari .nr i:nth-child(even){display:none}.lari .ln b{left:12px;font-size:13.5px}.lari .kb{padding:8px 18px 18px}}
+@media(prefers-reduced-motion:reduce){.lari .db,.lari .aw{display:none}}
 </style>
 <main class="wrap" id="view"><div class="sk" role="status" aria-label="Memuat data" style="padding-top:40px"><div class="skb" style="width:190px;height:14px"></div><div class="skb" style="width:min(660px,92%);height:46px;margin-top:16px"></div><div class="skb" style="width:min(480px,72%);height:16px;margin-top:16px"></div><div class="skg"><div class="skb skc"></div><div class="skb skc"></div><div class="skb skc"></div></div><div class="skb" style="height:190px;margin-top:16px;border-radius:16px"></div><div class="skb" style="height:300px;margin-top:16px;border-radius:16px"></div></div></main>
 
@@ -1138,7 +1193,7 @@ function overview(){const ok=M.filter(m=>m.p>=100),rn=M.filter(m=>m.p<100&&(m.p>
   const n=CUR.length,cols=`20px minmax(0,1.3fr) ${'150px '.repeat(n)}120px 104px`;
   return `<header class="hd"><small>${today}</small><h1 id="h1">${curLabel} <span>${whenText()}</span></h1><p>${subText(ok.length,M.length)}</p></header>${prepHTML()}
   <div class="nts">${note('n-gr',IC.ok,ok.length?`${ok.length} mahasiswa siap dicek`:'Belum ada yang siap dicek',ok.length?`${nlink(ok)} sudah menyelesaikan tugas pekan ini.`:'Nama mahasiswa muncul di sini begitu semua tugas pekan ini lengkap.',0,!ok.length)}${note('n-ho',IC.rn,rn.length?`${rn.length} masih berjalan`:'Tidak ada yang berjalan',rn.length?(()=>{const es=rn.filter(m=>!m.k&&m.allEst),ot=rn.filter(m=>m.k||!m.allEst);const pr=ot.map(m=>`<a href="#${m.h}">${esc(m.n)}</a> ${m.k?`kurang ${m.k.n} ${esc(m.k.u)}`:m.p+'%'}`);if(es.length)pr.push(`${nlink(es)} sedang mengerjakan`);return pr.join('. ')+'.'})():ok.length===M.length?'Semua tugas pekan ini sudah lengkap.':'Belum ada tugas pekan ini yang sedang dikerjakan.',.05,!rn.length)}${(od=>note('n-rd',IC.no,no.length?`${no.length} belum mulai`:od.length?`${od.length} punya tunggakan`:'Tidak ada tunggakan',no.length?`${nlink(no)} perlu segera memulai tugas pekan ini.`:od.length?`${nlink(od)} perlu menyelesaikan tahap sebelumnya.`:'Semua tahap sebelumnya sudah selesai.',.1,!no.length&&!od.length))(M.filter(m=>m.od.length))}</div>
-  ${reviewHTML()}${sinceHTML()}<section class="card strip"><div><div class="lab">Batas pengumpulan ${curLabel.toLowerCase()}<span class="st ${wc[1]}" id="bd"><i></i><span>${wc[0]}</span></span></div>${cdHTML()}<div class="sub">${end?fmtDay(end)+', pukul 23.59 WIB':''}</div>${end&&!closed()?calBtn(calDue(),'Tambah ke kalender'):''}</div><div class="nx"><div class="lab">Berikutnya</div>${nextStage?`<b>Tahap ${esc(nextStage.no)}, ${esc(nextStage.name.toLowerCase())}</b><div style="color:var(--mute);font-size:13.5px;margin-top:4px">Mulai ${fmtDay(nextStage.a)}</div><a class="btn" href="#roadmap">Lihat roadmap</a>`:'<b>Tidak ada tahap berikutnya</b>'}</div></section>
+  ${reviewHTML()}${lariHTML()}<section class="card strip"><div><div class="lab">Batas pengumpulan ${curLabel.toLowerCase()}<span class="st ${wc[1]}" id="bd"><i></i><span>${wc[0]}</span></span></div>${cdHTML()}<div class="sub">${end?fmtDay(end)+', pukul 23.59 WIB':''}</div>${end&&!closed()?calBtn(calDue(),'Tambah ke kalender'):''}</div><div class="nx"><div class="lab">Berikutnya</div>${nextStage?`<b>Tahap ${esc(nextStage.no)}, ${esc(nextStage.name.toLowerCase())}</b><div style="color:var(--mute);font-size:13.5px;margin-top:4px">Mulai ${fmtDay(nextStage.a)}</div><a class="btn" href="#roadmap">Lihat roadmap</a>`:'<b>Tidak ada tahap berikutnya</b>'}</div></section>
   ${groupHTML()}<section class="card pl" id="progres" style="padding-bottom:6px"><div class="ch"><h2>Progres mahasiswa</h2><span>${curLabel}</span><div class="srt" role="group" aria-label="Urutkan mahasiswa"><button type="button" data-sort="nama">Nama</button><button type="button" data-sort="perhatian">Perlu perhatian</button></div></div><div class="th" style="grid-template-columns:${cols}"><span></span><span>Mahasiswa</span>${CUR.map(c=>`<span>Tahap ${esc(c.no)}${c.short?', '+esc(c.short):''}</span>`).join('')}<span>Status</span><span></span></div>${M.map(m=>{const s=S(m);return `<div class="pr" style="--cols:${cols}" data-p="${m.p-(m.od.length?60*m.od.length:0)}" data-i="${m.i}">${ring(m.p,m.c)}<span class="nm"><a href="#${m.h}"><b>${esc(m.n)}</b></a>${m.od.length?`<em class="odt" title="${esc(m.odText)}">Ada tunggakan</em>`:''}<small${m.p<20?' class="w"':''}>${esc(m.d)}</small></span>${m.sp.map((v,j)=>`<span class="sc" data-l="Tahap ${esc(CUR[j].no)}">${ring(v,vc(v),16)}<span>${m.estJ[j]?'Berjalan':v+'%'}</span></span>`).join('')}${chip(s[0],s[1])}<a class="btn" href="#${m.h}" aria-label="Halaman ${esc(m.n)}"><em style="font-style:normal">Halaman</em><svg class="i" viewBox="0 0 16 16"><path d="m6 4 4 4-4 4"/></svg></a></div>`}).join('')}</section>
   ${roadmap()}${src()}${foot}`}
 
@@ -1313,7 +1368,7 @@ function refreshFlow(){if(!FLW)return;applyFlow();buildM();const mark=b=>{b.quer
   const m=M.find(q=>q.h===decodeURIComponent(HASH).toLowerCase());
   if(m){swap(page(m),['.hero','.nts']);return}
   // Di Beranda, kartu yang angkanya bergantung pada centang ikut diperbarui tanpa memuat ulang
-  if(cur==='o'){swap(overview(),['.rvw','.nts','.grp','#progres']);try{sortRows(false)}catch(e){}externals()}}
+  if(cur==='o'){swap(overview(),['.rvw','.nts','.grp','#progres']);try{sortRows(false)}catch(e){}lariUpd();externals()}}
 // Antrean pemeriksaan untuk pembimbing di Beranda: siapa yang siap dicek, siapa yang perlu revisi, dan siapa yang masih mengerjakan
 function reviewHTML(){if(!FLW)return '';const Q={siap:[],revisi:[],jalan:[]};
   for(const m of M)for(const t of T){const pr=m.progress[t.no]||{};if(!pr.fl||pr.fl==='ok')continue;if(!(CUR.includes(t)||now>t.b))continue;
@@ -1381,8 +1436,58 @@ let SINCE=null;(()=>{const st=LS.get('dasbor:snap',null),cur=snapNow();let prev=
   const G=new Map();for(const o of out){const key=o.w===0?o.t:o.t.replace(/^<a [^>]*>[^<]*<\/a> /,'');if(!G.has(key))G.set(key,{w:o.w,ms:[],key});G.get(key).ms.push(o.m)}
   const items=[...G.values()].map(g=>({w:g.w,t:g.w===0?g.key:`${nlink(g.ms)} ${g.key}`}));
   if(items.length)SINCE={t:prev.t,items:items.sort((x,y)=>y.w-x.w).slice(0,5),more:Math.max(0,items.length-5)}})();
-function sinceHTML(){if(!SINCE)return '';const dd=-dayDiff(SINCE.t),ago=dd<=0?'hari ini':dd===1?'kemarin':dd+' hari lalu';
-  return `<section class="card snc"><div class="ch"><h2>Sejak kamu terakhir membuka</h2><span>${ago}</span></div><ul>${SINCE.items.map(o=>`<li>${o.t}.</li>`).join('')}</ul>${SINCE.more?`<div class="tkf"><span>Dan ${SINCE.more} perubahan lainnya.</span></div>`:''}</section>`}
+// ===== Lari menuju sidang =====
+// Tiap mahasiswa punya satu karakter. Posisinya mengikuti langkah yang dicentang dan tahap yang disetujui, tanpa peringkat.
+// Satu tahap bernilai 1/11 lintasan: langkah sampai 0,8, revisi sampai 0,95, dan disetujui penuh. Revisi baru tidak membuat karakter mundur.
+const lariX=m=>{const {on}=rvSplit(m.n);return T.reduce((q,t)=>{const pr=m.progress[t.no]||{};if(!FLW)return q+pctOf(pr)/100;if(pr.fl==='ok')return q+1;
+  const rv=on.filter(g=>g.no===t.no).flatMap(g=>g.items),r=rv.length?rv.filter(i=>isDone(i.k)).length/rv.length:0;
+  if(CUR.includes(t)){const L=stepsOf(m,t),s=L.length?L.filter((_,i)=>isDone(`tugas:${m.h}:${t.no}:${i}`)).length/L.length:0;return q+.8*s+(s===1?.15*r:0)}
+  return q+(rv.length?.8+.15*r:.8*pctOf(pr)/100)},0)/T.length};
+// w bulu, w2 bulu muda, g bagian gelap, k kaus, ek ekor, ku telinga dan tanduk di belakang kepala, mk wajah
+const HEWAN={
+  Shalza:{w:'#f6efe9',w2:'#fff',g:'#e3d5cb',k:'#ee7f9d',d:.36,
+    ek:'<circle cx="19" cy="51" r="4.6" fill="#fff"/>',
+    ku:'<g class="ku"><path d="M25 14C19 5 18-5 22-7s8 7 9 18z" fill="#e3d5cb"/><path d="M34 12C32 1 35-9 39-9s4 11 1 21z" fill="#f6efe9"/><path d="M36.4 9C35.6 2 37-4 38.6-4s1.600 7 0 13z" fill="#f4b3bf"/></g>',
+    mk:'<path d="m45.600 26.400 3.600 0-1.800 2z" fill="#e67f93"/><path d="M47.400 28.400q-.4 2.400-3 2.200" fill="none" stroke="#7b5a55" stroke-width="1.100" stroke-linecap="round"/>'},
+  Nanda:{w:'#8f98a8',w2:'#eef0f4',g:'#6d7687',k:'#f2b441',d:.34,
+    ek:'<path class="ek" d="M21 51C10 52 7 44 10 36" fill="none" stroke="#6d7687" stroke-width="4.200" stroke-linecap="round"/>',
+    ku:'<path d="M20 17 20.500 3 31 10z" fill="#6d7687"/><path d="M35 9 44.500 2 46 15z" fill="#8f98a8"/><path d="M39 9.500 43.300 5.600 44 12z" fill="#f0b7bd"/>',
+    mk:'<path d="M27 10l1.500 5M31.500 9l.8 5M36 9.200v4.600" stroke="#6d7687" stroke-width="1.900" stroke-linecap="round"/><path d="m45.200 26.200 3.400 0-1.700 1.900z" fill="#e58a97"/><path d="M46.900 28.100q-.4 2.300-3 2" fill="none" stroke="#3f4654" stroke-width="1.100" stroke-linecap="round"/><path d="m36 27-7-1.200M36 29.400l-6.500 1" stroke="#fff" stroke-width=".9" stroke-linecap="round" opacity=".85"/>'},
+  Zakiyah:{w:'#c08a5b',w2:'#fbeedd',g:'#8d5f3c',k:'#4fb3a4',d:.38,
+    ek:'<path d="M21 49c-6-3-9 0-9 3 3 3 7 2 10 0z" fill="#8d5f3c"/>',
+    ku:'<g stroke="#7a573c" stroke-width="2.500" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M27 11 23-4M25.500 4 18.500-1"/><path d="M37 10 40-5M38.500 2 45.500-2"/></g><path d="M20 17C12 16 9 11 10 9s8 0 12 4z" fill="#8d5f3c"/>',
+    mk:'<g fill="#fbeedd"><circle cx="24" cy="19" r="1.300"/><circle cx="27.500" cy="15" r="1.200"/><circle cx="22.500" cy="24" r="1.100"/></g><ellipse cx="47.600" cy="26.200" rx="2.500" ry="2" fill="#4a3022"/><path d="M46.600 30q-1.600 1.300-3.400.4" fill="none" stroke="#4a3022" stroke-width="1.100" stroke-linecap="round"/>'},
+  Ayu:{w:'#35507c',w2:'#fff',g:'#263b5e',k:'#ef6f5a',d:.32,kk:'#f0a03c',
+    ek:'<path d="M22 50 15 56l8-1z" fill="#263b5e"/>',
+    ku:'<path d="M31 9c-2-5 1-7 3-7-1 2 1 3 3 3-1 2-3 3-3 5z" fill="#263b5e"/>',
+    mk:'<path d="M45 24.200c4 .2 8 1.800 8 3.200s-5 2.600-9 1.800z" fill="#f5a73b"/><path d="M45 27.200q4 .6 8 .2" fill="none" stroke="#c97b1d" stroke-width=".9"/>'},
+  Erlinda:{w:'#ee8a45',w2:'#fff5ea',g:'#c96a2c',k:'#5b95d6',d:.35,kk:'#6b3f28',
+    ek:'<g class="ek"><path d="M22 52C12 58 2 52 3 42c.5-4 4-7 6-8-1 7 5 10 14 13z" fill="#ee8a45"/><path d="M3 42c.5-4 4-7 6-8-.6 4 1 6.500 4 8.500-3 2-7 2-10-.5z" fill="#fff5ea"/></g>',
+    ku:'<path d="M19 18 18 1 31 10z" fill="#c96a2c"/><path d="M34.500 9.500 46 0 46.500 16z" fill="#ee8a45"/><path d="M39.500 9.500 44.500 4.500 44.800 12.500z" fill="#5a3322"/>',
+    mk:'<ellipse cx="49.300" cy="26.600" rx="1.900" ry="1.600" fill="#3a2419"/><path d="M47.800 29.600q-1.500 1.400-3.300.6" fill="none" stroke="#3a2419" stroke-width="1.100" stroke-linecap="round"/>'}};
+const HW=['Shalza','Nanda','Zakiyah','Ayu','Erlinda'];
+function pelari(m){const z=HEWAN[m.n]||HEWAN[HW[m.i%5]],pg=z===HEWAN.Ayu,kk=z.kk||z.w,leg=(n,c)=>`<g class="f${n}"><path d="M29 53v7" stroke="${c}" stroke-width="5.400" stroke-linecap="round"/><g class="k${n}"><path d="M29 60v5" stroke="${c}" stroke-width="4.600" stroke-linecap="round"/><path d="M26.400 64.200h4.400c2.800.4 4.600 1.600 4.600 3.200 0 .6-.4.900-1 .9h-8c-1 0-1.600-.6-1.600-1.600z" fill="${n===1?'#d9dee6':'#fff'}"/><path d="M25 67.300h10.200" stroke="${z.k}" stroke-width="1.400"/></g></g>`;
+  const arm=(n,c)=>pg?`<g class="t${n}"><path d="M28 41c-3 4-4 9-2 12 3-1 5-6 5.500-11z" fill="${c}"/></g>`:`<g class="t${n}"><path d="M30 43 27 49.500 33.500 51" fill="none" stroke="${c}" stroke-width="4.400" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+  return `<svg class="rn" viewBox="0 0 60 68" aria-hidden="true" style="--d:${z.d}s;--m:-${(m.i*.9).toFixed(1)}s"><ellipse class="by" cx="29" cy="67.600" rx="12" ry="2"/><circle class="db" cx="16" cy="65" r="2.200"/><circle class="db b" cx="13" cy="66" r="1.700"/>
+  <g class="bd">${arm(1,z.g)}${leg(1,z.kk||z.g)}${z.ek}<path d="M20.500 46c0-6 4-9.500 9.500-9.500S39 40 39 46s-3 10.500-9 10.500-9.500-4-9.500-10.500z" fill="${z.k}"/><path d="M21.200 50.500c4 2 13 2 17 0-.8 4-4 6-8.200 6s-7.800-2-8.800-6z" fill="#2b3648"/><path d="M33 41.500h5v5.500h-5z" fill="#fff" opacity=".92"/>${leg(2,kk)}
+  ${z.ku}<path d="M17 22C17 13 24 8 33 8s16 6 16 14.500S42 37 32.500 37 17 31 17 22z" fill="${z.w}"/>${pg?'<path d="M33 17c3-3 6-2 7 0 2-3 7-2 8 3 .8 8-5 15-13 15-7 0-9-6-8-11 .6-3 3-6 6-7z" fill="#fff"/>':`<path d="M34 28c1-3 5-4.600 9-4.600 4.500 0 7 1.600 7 4 0 4.600-6 8.600-12.500 8.600-4 0-4.500-4.500-3.500-8z" fill="${z.w2}"/>`}
+  <path d="M17.600 18.500C19 11.800 25.500 8 33 8c7 0 12.800 3.400 15 8.600-10-3-21-2.400-30.400 1.900z" fill="${z.k}" opacity="0"/>${z.mk}<g class="mt"><ellipse cx="35" cy="22.400" rx="2" ry="2.700" fill="#1f2530"/><ellipse cx="44.600" cy="21.800" rx="1.800" ry="2.600" fill="#1f2530"/><circle cx="35.700" cy="21.400" r=".8" fill="#fff"/><circle cx="45.200" cy="20.800" r=".7" fill="#fff"/></g><ellipse cx="31.500" cy="28.200" rx="2.600" ry="1.600" fill="#f58d8d" opacity=".5"/>
+  <g class="tg0"><path d="m33 0 17 6-17 6-17-6z" fill="#23262e"/><path d="M24 9v5c5 3 13 3 18 0V9l-9 3.200z" fill="#343944"/><path d="M48 6.500v7" stroke="#f2b441" stroke-width="1.600" stroke-linecap="round"/></g>${arm(2,z.w)}</g></svg>`}
+let LRX={};
+function lariHTML(){const n=T.length,now0=RM.matches||Object.keys(LRX).length;
+  const kb=SINCE?`<p class="kb"><b>Kabar terbaru.</b> ${SINCE.items.slice(0,3).map(o=>o.t+'.').join(' ')}</p>`:'<p class="kb">Tiap langkah yang dicentang membuat karaktermu maju.</p>';
+  return `<section class="card lari"><div class="ch"><h2>Lari menuju sidang</h2><span>${n} tahap sampai garis akhir</span></div><div class="sc"><div class="sky" aria-hidden="true"><i class="sun"></i><svg class="aw a" viewBox="0 0 64 24"><path d="M10 24a9 9 0 0 1 2-17.700A14 14 0 0 1 38 5a11 11 0 0 1 15 8 6 6 0 0 1 0 11z"/></svg><svg class="aw b" viewBox="0 0 64 24"><path d="M10 24a9 9 0 0 1 2-17.700A14 14 0 0 1 38 5a11 11 0 0 1 15 8 6 6 0 0 1 0 11z"/></svg>
+  <svg class="hl" viewBox="0 0 800 52" preserveAspectRatio="none"><path d="M0 34C90 8 170 6 270 28S470 44 560 20 730 8 800 24V52H0z" fill="var(--h0)"/><path d="M0 44C120 26 210 34 330 42S560 34 650 36 760 42 800 36V52H0z" fill="var(--h1)"/></svg>
+  <svg class="gb" viewBox="0 0 68 58"><path d="M7 20v38M61 20v38" stroke="#8a96a8" stroke-width="4"/><rect x="1" y="6" width="66" height="24" rx="7" fill="#1d1d1f"/><text x="34" y="22.500" text-anchor="middle" font-size="13" font-weight="600" fill="#fff" font-family="inherit">Sidang</text></svg></div>
+  <div class="lrt">${M.map(m=>{const x=Math.min(1,lariX(m)),ok=T.filter(t=>(m.progress[t.no]||{}).fl==='ok').length;return `<a class="ln${x>=.999?' sm':''}" href="#${m.h}" data-x="${x.toFixed(4)}" data-n="${esc(m.h)}" aria-label="${esc(m.n)}, ${ok} dari ${n} tahap disetujui"><b>${esc(m.n)}</b><span class="jl" style="--x:${now0?x.toFixed(4):0}"><span class="lp">${pelari(m)}</span></span></a>`}).join('')}<i class="fn"></i></div></div>
+  <div class="nr" aria-hidden="true"><span>Tahap</span><div>${T.map((t,i)=>`<i style="--i:${((i+1)/n).toFixed(4)}">${esc(t.no)}</i>`).join('')}</div></div>${kb}</section>`}
+// Animasi hanya berjalan saat kartunya terlihat, supaya tidak membebani HP
+let lrIO=null;function lariWatch(){const c=document.querySelector('.lari');if(!c||c.dataset.w)return;c.dataset.w=1;
+  const go=()=>c.querySelectorAll('.ln').forEach((l,i)=>setTimeout(()=>{l.querySelector('.jl').style.setProperty('--x',l.dataset.x);LRX[l.dataset.n]=l.dataset.x},i*90));
+  if(!('IntersectionObserver' in window)){c.classList.add('on');go();return}
+  if(lrIO)lrIO.disconnect();lrIO=new IntersectionObserver(es=>{const v=es[es.length-1].isIntersecting;c.classList.toggle('on',v);if(v)go()},{threshold:.25});lrIO.observe(c)}
+// Centang baru yang masuk membuat karakter maju dari posisinya sekarang
+function lariUpd(){for(const m of M){const l=document.querySelector(`.lari .ln[data-n="${CSS.escape(m.h)}"]`);if(!l)continue;const x=Math.min(1,lariX(m));l.dataset.x=x.toFixed(4);l.classList.toggle('sm',x>=.999);if(LRX[m.h]!=null){l.querySelector('.jl').style.setProperty('--x',LRX[m.h]=l.dataset.x)}}}
 
 function rvSec(m){const {on,old}=rvSplit(m.n);if(!on.length&&!old.length)return '';let first=null,n=0,k=0;
   const dup=t=>on.filter(q=>q.t===t).length>1,grp=g=>{const LK=lkList(m,g.no||0,g.items.map(i=>i.x));return `<div class="rg2"><h3>${esc(g.t)}${dup(g.t)?`<span class="tg">${esc(tglPanjang(g.tgl))}</span>`:''}</h3><ol>${g.items.map((it,ii)=>{const d=isDone(it.k);n++;if(d)k++;const nx=!d&&first===null;if(nx)first=it.k;
@@ -1483,7 +1588,7 @@ function renderRoute(){const h=decodeURIComponent(HASH).toLowerCase(),m=M.find(x
   else if(h==='mahasiswa'){cur='s';E('view').innerHTML=students();document.title='Mahasiswa – Bimbingan Skripsi';mark('mahasiswa');scrollTo({top:0})}
   else{if(cur!=='o'){cur='o';E('view').innerHTML=overview();document.title='Dasbor Bimbingan Skripsi'}
     const el=h&&document.getElementById(h);if(el)el.scrollIntoView({behavior:'smooth'});else scrollTo({top:0,behavior:'smooth'});spy()}
-  externals();tick();popWho();flWatch()}
+  externals();tick();popWho();flWatch();lariWatch()}
 // Semua lingkaran progres memakai efek muncul yang sama: ceklis tergambar, lingkaran terisi sampai nilainya, lingkaran putus-putus berputar masuk
 const RM=matchMedia('(prefers-reduced-motion: reduce)');let rgIO=null;
 const RG_ROW='.rr,.sr,.pr,.pk,.sw a,.who,.hero,.strip>div';

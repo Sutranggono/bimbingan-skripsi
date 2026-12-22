@@ -951,9 +951,9 @@ html[data-tema=terang] #intro .gr{opacity:.025}
 .tk.selesai:has(.tkf .btn) .fin{margin-bottom:0}
 .strip .lab{min-height:26px;align-items:center}
 /* Tombol PPT laporan progres di tahap yang disetujui, rata kiri dengan teks langkah. Jarak ke teks di atasnya sama dengan tombol di Tugas pekan ini */
-.rwy .ao:has(+.pl){padding-bottom:5px}
+.rwy .ao:has(+.pl){padding-bottom:3.5px}
 .rwy .pl{padding:0 22px 18px 48px}.rwy .pl .lk{margin:0}
-@media(max-width:760px){.rwy .ars summary .st{height:22px;padding:0 8px;font-size:12px}.rwy .ao:has(+.pl){padding-bottom:5px}.rwy .pl{padding:0 18px 16px 44px}}
+@media(max-width:760px){.rwy .ars summary .st{height:22px;padding:0 8px;font-size:12px}.rwy .ao:has(+.pl){padding-bottom:3.5px}.rwy .pl{padding:0 18px 16px 44px}}
 </style>
 <main class="wrap" id="view"><div class="sk" role="status" aria-label="Memuat data" style="padding-top:40px"><div class="skb" style="width:190px;height:14px"></div><div class="skb" style="width:min(660px,92%);height:46px;margin-top:16px"></div><div class="skb" style="width:min(480px,72%);height:16px;margin-top:16px"></div><div class="skg"><div class="skb skc"></div><div class="skb skc"></div><div class="skb skc"></div></div><div class="skb" style="height:190px;margin-top:16px;border-radius:16px"></div><div class="skb" style="height:300px;margin-top:16px;border-radius:16px"></div></div></main>
 
@@ -1120,7 +1120,7 @@ const roadmap=(m)=>{const all=!m;
     const mid=all?`<span class="who${active?'':' fut'}">${M.map((x,j)=>{const v=active?vals[j]:-1;return `<span role="img" title="${esc(x.n)}, ${v<0?'belum ada data':v+'%'}" aria-label="${esc(x.n)} ${v<0?'belum ada data':v+' persen'}">${v<0?dot0:ring(v,vc(v),20)}<small aria-hidden="true">${esc(x.n)}</small></span>`}).join('')}</span>`:`<span class="d">${t.range}</span>`;
     const st=all&&active?chip(`${vals.filter(v=>v>=100).length}/${M.length} selesai`,s[2]==='now'?'s-nw':vals.every(v=>v>=100)?'s-ok':'s-rv'):m&&active?chip(isEst(m.progress[t.no])?'Berjalan':pp+'%',pp>=100?'s-ok':pp>=20?'s-rn':'s-no'):s[0]?chip(s[0],s[1]):t.tentative?chip('Sementara','s-nx'):'';
     return `<div class="rr ${s[2]}"><span class="nd">${ring(pp,m&&active?vc(pp):(s[2]?'#4f86c6':'#76736e'))}</span><span class="k">Tahap ${esc(t.no)}</span><span class="n">${esc(t.name)}<small>${t.range}${!all&&rl&&s[2]!=='now'?', '+rl.toLowerCase():''}</small></span>${mid}<span class="w${s[2]==='now'||rl==='Besok'?' hi':''}">${rl}</span><span>${st}</span></div>`}).join('')}</section>`};
-const src=(m)=>{const R=[...(m&&m.f?[['#5aa9e6,#3b82c4','<path d="M2 4.5A1.5 1.5 0 0 1 3.5 3h2.8l1.4 1.5h4.8A1.5 1.5 0 0 1 14 6v5.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 11.5z"/>',`Folder ${esc(m.n)}`,'Folder Drive pribadi untuk mengumpulkan tugas',m.f,'Buka']]:[]),...(m&&LAPORAN[m.n]?[['#f37b67,#d4492f','<rect x="2" y="2.5" width="12" height="8.5" rx="1.5"/><path d="M8 11v2.5M5.5 13.5h5M5 8V6.5M8 8V5M11 8V6"/>','Laporan progres','PPT tiap tahap untuk bimbingan dan sidang',U.fd(LAPORAN[m.n].f),'Buka']]:[]),
+const src=(m)=>{const R=[...(m&&m.f?[['#5aa9e6,#3b82c4','<path d="M2 4.5A1.5 1.5 0 0 1 3.5 3h2.8l1.4 1.5h4.8A1.5 1.5 0 0 1 14 6v5.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 11.5z"/>',`Folder ${esc(m.n)}`,'Folder Drive pribadi untuk mengumpulkan tugas',m.f,'Buka']]:[]),...(m&&LAPORAN[m.n]?[['#f37b67,#d4492f','<rect x="2" y="2.5" width="12" height="8.5" rx="1.5"/><path d="M8 11v2.5M5.5 13.5h5M5 8V6.5M8 8V5M11 8V6"/>','Laporan progres','PPT tiap tahap untuk bimbingan dan sidang',U.fd(LAPORAN[m.n].f),'Buka']]:[]),...(m&&DRAF[m.n]?[['#5b8def,#3565c9','<path d="M4 2h5.5L12 4.5V14H4z"/><path d="M9.5 2v2.5H12M6 7.5h4M6 9.5h4M6 11.5h2.5"/>','Draf skripsi','Naskah skripsi dari sampul sampai lampiran',U.dc(DRAF[m.n]),'Buka']]:[]),
   ['#62b84a,#3f8f2e','<rect x="2.5" y="2" width="11" height="12" rx="2"/><path d="M2.5 6h11M6.5 2v12"/>','Timeline skripsi','Jadwal, progres, dan centang semua mahasiswa',SHEET,'Buka'],
   ['#f0a04b,#cc7a24','<path d="M4 2h5.5L12 4.5V14H4z"/><path d="M9.5 2v2.5H12M6 8h4M6 10.5h4"/>','Pedoman penulisan tugas akhir','Aturan format dan sistematika skripsi dari kampus',DOK.pedoman,'Buka'],
   ['#9b7ae0,#7352c2','<path d="M3 4h10M3 8h10M3 12h6"/>','Pilihan judul skripsi',m?`Judul, novelty, dan sumber data ${esc(m.n)}`:'Judul, novelty, dan sumber data tiap mahasiswa',m&&DOK.judulTab[m.n]!=null?DOK.judul+'#gid='+DOK.judulTab[m.n]:DOK.judul,'Buka'],
@@ -1229,6 +1229,8 @@ const LAPORAN={
   Ayu:{f:'1SqT3XyyEFN2q4aNAxE7o8VCFOX_ra4Sd',c:1,isi:[1],p:['1uB3dFroTeeZPl_7vLyK6SvrOnuRXSHIfob14inhGdN8','10m54kAoCKQu7XFJfkyfcfzRVh8MupOT4ZxAW2MKnXUE','1dNzEjiyFAeZ_UvrgaOD9oDj9VJaCUvFTr2Jgziv-g80','1roOlRZpSZtVeZwiO7Fh0bqm6VIGlHBZ9Q5LlurWKIIw','1p-M1izxTXZVJK3J3K3xZzeZE-6mrjAOjdDm5p4M1J20','1r8I0WKRSo75K67vTyZASIW0QOlXOPf9Om9v_UTrtqps','1ZnvQ_hUbi3Hd-swUnzAq6JOB1uAW8UCCdyfRzDRzplc','1Bx7IlnpzfUgqf4QtZmCn-hT4V63RpA1IgAnR17NduTk','1EB6znBM95X6kZNRmh45_gYN3JEfJCuKSTfBR6wH3LL8','1nTdCvBbLIZjcd8BRiD_kwuCH449SXDB_HffLN4lLg20','1IZkoGyEAskGQ3V-6HuEW-zVa3rbUp3WHhBbe3EMisJE']},
   Erlinda:{f:'1ZFQWPyDLCYAU_Zg4wuDnsBtiDETzmc8W',c:2,isi:[2],p:['1Rdb48n3XPSXXRVf2e1CH142EPGebzy65HNJq9QoB700','1PIUBk5hpWf66S63IizZYitj-WKQNqUyuTbcd8zKzt_M','1dt6EeHvQu2JPtB3VmLFHwqPFaZdUixhiT9MLRpNJHcs','1W8yXMujnkguqBNiy4oc4ajTf4FZ3-bzQTSP0L6mQXAs','1VoIc-a525HdS5-vbC4KFT1CznqnX-x2qgYvoctXG5Ow','18zjperPnSx2zCb5tgSEvfdmsRPANJ5iRcCPew6lsbIA','1dj_sfv1bDIooq2UfZrY8h87u5c13SXior3vr_JuWDpM','15KRu0L1u-81s9a0Ew8tdpJbS4KjyznXzGkLT2JyWF4g','1ZUknFam5MlTrDSqNgLfPDH_U4gATPP6zjoCXkJjMD_A','1Jll8e3Srzuxd0F-LB3KjDKAzfAvnL_Qh-g-J31dZ-fA','1eG-Q847YNieUpTFdhKZgWI3lgqo-hzomgZbAPyGkfLg']},
   Zakiyah:{f:'13laXC2tYYrzdPswIEXvtfnlSXEbXyGgw',c:2,isi:[2],p:['1Vd_uXRdhAHnctBhJ09Rzlio5pCMAD1OChCtTBVyYawk','1yqG68nMGGgSuL6-EveLLbMltjVPJaRPlfHEeS-4tdII','1MhsdfejGnPmNP1a0lVE5eYInAnxDhACeYCncTe9TtHs','1O_IEtcrUdOkkd_frFNumHOdKwqD5XZJxuzAcC_T0jiM','1cka055Gq_iLyjwFdSXb3hVF_uRmFAfFpZRR0Uedv7lo','1ARyO278qXUM-C1MFN9DdIsDdd2mYDYd8KjEMizGQvw0','1YPQ2XE1ckm95QIQmcTfof-6GjCY1iLxU4vvBXiozupU','1bel6yERLGyMPgZV4r3Jwom80EDjsvVi1FCmN9zeeJuc','13qEOmYYjeluI4QgL9db1YrPuxII2mdwH-URRnpIP6_s','1YLqjw4s6zDH7fozdcopXy6uA1civUPuBcJq8J82PNpA','1wCpX4FaETYfBacgsYsEA9Or5D09hxllMP36dKpmZZ8Q']}};
+// Draf skripsi tiap mahasiswa di folder draf_skripsi
+const DRAF={Shalza:'1dBj0V8eoRHPurY7prRaAQxxmpoudn3xeVETWYQR_akE',Nanda:'1hAFTirFxH0KCngTiIOQI5mwvK5-LDCfhfavmWUL0Tek',Ayu:'1HSDWIyP6mNI3aC7605kqdoI4_MT9l4OTFmMwOxxd1yk',Erlinda:'1iIafob6jHwNsYqEQhiFSWSGNM2B2xww8EftyOPH0NSY',Zakiyah:'1KSFrL1SVkZSmosE_pZ0TtQwjwk5UqqXMYOy-xunv8SE'};
 const pptOf=(m,no)=>({href:'https://docs.google.com/presentation/d/'+LAPORAN[m.n].p[+no-1]+'/edit',label:'Buka PPT'});
 const lapStep=(m,no)=>LAPORAN[m.n]&&+no>=4&&+no<=10?[`Isi PPT laporan progres tahap ${no} untuk dipresentasikan saat bimbingan. Contoh yang sudah jadi ada di file tahap ${LAPORAN[m.n].c} di folder yang sama.`]:[];
 // Pintasan tiap langkah ditebak dari isi kalimatnya; langkah seperti Kabari pembimbing tidak diberi pintasan
@@ -1245,7 +1247,7 @@ const linkOf=(m,no,t)=>{const B=BERKAS[m.n];if(!B)return null;const F=k=>B.f[k]?
   if(/ringkasan|kolom Jawaban|komentar|nomor halaman|kutipan/i.test(t)&&+no===1)return {href:U.dc(B.ringkasan),label:'Buka ringkasan'};
   if(/folder anotasi/.test(t))return F('anotasi');
   if(/folder eksperimen/.test(t))return F('eksperimen');
-  if(/draf_skripsi/.test(t))return F('draf_skripsi');
+  if(/draf_skripsi/.test(t))return DRAF[m.n]?{href:U.dc(DRAF[m.n]),label:'Buka draf skripsi'}:F('draf_skripsi');
   if(+no===3&&/folder|_final|\.png/.test(t))return F('diagram_sistem');
   if(/\.csv|\.zip|label_subjek/.test(t)&&+no<=2)return F('dataset');
   if(+no===3&&B.drawio&&B.drawio[1])return {href:U.dw(B.drawio[1]),label:'Buka di diagrams.net'};

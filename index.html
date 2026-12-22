@@ -1049,9 +1049,10 @@ html:not([data-tema=terang]) .pj .bay,.pj .gm.mlm .bay{background:#fff;opacity:.
 .pj .gs circle{fill:var(--g2);stroke:none;transform-box:fill-box;transform-origin:center;animation:pjDb .5s ease-out infinite}.pj .gs circle:nth-of-type(2){animation-delay:-.25s}
 @keyframes pjDb{0%{opacity:.9;transform:scale(.5)}100%{opacity:0;transform:translate(-12px,-6px) scale(1.6)}}
 /* Gelembung ucapan saat karakter diketuk */
-.pj .uc{position:absolute;left:0;top:0;z-index:20;box-sizing:border-box;width:max-content;max-width:196px;padding:8px 12px;border-radius:12px;background:var(--o);color:var(--bg);font-size:13px;font-weight:500;line-height:1.4;pointer-events:none;transform-origin:var(--ox) 100%;animation:pjUc .22s cubic-bezier(.3,1.5,.5,1)}
+.pj .uc{position:absolute;left:0;top:0;z-index:20;box-sizing:border-box;width:max-content;max-width:196px;padding:8px 12px;border-radius:12px;background:var(--o);color:var(--bg);font-size:13px;font-weight:500;line-height:1.4;text-wrap:balance;pointer-events:none;transform-origin:var(--ox) 100%;animation:pjUc .22s cubic-bezier(.3,1.5,.5,1)}
 .pj .uc::after{content:"";position:absolute;left:var(--ox);top:100%;margin:-5px 0 0 -5px;width:10px;height:10px;background:inherit;transform:rotate(45deg);border-radius:2px}
 .pj .uc[hidden]{display:none}
+.pj .uc.sm{transform-origin:100% 50%}.pj .uc.sm::after{left:100%;top:50%}
 @keyframes pjUc{from{opacity:0;scale:.85}}
 .pj .hw .kl0{transform-box:fill-box;transform-origin:center;animation:pjKl0 1.8s ease-in-out infinite}
 @keyframes pjKl0{0%,100%{transform:scale(0)}50%{transform:scale(1)}}
@@ -1656,7 +1657,10 @@ function gmPutar(now){const G=GM;if(!G||!G.el.isConnected||!G.jalan){gmRaf=0;ret
   gmHias(dt);gmRaf=requestAnimationFrame(gmPutar)}
 // Ketuk karakter: dia melompat dan menceritakan progresnya, ketukan berikutnya memunculkan kalimat lain
 let ucT=0;function gmSapa(o){const G=GM,u=G.el.querySelector('.uc');if(!u||!o.q)return;o.kt=((o.kt??-1)+1)%o.q.c.length;if(o.gn>0)return;if(o.s==='sampai')gmPesta(o,34);if(!(o.jt>0)&&o.s!=='ngantuk')gmLompat(o,215);
-  u.hidden=true;u.textContent=o.q.c[o.kt];u.hidden=false;const w=u.offsetWidth,hh=u.offsetHeight,x=Math.max(8,Math.min(G.W-w-8,o.px-w/2)),tidur=o.s==='ngantuk'?26:0,y=Math.max(6,o.l.offsetTop+o.l.offsetHeight-11-o.hw.offsetHeight-hh-4+tidur-(o.s==='sampai'?16:0));
+  const sm=o.s==='sampai',kn=o.px-o.hw.offsetWidth/2-(G.W<620?4:8);u.hidden=true;u.classList.toggle('sm',sm);u.style.maxWidth=sm?Math.max(128,Math.min(196,kn-G.s+8))+'px':'';u.textContent=o.q.c[o.kt];u.hidden=false;
+  // Di garis akhir balon ditaruh di samping supaya topi wisudanya tidak tertutup
+  if(sm){const H=o.hw.offsetHeight;u.style.left=(kn-u.offsetWidth)+'px';u.style.top=Math.max(6,o.l.offsetTop+o.l.offsetHeight-11-H*.68-u.offsetHeight/2)+'px';clearTimeout(ucT);ucT=setTimeout(()=>{u.hidden=true},3800);return}
+  const w=u.offsetWidth,hh=u.offsetHeight,x=Math.max(8,Math.min(G.W-w-8,o.px-w/2)),tidur=o.s==='ngantuk'?26:0,y=Math.max(6,o.l.offsetTop+o.l.offsetHeight-11-o.hw.offsetHeight-hh-4+tidur);
   u.style.left=x+'px';u.style.top=y+'px';u.style.setProperty('--ox',Math.max(14,Math.min(w-14,o.px-x)).toFixed(0)+'px');clearTimeout(ucT);ucT=setTimeout(()=>{u.hidden=true},3800)}
 function gmMulai(){if(!gmSiap())return;if(RM.matches){GM.L.forEach(o=>{o.x=o.t;gmTaruh(o)});return}GM.L.forEach(gmTaruh);GM.jalan=document.querySelector('.pj').classList.contains('on')&&!document.hidden;if(GM.jalan&&!gmRaf){GM.last=0;gmRaf=requestAnimationFrame(gmPutar)}}
 function petaTab(k,fokus){LS.set('dasbor:bersama',k);document.querySelectorAll('.pj .swp button').forEach(b=>{const s=b.dataset.pj===k;b.setAttribute('aria-selected',String(s));b.tabIndex=s?0:-1;if(s&&fokus)b.focus();const p=document.getElementById(b.getAttribute('aria-controls'));if(p)p.hidden=!s});if(k==='jalan')gmMulai();else{if(GM)GM.jalan=false;flWatch()}}

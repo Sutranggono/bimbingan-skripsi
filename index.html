@@ -227,7 +227,7 @@ sync()})()</script>
 .cdw>.big{line-height:.95;color:var(--faint)}
 .u{color:var(--faint);font-size:12.5px;margin-top:6px}
 .sub{margin-top:auto;padding-top:14px;color:var(--mute);font-size:13.5px}
-.nx b{display:block;font-size:19px;font-weight:600;letter-spacing:-.02em;margin-top:12px;line-height:1.25}
+.nx b{display:block;font-size:19px;font-weight:600;letter-spacing:-.02em;margin-top:5px;line-height:1.25}
 .nx .btn{justify-self:auto;align-self:flex-start;margin-top:14px}
 @media(max-width:760px){.strip{grid-template-columns:minmax(0,1fr)}.strip>div+div{box-shadow:0 -1px 0 var(--line)}.strip>div{padding:18px}}
 </style>
@@ -268,7 +268,7 @@ sync()})()</script>
 /* Tugas pekan ini */
 .tk ol{list-style:none;margin:0;padding:12px 10px 0;display:grid;gap:2px}
 .tk li label{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;align-items:start;padding:10px 12px;border-radius:10px;cursor:pointer;transition:background .15s}
-.tk li{border-radius:10px;transition:background .15s}.tk li:hover{background:rgba(255,255,255,.035)}.tk li label:hover{background:none}.tk .lk{display:inline-flex;align-items:center;gap:4px;min-height:32px;box-sizing:border-box;margin:-4px 0 10px 46px;padding:4px 12px;border-radius:999px;font-size:12.5px;font-weight:500;color:#8fb6e3;background:rgba(79,134,198,.12);text-decoration:none;transition:background .15s}.tk .lk:hover{background:rgba(79,134,198,.22)}.tk .lk:focus-visible{outline:2px solid #8fb6e3;outline-offset:2px}.tk li.dn .lk{opacity:.55}
+.tk li{border-radius:10px;transition:background .15s}.tk li:hover{background:rgba(255,255,255,.035)}.tk li label:hover{background:none}.tk .lk{display:inline-flex;align-items:center;gap:4px;min-height:32px;box-sizing:border-box;margin:-4px 0 13px 46px;padding:4px 12px;border-radius:999px;font-size:12.5px;font-weight:500;color:#8fb6e3;background:rgba(79,134,198,.12);text-decoration:none;transition:background .15s}.tk .lk:hover{background:rgba(79,134,198,.22)}.tk .lk:focus-visible{outline:2px solid #8fb6e3;outline-offset:2px}.tk li.dn .lk{opacity:.55}
 .tk input{position:absolute;opacity:0;width:1px;height:1px}
 .tk .bx{width:20px;height:20px;margin-top:1px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.22);display:grid;place-items:center;transition:background .2s,box-shadow .2s}
 .tk .bx svg{width:14px;height:14px;fill:none;stroke:#08090b;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:14;stroke-dashoffset:14;transition:stroke-dashoffset .25s ease .05s}
@@ -947,9 +947,13 @@ html[data-tema=terang] #intro .gr{opacity:.025}
 .rwy .ao+.ao{padding-top:4px}
 .rwy .ao li{overflow-wrap:anywhere}
 .rwy .ao ul.nl li::before{width:6px;height:6px;left:6px;top:12px;background:var(--faint);box-shadow:none}
-/* Tombol PPT laporan progres di tahap yang disetujui, rata kiri dengan teks langkah */
+/* Tombol folder di bawah kotak Semua langkah selesai berjarak 14px, dan dua judul kecil di kartu batas pengumpulan sejajar */
+.tk.selesai:has(.tkf .btn) .fin{margin-bottom:0}
+.strip .lab{min-height:26px;align-items:center}
+/* Tombol PPT laporan progres di tahap yang disetujui, rata kiri dengan teks langkah. Jarak ke teks di atasnya sama dengan tombol di Tugas pekan ini */
+.rwy .ao:has(+.pl){padding-bottom:5px}
 .rwy .pl{padding:0 22px 18px 48px}.rwy .pl .lk{margin:0}
-@media(max-width:760px){.rwy .ars summary .st{height:22px;padding:0 8px;font-size:12px}.rwy .pl{padding:0 18px 16px 44px}}
+@media(max-width:760px){.rwy .ars summary .st{height:22px;padding:0 8px;font-size:12px}.rwy .ao:has(+.pl){padding-bottom:5px}.rwy .pl{padding:0 18px 16px 44px}}
 </style>
 <main class="wrap" id="view"><div class="sk" role="status" aria-label="Memuat data" style="padding-top:40px"><div class="skb" style="width:190px;height:14px"></div><div class="skb" style="width:min(660px,92%);height:46px;margin-top:16px"></div><div class="skb" style="width:min(480px,72%);height:16px;margin-top:16px"></div><div class="skg"><div class="skb skc"></div><div class="skb skc"></div><div class="skb skc"></div></div><div class="skb" style="height:190px;margin-top:16px;border-radius:16px"></div><div class="skb" style="height:300px;margin-top:16px;border-radius:16px"></div></div></main>
 
@@ -1353,7 +1357,7 @@ function celebrateHTML(m){const k=`dasbor:raya:${m.h}`,seen=LS.get(k,null),fin=T
 const meetAt=frd.getTime()-TZ;
 const prepOn=()=>DEMOFX||(meetAt>now&&meetAt-now<=2*DAY);
 function prepHTML(m){if(!prepOn())return '';const dd=dayDiff(meetAt),when=dd<=0?'Hari ini':dd===1?'Besok':`${H[wib(meetAt).getUTCDay()]}`;
-  const items=m?[`Tunjukkan hasil ${CUR.map(c=>'tahap '+c.no+', '+c.name.toLowerCase()).join(' dan ')}, yang sudah tersimpan di folder.`,m.od.length?`Jelaskan rencana menyelesaikan tunggakan: ${m.odText.toLowerCase()}.`:'Siapkan satu bagian yang paling ingin kamu dapat masukan.',`Catat kendala atau pertanyaan sebelum bimbingan dimulai.`,nextStage?`Baca uraian tahap ${nextStage.no}, ${nextStage.name.toLowerCase()}, supaya bisa langsung mulai.`:'']
+  const items=m?[`Tunjukkan hasil ${CUR.map(c=>'tahap '+c.no+', '+c.name.toLowerCase()).join(' dan ')}, yang sudah tersimpan di folder.`,m.od.length?`Jelaskan rencana menyelesaikan tunggakan: ${m.odText.toLowerCase().replace(/\. /g,', ')}.`:'Siapkan satu bagian yang paling ingin kamu dapat masukan.',`Catat kendala atau pertanyaan sebelum bimbingan dimulai.`,nextStage?`Baca uraian tahap ${nextStage.no}, ${nextStage.name.toLowerCase()}, supaya bisa langsung mulai.`:'']
     :[`Buka folder masing-masing dan pastikan hasil ${curLabel.toLowerCase()} sudah tersimpan.`,'Siapkan kendala atau pertanyaan yang ingin dibahas.',nextStage?`Baca uraian tahap ${nextStage.no}, ${nextStage.name.toLowerCase()}.`:''];
   return `<section class="card prep"><div class="ch"><h2>Siapkan untuk bimbingan</h2><span>${when}, ${esc(mt.label.split(', ')[1]||'')}</span></div><ul>${items.filter(Boolean).map(t=>`<li>${esc(t)}</li>`).join('')}</ul><div class="tkf"><span>Google Meet, ${fri}</span><a class="btn p" href="${esc(MEET)}">Gabung Meet ${ar}</a></div></section>`}
 

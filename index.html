@@ -974,7 +974,7 @@ html:not([data-tema=terang]) .pj .sky svg,.pj .gm.mlm .sky svg{stroke:#55565e}
 /* Di mode gelap garis dalam tetap hitam supaya detail bajunya terbaca, lalu tepi luarnya diberi garis putih seperti stiker */
 html:not([data-tema=terang]) .pj .hw,.pj .gm.mlm .hw{--ol:#f1f1f3;--o:#1b1b1f;--k:#3b3c43}
 html:not([data-tema=terang]) .pj .hw .lo svg,.pj .gm.mlm .hw .lo svg{filter:drop-shadow(1.1px 0 0 #f1f1f3) drop-shadow(-1.1px 0 0 #f1f1f3) drop-shadow(0 1.1px 0 #f1f1f3) drop-shadow(0 -1.1px 0 #f1f1f3)}
-.pj .aw path{fill:var(--bg);vector-effect:non-scaling-stroke}
+.pj .aw path{fill:var(--bg);transition:fill .45s;vector-effect:non-scaling-stroke}
 .pj .aw{width:64px;height:24px;left:0;animation:pjAw var(--w) linear infinite;animation-delay:var(--dl)}
 @keyframes pjAw{from{transform:translateX(1060px)}to{transform:translateX(-90px)}}
 .pj .bn{right:34%;top:14px;width:26px;height:26px}

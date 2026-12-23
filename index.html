@@ -1714,7 +1714,7 @@ function gmPutar(now){const G=GM;if(!G||!G.el.isConnected||!G.jalan){gmRaf=0;ret
     if(o.vy||o.y>0){o.y+=o.vy*dt;o.vy-=760*dt;if(o.y<=0){o.y=0;o.vy=0;o.l.classList.remove('up')}}
     if(o.gn>0)gmSihir(o,dt);else if(o.s==='sampai'){o.tg-=dt;if(o.tg<0){gmLompat(o,150);o.tg=.75+Math.random()*.5}}
     const akhir=G.W-G.e-18,awal=G.s-(G.W<620?0:6),lepas=()=>{o.ox=null;o.rt.style.opacity=0;o.tdg=null};
-    if(o.ox===null){if(o.lj>.7){o.tg-=dt;if(o.tg<0&&!o.kj&&akhir-o.px>Math.max(50,v*.3+16)){o.ox=akhir;const rv=o.q.s==='revisi'&&o.s==='revisi';o.jg=rv&&Math.random()<Math.min(.85,.4+.07*o.q.n);o.rt.innerHTML=RINTANG[rv?1:[0,2,3][Math.random()*3|0]]}}}
+    if(o.ox===null){if(o.lj>.7){o.tg-=dt;if(o.tg<0&&!o.kj&&akhir-o.px>Math.max(50,v*.3+16)){o.ox=akhir;const ad=o.q.s==='revisi'&&o.s==='revisi',rv=ad&&Math.random()<.65;o.jg=rv&&Math.random()<Math.min(.85,.4+.07*o.q.n);o.rt.innerHTML=RINTANG[rv?1:ad?0:[0,2,3][Math.random()*3|0]]}}}
     else if(o.tdg){const k=o.tdg;k.t+=dt;k.x+=150*dt;k.y+=k.v*dt;k.v-=620*dt;if(k.t>.8){lepas();o.tg=1.6+Math.random()*2}else{o.rt.style.opacity=Math.min(1,(.8-k.t)*4).toFixed(2);o.rt.style.transform=`translate(${k.x.toFixed(1)}px,${(-Math.max(0,k.y)).toFixed(1)}px) rotate(${(k.t*520).toFixed(0)}deg)`}}
     else{o.ox-=v*dt;const d=o.ox-o.px;if(!o.jg&&d>0&&d<v*.27+7)gmLompat(o);
       if(o.jg&&d<20&&d>0&&o.y<=0){o.jg=false;o.jt=1.7;o.l.classList.add('jt');o.tdg={x:o.ox,y:0,v:210,t:0}}

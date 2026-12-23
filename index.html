@@ -992,7 +992,7 @@ html:not([data-tema=terang]) .pj .hw .lo svg,.pj .gm.mlm .hw .lo svg,html:not([d
 .pj .hw:focus-visible{outline:2px solid var(--acc);outline-offset:0;border-radius:12px}
 .pj .hw .lo svg{display:block;width:68px;height:84px;overflow:visible}
 .pj .bay{position:absolute;left:0;bottom:11px;width:var(--bw);height:5px;margin-left:var(--bm);border-radius:50%;background:#000;opacity:.13;will-change:transform}
-html:not([data-tema=terang]) .pj .bay,.pj .gm.mlm .bay{background:#fff;opacity:.1}
+html:not([data-tema=terang]) .pj .bay,.pj .gm.mlm .bay{background:#fff;opacity:.1}html:not([data-tema=terang]) .pj .gm:not(.mlm):not(.brd) .bay{background:#000;opacity:.34}
 .pj .hw g{transform-box:view-box}
 .pj .bd{transform-origin:30px 78px;animation:pjBd calc(var(--t)/2) ease-in-out infinite}
 .pj .f1,.pj .f2{transform-origin:30px 57px;animation:pjPh var(--t) ease-in-out infinite}
@@ -1070,7 +1070,7 @@ html:not([data-tema=terang]) .pj .bay,.pj .gm.mlm .bay{background:#fff;opacity:.
 .pj .ppz{position:absolute;left:0;bottom:11px;width:0;height:0;z-index:1;display:none;pointer-events:none}.pj .jr .ppz{display:block}
 .pj .ppz i{position:absolute;bottom:0;width:44px;height:74px;margin-left:-22px;--dr:1;left:108px;animation:jrP 3.25s linear .24s both}.pj .ppz svg{display:block;width:100%;height:100%;overflow:visible;transform:scaleX(var(--dr))}
 .pj .ppz i:nth-child(2){left:-65px;--dr:-1;animation-delay:.12s;animation-duration:3.4s}.pj .ppz i:nth-child(3){left:var(--jg,72px);animation-delay:0s;animation-duration:3.58s}
-.pj .ppz.kr i:nth-child(1){left:-111px;--dr:-1}.pj .ppz i::before{content:'';position:absolute;left:calc(23px + var(--dr)*4px + var(--bm));width:var(--bw);bottom:0;height:5px;border-radius:50%;background:#000;opacity:.13}html:not([data-tema=terang]) .pj .ppz i::before,.pj .gm.mlm .ppz i::before{background:#fff;opacity:.1}.pj .ppz svg{position:relative}
+.pj .ppz.kr i:nth-child(1){left:-111px;--dr:-1}.pj .ppz i::before{content:'';position:absolute;left:calc(23px + var(--dr)*4px + var(--bm));width:var(--bw);bottom:0;height:5px;border-radius:50%;background:#000;opacity:.13}html:not([data-tema=terang]) .pj .ppz i::before,.pj .gm.mlm .ppz i::before{background:#fff;opacity:.1}html:not([data-tema=terang]) .pj .gm:not(.mlm):not(.brd) .ppz i::before{background:#000;opacity:.34}.pj .ppz svg{position:relative}
 .pj .who0{transition:opacity .25s}.pj .jr:has(.ppz.nm) .who0{opacity:0}
 @keyframes jrP{0%{opacity:0;transform:translateX(calc(var(--dr)*46px))}4%{opacity:1}5%{transform:translate(calc(var(--dr)*26px),-5px)}9%{transform:translate(calc(var(--dr)*9px),0)}12%{transform:translate(calc(var(--dr)*3px),-3px)}15%,30%{transform:none}34%{transform:translate(calc(var(--dr)*-3px),0) rotate(calc(var(--dr)*-2deg))}50%{transform:none}64%{transform:translate(calc(var(--dr)*-2px),0) rotate(calc(var(--dr)*2deg))}88%{opacity:1;transform:none}92%{transform:translate(calc(var(--dr)*14px),-5px)}100%{opacity:0;transform:translateX(calc(var(--dr)*46px))}}
 .pj .jr[data-g=Nanda] .lo{animation:jrN 3.6s cubic-bezier(.3,1.4,.5,1)}
@@ -1089,17 +1089,17 @@ html:not([data-tema=terang]) .pj .bay,.pj .gm.mlm .bay{background:#fff;opacity:.
 .pj .mg{transform-origin:40px 30px;animation:pjMg 1.5s ease-in-out}@keyframes pjMg{0%,100%{transform:scale(.2)}30%,75%{transform:none}}
 /* Suasana seluruh panggung mengikuti jam. Malam memakai palet gelap di kedua tema */
 .pj .sua{position:absolute;inset:0;pointer-events:none;transition:opacity 1.1s}
-.pj .gm{--lx:38%;--bw:34px;--bm:-18px}.pj .gm[data-w=pagi]{--lx:17%;--bw:62px;--bm:-16px}.pj .gm[data-w=siang]{--bw:30px;--bm:-16px}.pj .gm[data-w=sore]{--lx:74%;--bw:62px;--bm:-48px}@media(max-width:620px){.pj .gm[data-w=sore]{--lx:54%}}
-.pj .gm[data-w=pagi] .sua{background:radial-gradient(420px 260px at var(--lx) 44px,rgba(255,255,255,1),rgba(255,255,255,0)),linear-gradient(100deg,#fbfbfc 0,#f1f1f3 45%,#e2e2e6 100%)}
-.pj .gm[data-w=siang] .sua{background:radial-gradient(300px 170px at var(--lx) 32px,rgba(255,255,255,1),rgba(255,255,255,0)),linear-gradient(180deg,#f4f4f6 0,#fdfdfd 50%,#fff 100%)}
-.pj .gm[data-w=sore] .sua{background:radial-gradient(360px 210px at var(--lx) 44px,rgba(255,255,255,0.85),rgba(255,255,255,0)),linear-gradient(180deg,#bdbdc3 0,#cfcfd4 34%,#e0e0e4 100%)}
-.pj .gm[data-w=malam] .sua{background:radial-gradient(280px 170px at var(--lx) 34px,rgba(255,255,255,0.1),rgba(255,255,255,0)),linear-gradient(180deg,#0b0c0e 0,#141518 45%,#1d1e22 100%)}
-html:not([data-tema=terang]) .pj .gm[data-w=pagi] .sua{background:radial-gradient(420px 260px at var(--lx) 44px,rgba(255,255,255,0.2),rgba(255,255,255,0)),linear-gradient(100deg,#3b3c42 0,#2a2b2f 45%,#1b1c1f 100%)}
-html:not([data-tema=terang]) .pj .gm[data-w=siang] .sua{background:radial-gradient(320px 190px at var(--lx) 32px,rgba(255,255,255,0.2),rgba(255,255,255,0)),linear-gradient(180deg,#4b4c53 0,#3d3e44 50%,#34353a 100%)}
-html:not([data-tema=terang]) .pj .gm[data-w=sore] .sua{background:radial-gradient(360px 220px at var(--lx) 44px,rgba(255,255,255,0.24),rgba(255,255,255,0)),linear-gradient(260deg,#303136 0,#232428 45%,#17181b 100%)}
+.pj .gm{--lx:38%;--lr:310px 180px;--bw:34px;--bm:-18px}.pj .gm[data-w=pagi]{--lr:420px 260px;--lx:17%;--bw:62px;--bm:-16px}.pj .gm[data-w=siang]{--bw:30px;--bm:-16px}.pj .gm[data-w=sore]{--lr:360px 215px;--lx:74%;--bw:62px;--bm:-48px}@media(max-width:620px){.pj .gm{--lr:190px 130px}.pj .gm[data-w=pagi]{--lr:220px 170px}.pj .gm[data-w=sore]{--lx:46%;--lr:150px 105px}.pj .sky .btg:nth-of-type(6){display:none}}
+.pj .gm[data-w=pagi] .sua{background:radial-gradient(var(--lr) at var(--lx) 44px,rgba(255,255,255,1),rgba(255,255,255,0)),linear-gradient(100deg,#fbfbfb 0,#f1f1f2 45%,#e3e3e4 100%)}
+.pj .gm[data-w=siang] .sua{background:radial-gradient(var(--lr) at var(--lx) 32px,rgba(255,255,255,1),rgba(255,255,255,0)),linear-gradient(180deg,#f4f4f5 0,#fdfdfd 50%,#fff 100%)}
+.pj .gm[data-w=sore] .sua{background:radial-gradient(var(--lr) at var(--lx) 44px,rgba(255,255,255,0.85),rgba(255,255,255,0)),linear-gradient(180deg,#bfbfc0 0,#d0d0d1 34%,#e1e1e2 100%)}
+.pj .gm[data-w=malam] .sua{background:radial-gradient(280px 170px at var(--lx) 34px,rgba(255,255,255,0.1),rgba(255,255,255,0)),linear-gradient(180deg,#0b0b0c 0,#141415 45%,#1d1d1f 100%)}
+html:not([data-tema=terang]) .pj .gm[data-w=pagi] .sua{background:radial-gradient(var(--lr) at var(--lx) 44px,rgba(255,255,255,0.2),rgba(255,255,255,0)),linear-gradient(100deg,#3b3b3d 0,#2a2a2c 45%,#1b1b1c 100%)}
+html:not([data-tema=terang]) .pj .gm[data-w=siang] .sua{background:radial-gradient(var(--lr) at var(--lx) 32px,rgba(255,255,255,0.2),rgba(255,255,255,0)),linear-gradient(180deg,#4b4b4d 0,#3e3e40 50%,#353537 100%)}
+html:not([data-tema=terang]) .pj .gm[data-w=sore] .sua{background:radial-gradient(var(--lr) at var(--lx) 44px,rgba(255,255,255,0.24),rgba(255,255,255,0)),linear-gradient(260deg,#303032 0,#232324 45%,#171718 100%)}
 .pj .gm.mlm:not([data-w=malam]) .sua{opacity:0}html[data-tema=terang] .pj .gm.mlm:not([data-w=malam]){--aw:#1f2025}.pj .gm.brd .sua{opacity:0}.pj .gm[data-w=malam].brd .sua{opacity:.45}
-.pj .gm[data-w=sore]{--aw:#ececef}html:not([data-tema=terang]) .pj .gm[data-w=pagi]{--aw:#3a3b41}html:not([data-tema=terang]) .pj .gm[data-w=siang]{--aw:#5a5b63}html:not([data-tema=terang]) .pj .gm[data-w=sore]{--aw:#33343a}
-html .pj .gm[data-w=malam]{--aw:#26272c;--bg:#151619}
+.pj .gm[data-w=sore]{--aw:#f1f1f2}html[data-tema=terang] .pj .gm[data-w=sore]:not(.mdg):not(.mlm) .aw path{stroke:#97979b}html:not([data-tema=terang]) .pj .gm[data-w=pagi]:not(.mdg):not(.mlm){--aw:#5e5e61}html:not([data-tema=terang]) .pj .gm[data-w=pagi]:not(.mdg):not(.mlm) .aw path{stroke:#97979b}html:not([data-tema=terang]) .pj .gm[data-w=siang]:not(.mdg):not(.mlm){--aw:#707073}html:not([data-tema=terang]) .pj .gm[data-w=siang]:not(.mdg):not(.mlm) .aw path{stroke:#a8a8ac}html:not([data-tema=terang]) .pj .gm[data-w=sore]:not(.mdg):not(.mlm){--aw:#4c4c4f}html:not([data-tema=terang]) .pj .gm[data-w=sore]:not(.mdg):not(.mlm) .aw path{stroke:#87878b}
+html .pj .gm[data-w=malam]{--aw:#272729;--bg:#151516}
 .pj .gm[data-w=malam] .btg path{fill:#f1f1f3}
 /* Burung: pagi terbang keluar ke kanan, sore pulang ke kiri */
 .pj .sky .brg{position:absolute;left:0;top:0;width:100%;height:100%;opacity:0;transition:opacity .9s;overflow:hidden}.pj .gm[data-w=pagi]:not(.brd) .brg,.pj .gm[data-w=sore]:not(.brd) .brg{opacity:1}
@@ -1139,7 +1139,7 @@ html:not([data-tema=terang]) .pj .rt,html:not([data-tema=terang]) .pj .mn svg,.p
 @keyframes pjUc{from{opacity:0;scale:.85}}
 /* Badai tenggat: satu puting beliung menyapu semua lintasan. Yang jalan melawan angin menunduk, yang belum beres ikut terbawa */
 .pj .bdi{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
-.pj .gm{transition:background-color .9s}.pj .gm.brd{--bg:#e6e7eb}html:not([data-tema=terang]) .pj .gm.brd{--bg:#101114}
+.pj .gm{transition:background-color .9s}.pj .gm.brd{--bg:#e7e7e8}html:not([data-tema=terang]) .pj .gm.brd{--bg:#111112}
 .pj .hw .lo{rotate:var(--ag,0deg);scale:1;transition:scale .22s cubic-bezier(.3,1.6,.5,1)}.pj .hw.sn .lo{scale:1.07}
 .pj .gm.dk{cursor:pointer}
 .pj .pl,.pj .ta,.pj .tbg .jl,.pj .tbg .t1,.pj .tbg .t2{display:none}.pj .pl{transform-origin:33px 44px}.pj .ln.ag{--t:1.05s}.pj .ag .pl{display:block;animation:pjPl .34s ease-in-out infinite alternate}.pj .ag .t2{display:none}
@@ -1151,11 +1151,11 @@ html:not([data-tema=terang]) .pj .rt,html:not([data-tema=terang]) .pj .mn svg,.p
 .pj .ag .e0,.pj .tbg .e0{display:none}.pj .ag .a .bd .e2,.pj .tbg .a .bd .e2{display:block}
 .pj .ln.tbg{--t:.3s}.pj .tbg .ta{display:block;animation:pjTa .17s ease-in-out infinite alternate}.pj .ta1{transform-origin:37px 44px}.pj .ta2{transform-origin:25px 44px}.pj .tbg .ta2{animation-direction:alternate-reverse}@keyframes pjTa{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
 /* Mendung: awan yang sama berubah gelap, awan lain berdatangan, ada kilat, lalu hujan */
-.pj .gm.mdg{--aw:#e6e7ec}html:not([data-tema=terang]) .pj .gm.mdg{--aw:#2a2c33}.pj .gm.mdg:not([data-w=malam]) .mth,.pj .gm.mdg[data-w=malam] .bln{opacity:.5}
+.pj .gm.mdg{--aw:#e8e8e9}html:not([data-tema=terang]) .pj .gm.mdg{--aw:#2d2d2f}.pj .gm.mdg:not([data-w=malam]) .mth,.pj .gm.mdg[data-w=malam] .bln{opacity:.5}
 .pj .gm.brd:not([data-w=malam]) .mth,.pj .gm.brd[data-w=malam] .bln,.pj .gm.brd[data-w=malam] .btg{opacity:0}
-.pj .rdp{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 1.3s;background:linear-gradient(180deg,rgba(66,69,84,.62),rgba(66,69,84,.3) 26%,rgba(66,69,84,.1))}.pj .gm.brd .rdp{opacity:1}
-html:not([data-tema=terang]) .pj .rdp,.pj .gm.mlm .rdp{background:linear-gradient(180deg,rgba(92,98,120,.42),rgba(92,98,120,.14) 34%,rgba(92,98,120,.03))}
-.pj .gm.brd{--aw:#a9acb7;--as:#6c6f7b}html:not([data-tema=terang]) .pj .gm.brd{--aw:#3b3e48;--as:#7d818d}
+.pj .rdp{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 1.3s;background:linear-gradient(180deg,rgba(70,70,73,.62),rgba(70,70,73,.3) 26%,rgba(70,70,73,.1))}.pj .gm.brd .rdp{opacity:1}
+html:not([data-tema=terang]) .pj .rdp,.pj .gm.mlm .rdp{background:linear-gradient(180deg,rgba(104,104,108,.42),rgba(104,104,108,.14) 34%,rgba(104,104,108,.03))}
+.pj .gm.brd{--aw:#adadb0;--as:#707073}html:not([data-tema=terang]) .pj .gm.brd{--aw:#404043;--as:#838387}
 .pj .aw path{transition:fill 1.2s,stroke 1.2s}.pj .gm.brd .aw path{stroke:var(--as)}
 .pj .aw.awm{opacity:0;transition:opacity 1.4s}.pj .gm.brd .aw.awm{opacity:1}
 /* Kilat: satu sumber cahaya menerangi awan di sekitarnya dari arah datangnya, langitnya ikut terang sekejap */

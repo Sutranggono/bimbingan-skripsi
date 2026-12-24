@@ -228,7 +228,7 @@ sync()})()</script>
 .hd small{color:var(--mute);font-size:14px}
 .hd h1{font-size:clamp(32px,4.6vw,48px);font-weight:600;letter-spacing:-.042em;line-height:1.05;margin:8px 0 10px}
 .hd h1 span{color:var(--mute)}
-.hd p{margin:0;color:var(--mute);font-size:16px;max-width:54ch;text-wrap:pretty}
+.hd p{margin:0;color:var(--mute);font-size:16px;max-width:82ch;text-wrap:pretty}
 .nts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px}
 .nt{position:relative;display:flex;align-items:flex-start;gap:14px;padding:14px 16px;border-radius:12px;overflow:visible;background:#16181d;box-shadow:-18px 0 36px -16px color-mix(in srgb,var(--c) calc(var(--o,.5)*160%),transparent),0 0 34px -12px color-mix(in srgb,var(--c) calc(var(--o,.5)*90%),transparent),0 10px 30px -14px rgba(0,0,0,.6);animation:in .55s cubic-bezier(.2,.8,.2,1) both}
 .nt::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(80% 160% at 0% 50%,color-mix(in srgb,var(--c) calc(var(--o,.5)*100%),transparent) 0%,transparent 70%),linear-gradient(90deg,color-mix(in srgb,var(--c) calc(var(--o,.5)*45%),transparent),color-mix(in srgb,var(--c) calc(var(--o,.5)*14%),transparent));pointer-events:none}
@@ -643,7 +643,7 @@ html.tm0 *:not(.tema):not(.tema *),html.tm0 *::before,html.tm0 *::after{transiti
 
 /* Satu ukuran jarak untuk seluruh halaman: 24px di bawah judul halaman, 16px antarkartu dan antarcatatan */
 #view>.hd+*{margin-top:24px}
-.nts{gap:16px}
+.nts{gap:16px}.nt .nw{display:block}
 .card+.nts,.nts+.card,.card+.pn{margin-top:16px}
 .pick{gap:16px}
 .pn{gap:16px}
@@ -686,7 +686,7 @@ html.tm0 *:not(.tema):not(.tema *),html.tm0 *::before,html.tm0 *::after{transiti
 .rq+.rq{border-top:1px solid var(--line)}
 .rq h3{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 6px;font-size:13.5px;font-weight:600}
 .rq h3 span{color:var(--faint);font-weight:500;font-variant-numeric:tabular-nums}
-.q-ok h3{color:#a9dd85}.q-rv h3{color:#f0c27e}.q-rn h3{color:#c6d3e3}.q-no h3{color:#f7a596}
+.q-ok h3{color:#a9dd85}.q-rv h3{color:#f0c27e}.q-no h3{color:#f7a596}
 .rq p{margin:0 0 8px;color:var(--mute);font-size:14px;line-height:1.5}
 .rqr{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:14px;align-items:baseline;min-height:44px;box-sizing:border-box;padding:11px 16px;margin:0 -16px;border-radius:10px;color:inherit;text-decoration:none;transition:background .15s}
 .rqr:hover{background:rgba(255,255,255,.035)}
@@ -808,7 +808,6 @@ html[data-tema=terang] .live.off i{background:#5e5e63}
 html[data-tema=terang] .s-rv{color:#95580c}
 html[data-tema=terang] .q-ok h3{color:#3c7a1d}
 html[data-tema=terang] .q-rv h3{color:#95580c}
-html[data-tema=terang] .q-rn h3{color:#4a5a70}
 html[data-tema=terang] .q-no h3{color:#c0412c}
 html[data-tema=terang] .rqr:hover{background:rgba(0,0,0,0.032)}
 html[data-tema=terang] .rqr:focus-visible{outline:2px solid #2f6db3}
@@ -1436,7 +1435,7 @@ const curNames=CUR.map(c=>c.short||c.name.toLowerCase());
 function overview(){const ok=M.filter(m=>m.p>=100),rn=M.filter(m=>m.p<100&&(m.p>=20||m.fl==='jalan'||m.fl==='revisi')),no=M.filter(m=>m.p<100&&!rn.includes(m)),wc=whenChip();
   const n=CUR.length,cols=`20px minmax(0,1.3fr) ${'150px '.repeat(n)}120px 104px`;
   return `<header class="hd"><small>${today}</small><h1 id="h1">${curLabel} <span>${whenText()}</span></h1><p>${subText(ok.length,M.length)}</p></header>${prepHTML()}
-  <div class="nts">${note('n-gr',IC.ok,ok.length?`${ok.length} mahasiswa siap dicek`:'Belum ada yang siap dicek',ok.length?`${nlink(ok)} sudah menyelesaikan tugas pekan ini.`:'Nama mahasiswa muncul di sini begitu semua tugas pekan ini lengkap.',0,!ok.length)}${note('n-ho',IC.rn,rn.length?`${rn.length} masih berjalan`:'Tidak ada yang berjalan',rn.length?(()=>{const es=rn.filter(m=>!m.k&&m.allEst),ot=rn.filter(m=>m.k||!m.allEst);const pr=ot.map(m=>`<a href="#${m.h}">${esc(m.n)}</a> ${m.k?`kurang ${m.k.n} ${esc(m.k.u)}`:m.p+'%'}`);if(es.length)pr.push(`${nlink(es)} sedang mengerjakan`);return pr.join('. ')+'.'})():ok.length===M.length?'Semua tugas pekan ini sudah lengkap.':'Belum ada tugas pekan ini yang sedang dikerjakan.',.05,!rn.length)}${(od=>note('n-rd',IC.no,no.length?`${no.length} belum mulai`:od.length?`${od.length} punya tunggakan`:'Tidak ada tunggakan',no.length?`${nlink(no)} perlu segera memulai tugas pekan ini.`:od.length?`${nlink(od)} perlu menyelesaikan tahap sebelumnya.`:'Semua tahap sebelumnya sudah selesai.',.1,!no.length&&!od.length))(M.filter(m=>m.od.length))}</div>
+  <div class="nts">${siapNote(ok)}${note('n-ho',IC.rn,rn.length?`${rn.length} masih berjalan`:'Tidak ada yang berjalan',rn.length?(()=>{const es=rn.filter(m=>!m.k&&m.allEst),ot=rn.filter(m=>m.k||!m.allEst);const pr=ot.map(m=>`<span class="nw"><a href="#${m.h}">${esc(m.n)}</a> ${m.k?`kurang ${m.k.n} ${esc(m.k.u)}`:m.p+'%'}.</span>`);if(es.length)pr.push(`${nlink(es)} sedang mengerjakan.`);return pr.join(' ')})():ok.length===M.length?'Semua tugas pekan ini sudah lengkap.':'Belum ada tugas pekan ini yang sedang dikerjakan.',.05,!rn.length)}${(od=>note('n-rd',IC.no,no.length?`${no.length} belum mulai`:od.length?`${od.length} punya tunggakan`:'Tidak ada tunggakan',no.length?`${nlink(no)} perlu segera memulai tugas pekan ini.`:od.length?`${nlink(od)} perlu menyelesaikan tahap sebelumnya.`:'Semua tahap sebelumnya sudah selesai.',.1,!no.length&&!od.length))(M.filter(m=>m.od.length))}</div>
   ${reviewHTML()}${lariHTML()}<section class="card strip"><div><div class="lab">Batas pengumpulan ${curLabel.toLowerCase()}<span class="st ${wc[1]}" id="bd"><i></i><span>${wc[0]}</span></span></div>${cdHTML()}<div class="sub">${end?fmtDay(end)+', pukul 23.59 WIB':''}</div>${end&&!closed()?calBtn(calDue(),'Tambah ke kalender'):''}</div><div class="nx"><div class="lab">Berikutnya</div>${nextStage?`<b>Tahap ${esc(nextStage.no)}, ${esc(nextStage.name.toLowerCase())}</b><div style="color:var(--mute);font-size:13.5px;margin-top:4px">Mulai ${fmtDay(nextStage.a)}</div><a class="btn" href="#roadmap">Lihat roadmap</a>`:'<b>Tidak ada tahap berikutnya</b>'}</div></section>
   <section class="card pl" id="progres" style="padding-bottom:6px"><div class="ch"><h2>Progres mahasiswa</h2><span>${curLabel}</span><div class="srt" role="group" aria-label="Urutkan mahasiswa"><button type="button" data-sort="nama">Nama</button><button type="button" data-sort="perhatian">Perlu perhatian</button></div></div><div class="th" style="grid-template-columns:${cols}"><span></span><span>Mahasiswa</span>${CUR.map(c=>`<span>Tahap ${esc(c.no)}${c.short?', '+esc(c.short):''}</span>`).join('')}<span>Status</span><span></span></div>${M.map(m=>{const s=S(m);return `<div class="pr" style="--cols:${cols}" data-p="${m.p-(m.od.length?60*m.od.length:0)}" data-i="${m.i}">${ring(m.p,m.c)}<span class="nm"><a href="#${m.h}"><b>${esc(m.n)}</b></a>${m.od.length?`<em class="odt" title="${esc(m.odText)}">Ada tunggakan</em>`:''}<small${m.p<20?' class="w"':''}>${esc(m.d)}</small></span>${m.sp.map((v,j)=>`<span class="sc" data-l="Tahap ${esc(CUR[j].no)}">${ring(v,vc(v),16)}<span>${m.estJ[j]?'Berjalan':v+'%'}</span></span>`).join('')}${chip(s[0],s[1])}<a class="btn" href="#${m.h}" aria-label="Halaman ${esc(m.n)}"><em style="font-style:normal">Halaman</em><svg class="i" viewBox="0 0 16 16"><path d="m6 4 4 4-4 4"/></svg></a></div>`}).join('')}</section>
   ${roadmap()}${src()}${foot}`}
@@ -1613,15 +1612,20 @@ function refreshFlow(){if(!FLW)return;applyFlow();buildM();const mark=b=>{b.quer
   if(m){swap(page(m),['.hero','.nts']);return}
   // Di Beranda, kartu yang angkanya bergantung pada centang ikut diperbarui tanpa memuat ulang
   if(cur==='o'){swap(overview(),['.rvw','.nts','.grp','#progres']);try{sortRows(false)}catch(e){}lariUpd();externals()}}
-// Antrean pemeriksaan untuk pembimbing di Beranda: siapa yang siap dicek, siapa yang perlu revisi, dan siapa yang masih mengerjakan
-function reviewHTML(){if(!FLW)return '';const Q={siap:[],revisi:[],jalan:[]};
-  for(const m of M)for(const t of T){const pr=m.progress[t.no]||{};if(!pr.fl||pr.fl==='ok')continue;if(!(CUR.includes(t)||now>t.b))continue;
-    const k=pr.fl==='siap'?'siap':pr.fl==='revisi'?'revisi':CUR.includes(t)?'jalan':'';if(!k)continue;
-    Q[k].push({m,t,info:pr.fl==='siap'?'Semua tercentang':`${pr.done||0} dari ${pr.target||0} ${pr.unit||'langkah'}`})}
+// Antrean pemeriksaan untuk pembimbing di Beranda: tahap yang siap dicek dan yang perlu revisi, dari semua tahap yang sudah berjalan
+function antrean(){const Q={siap:[],revisi:[]};if(!FLW)return Q;
+  for(const m of M)for(const t of T){const pr=m.progress[t.no]||{};if(!Q[pr.fl]||!(CUR.includes(t)||now>t.b))continue;
+    Q[pr.fl].push({m,t,info:pr.fl==='siap'?'Semua tercentang':`${pr.done||0} dari ${pr.target||0} ${pr.unit||'langkah'}`})}
+  return Q}
+// Kartu pertama memakai antrean yang sama supaya angkanya selalu cocok dengan bagian Pemeriksaan
+function siapNote(ok){const S=antrean().siap;if(!S.length)return note('n-gr',IC.ok,ok.length?`${ok.length} mahasiswa sudah lengkap`:'Belum ada yang siap dicek',ok.length?`${nlink(ok)} sudah menyelesaikan tugas pekan ini.`:'Nama mahasiswa muncul di sini begitu semua langkah di satu tahap tercentang.',0,!ok.length);
+  const per=M.map(m=>[m,S.filter(o=>o.m===m).map(o=>esc(o.t.no))]).filter(x=>x[1].length);
+  return note('n-gr',IC.ok,`${S.length} tahap siap dicek`,per.map(([m,a])=>`<span class="nw"><a href="#${m.h}">${esc(m.n)}</a> tahap ${join(a)}.</span>`).join(' '))}
+function reviewHTML(){if(!FLW)return '';const Q=antrean();
   const grp=(k,title,cls)=>Q[k].length?`<div class="rq ${cls}"><h3>${title}<span>${Q[k].length}</span></h3>${Q[k].map(o=>`<a class="rqr" href="#${o.m.h}"><b>${esc(o.m.n)}</b><span>Tahap ${esc(o.t.no)}, ${esc(o.t.name.toLowerCase())}</span><em>${esc(o.info)}</em></a>`).join('')}</div>`:'';
   const belum=M.filter(m=>CUR.some(c=>{const pr=m.progress[c.no]||{};return !pr.fl}));
   return `<section class="card rvw" id="pemeriksaan"><div class="ch"><h2>Pemeriksaan</h2><span>${Q.siap.length?Q.siap.length+' tahap siap dicek':'Belum ada yang siap dicek'}</span></div>
-  ${grp('siap','Siap dicek','q-ok')}${grp('revisi','Perlu revisi','q-rv')}${grp('jalan','Masih mengerjakan','q-rn')}${belum.length?`<div class="rq q-no"><h3>Belum mencentang<span>${belum.length}</span></h3><p>${nlink(belum)} belum mencentang langkah apa pun pekan ini.</p></div>`:''}
+  ${grp('siap','Siap dicek','q-ok')}${grp('revisi','Perlu revisi','q-rv')}${belum.length?`<div class="rq q-no"><h3>Belum mencentang<span>${belum.length}</span></h3><p>${nlink(belum)} belum mencentang langkah apa pun pekan ini.</p></div>`:''}
   <div class="tkf"><span>Tahap yang siap dicek akan diperiksa pembimbing. Kalau aman, tahap itu disetujui. Kalau ada perbaikan, poin revisinya muncul di halaman mahasiswa.</span><a class="btn" href="${esc(SHEET)}">Timeline ${ar}</a></div></section>`}
 
 // Tugas pekan ini: uraian dipecah per kalimat jadi daftar yang bisa dicentang sendiri; langkah pertama yang belum dicentang ditandai sebagai langkah berikutnya

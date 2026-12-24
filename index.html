@@ -190,19 +190,22 @@ html.iv .top{opacity:var(--np);z-index:99}
 function sync(){var t=H.dataset.tema==="terang",m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t?"#f5f5f7":"#08090b";document.querySelectorAll(".tema").forEach(function(b){var l=t?"Ganti ke mode gelap":"Ganti ke mode terang";b.setAttribute("aria-label",l);b.title=l})}
 function set(t,b){if(H.dataset.tema===t)return;var go=function(){H.dataset.tema=t;sync()};
 if(!b||rm.matches||document.hidden){go();return}
-// Di Safari iPhone dan iPad, area di balik bilah alamat tidak ikut animasi melingkar dan memakai warna latar halaman. Latar itu dipudarkan bertahap mengikuti lingkaran supaya tidak berkedip, dan alas sewarna tema baru menjaga isi lingkaran tetap benar
-var ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),alas=null,B=document.body,mulai=0;
-if(ios&&!document.startViewTransition){H.classList.add("tm0");go();void H.offsetHeight;requestAnimationFrame(function(){requestAnimationFrame(function(){H.classList.remove("tm0")})});return}
-var RG={terang:[245,245,247],gelap:[8,9,11]},A=RG[t==="terang"?"gelap":"terang"],Z=RG[t],latar=function(k){H.style.setProperty("background-color","rgb("+A.map(function(v,i){return Math.round(v+(Z[i]-v)*k)}).join(",")+")","important")};
-if(ios){var go0=go;go=function(){latar(0);B.style.setProperty("background-color","transparent","important");alas=document.createElement("div");alas.style.cssText="position:absolute;left:0;right:0;top:"+Math.max(0,scrollY-200)+"px;height:"+(screen.height+400)+"px;z-index:-9;pointer-events:none;background:rgb("+Z+")";B.appendChild(alas);go0()}}
-var pudar=function(n){if(!alas)return;if(!mulai)mulai=n;var k=Math.max(0,Math.min(1,(n-mulai-70)/290));latar(k*k*(3-2*k));if(k<1)requestAnimationFrame(pudar)},bersih=function(){if(!alas)return;alas.remove();alas=null;H.style.removeProperty("background-color");B.style.removeProperty("background-color")};
+// Safari iPhone dan iPad: potret layar bawaan peramban tidak mencakup area di balik bilah alamat dan memotret tombol sebagai kotak. Di sana lingkarannya digambar sendiri dan ditempel ke halaman sampai tepi bawah layar, sedangkan kabut di balik bilah (sewarna latar halaman) dipudarkan mengikuti lingkaran
+if(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)){if(H.dataset.vt)return;H.dataset.vt="ios";
+var B=document.body,RG={terang:[245,245,247],gelap:[8,9,11]},A=RG[t==="terang"?"gelap":"terang"],Z=RG[t],q=b.getBoundingClientRect(),T=Math.max(0,scrollY-120),G=Math.min(screen.height+320,Math.max(H.scrollHeight,scrollY+innerHeight)-T),X=q.left+q.width/2,Y=q.top+q.height/2+scrollY-T,L=Math.max(screen.height,innerHeight),M=Math.hypot(Math.max(X,innerWidth-X),Math.max(q.top+q.height/2,L-q.top))+12,m0=0,DU=400,
+buat=function(z,w){var e=document.createElement("div");e.className="tema-io";e.style.cssText="top:"+T+"px;height:"+G+"px;z-index:"+z+";background:rgb("+w+")";B.appendChild(e);return e},warna=function(k){H.style.setProperty("background-color","rgb("+A.map(function(v,i){return Math.round(v+(Z[i]-v)*k)}).join(",")+")","important")},
+bez=function(p){return p<.5?2*p*p:1-2*(1-p)*(1-p)};
+warna(0);B.style.setProperty("background-color","transparent","important");var al=buat(-9,A),ov=buat(39,Z);ov.style.clipPath="circle(0px at "+X+"px "+Y+"px)";
+requestAnimationFrame(function lari(n){if(!m0)m0=n;var p=Math.min(1,(n-m0)/DU),e=bez(p),k=Math.max(0,Math.min(1,(e*M-20)/(M*.42)));ov.style.clipPath="circle("+(e*M).toFixed(1)+"px at "+X+"px "+Y+"px)";warna(k*k*(3-2*k));if(p<1){requestAnimationFrame(lari);return}
+ov.style.clipPath="none";H.classList.add("tm0");go();al.remove();H.style.removeProperty("background-color");B.style.removeProperty("background-color");void H.offsetHeight;
+requestAnimationFrame(function(){requestAnimationFrame(function(){H.classList.remove("tm0");ov.style.opacity="0";setTimeout(function(){ov.remove();delete H.dataset.vt},280)})})});return}
 var r=b.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y)),cp=["circle(0px at "+x+"px "+y+"px)","circle("+R+"px at "+x+"px "+y+"px)"],ez="cubic-bezier(.45,0,.2,1)";
 if(!document.startViewTransition){var o=document.createElement("div");o.className="tema-ov";o.style.background=t==="terang"?"#f5f5f7":"#08090b";o.style.clipPath=cp[0];document.body.appendChild(o);var a=o.animate({clipPath:cp},{duration:560,easing:ez,fill:"forwards"});a.finished.then(function(){go();o.animate({opacity:[1,0]},{duration:320,easing:"ease-out",fill:"forwards"}).finished.then(function(){o.remove()})}).catch(function(){go();o.remove()});return}
-H.dataset.vt="tema";b.style.setProperty("view-transition-name","temabtn","important");var v;try{v=document.startViewTransition(go)}catch(e){delete H.dataset.vt;b.style.removeProperty("view-transition-name");go();bersih();return}
+H.dataset.vt="tema";b.style.setProperty("view-transition-name","temabtn","important");var v;try{v=document.startViewTransition(go)}catch(e){delete H.dataset.vt;b.style.removeProperty("view-transition-name");go();return}
 v.ready.then(function(){var fx=null,fy=null;try{var g=getComputedStyle(H,"::view-transition-group(temabtn)"),m=/matrix\(([^)]+)\)/.exec(g.transform),bw=parseFloat(g.width),bh=parseFloat(g.height),s=getComputedStyle(H,"::view-transition"),sw=parseFloat(s.width),sh=parseFloat(s.height);if(m&&bw&&sw&&sh){var q=m[1].split(",").map(parseFloat);fx=(q[4]+bw/2)/sw;fy=(q[5]+bh/2)/sh}}catch(e){}
 if(fx===null||!isFinite(fx)||!isFinite(fy)){var pr=document.createElement("div");pr.style.cssText="position:fixed;inset:0;visibility:hidden;pointer-events:none";document.body.appendChild(pr);var pb=pr.getBoundingClientRect();pr.remove();fx=(x-pb.left)/pb.width;fy=(y-pb.top)/pb.height}
-var at=" at "+(fx*100).toFixed(3)+"% "+(fy*100).toFixed(3)+"%)";H.animate({clipPath:["circle(0%"+at,"circle(150%"+at]},{duration:800,easing:ez,pseudoElement:"::view-transition-new(root)"});requestAnimationFrame(pudar)}).catch(function(){});
-v.finished.finally(function(){bersih();delete H.dataset.vt;b.style.removeProperty("view-transition-name")})}
+var at=" at "+(fx*100).toFixed(3)+"% "+(fy*100).toFixed(3)+"%)";H.animate({clipPath:["circle(0%"+at,"circle(150%"+at]},{duration:800,easing:ez,pseudoElement:"::view-transition-new(root)"});}).catch(function(){});
+v.finished.finally(function(){delete H.dataset.vt;b.style.removeProperty("view-transition-name")})}
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".tema");if(!b)return;var t=H.dataset.tema==="terang"?"gelap":"terang";try{localStorage.setItem(K,t)}catch(x){}set(t,b)});
 var sys=function(){var s;try{s=localStorage.getItem(K)}catch(x){}if(s!=="terang"&&s!=="gelap")set(mq.matches?"terang":"gelap")};
 mq.addEventListener?mq.addEventListener("change",sys):mq.addListener(sys);
@@ -903,6 +906,7 @@ html[data-vt=tema]::view-transition-group(temabtn){animation:none;z-index:2}
 html[data-vt=tema]::view-transition-old(temabtn){display:none}
 html[data-vt=tema]::view-transition-new(temabtn){animation:none}
 @media(max-width:760px){html[data-vt=tema]::view-transition-new(temabtn){clip-path:circle(50%)}}
+.tema-io{position:absolute;left:0;right:0;pointer-events:none;transition:opacity .26s ease-out}
 /* Tombol tema di menu atas dibuat polos tanpa kotak supaya tidak menyaingi logo; latar bundar hanya muncul saat disorot */
 .act .tema{border-radius:999px;background:transparent;box-shadow:none;color:var(--mute)}
 .act .tema:hover{background:rgba(255,255,255,.07);color:#e6e3db}

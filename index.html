@@ -2303,9 +2303,11 @@ let ROM=null,rbRaf=0;
 // Bahasa sekte. Dibaca dari belakang, artinya acc dong pak
 const SEKTE='k#4p::6n.0d/c.c4';
 // Tepi atas kartu menjadi jalurnya. Bagian yang di atasnya ada tulisan, tombol, atau gambar dilewati
+// Isi lipatan yang sedang tertutup tidak terlihat, jadi tidak dihitung sebagai penghalang
+const rbLipat=e=>{for(let d=e.closest('details:not([open])');d;d=d.parentElement.closest('details:not([open])')){const m=d.querySelector(':scope>summary');if(!m||!m.contains(e))return true}return false};
 function rbUkur(){const R=ROM,v=E('view');if(!R||!R.el.isConnected)return;const a=R.el.getBoundingClientRect(),H=[],W=document.createTreeWalker(v,NodeFilter.SHOW_TEXT),r=document.createRange();
-  while(W.nextNode()){const n=W.currentNode;if(!n.data.trim()||R.el.contains(n))continue;r.selectNodeContents(n);for(const c of r.getClientRects())if(c.width>1)H.push(c)}
-  for(const e of v.querySelectorAll('a,button,input,svg,.fp,.sw,.ic,.trk')){if(R.el.contains(e)||e.matches('.pn a'))continue;const c=e.getBoundingClientRect();if(c.width>1)H.push(c)}
+  while(W.nextNode()){const n=W.currentNode;if(!n.data.trim()||R.el.contains(n)||rbLipat(n.parentElement))continue;r.selectNodeContents(n);for(const c of r.getClientRects())if(c.width>1)H.push(c)}
+  for(const e of v.querySelectorAll('a,button,input,svg,.fp,.sw,.ic,.trk')){if(R.el.contains(e)||e.matches('.pn a')||rbLipat(e))continue;const c=e.getBoundingClientRect();if(c.width>1)H.push(c)}
   const lama=R.P,bx=R.bc?R.bc.x:0,by=R.bc?R.bc.y:0;R.P=[];const sudah=new Set();
   for(const e of v.querySelectorAll('.hero,.nts .nt,.card,.pn a')){if(sudah.has(e))continue;sudah.add(e);const c=e.getBoundingClientRect();if(c.width<160||c.height<30)continue;const sd=Math.max(8,(parseFloat(getComputedStyle(e).borderTopLeftRadius)||0)*.6),l=c.left+R.w/2+sd,k=c.right-R.w/2-sd;let S=[[l,k]];
     for(const h of H){if(h.bottom<=c.top-R.t||h.top>=c.top+1)continue;const x0=h.left-R.w/2-8,x1=h.right+R.w/2+8;S=S.flatMap(([p,q])=>x1<=p||x0>=q?[[p,q]]:[[p,x0],[x1,q]].filter(z=>z[1]-z[0]>=210))}

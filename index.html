@@ -2306,11 +2306,12 @@ const SEKTE='k#4p::6n.0d/c.c4';
 function rbUkur(){const R=ROM,v=E('view');if(!R||!R.el.isConnected)return;const a=R.el.getBoundingClientRect(),H=[],W=document.createTreeWalker(v,NodeFilter.SHOW_TEXT),r=document.createRange();
   while(W.nextNode()){const n=W.currentNode;if(!n.data.trim()||R.el.contains(n))continue;r.selectNodeContents(n);for(const c of r.getClientRects())if(c.width>1)H.push(c)}
   for(const e of v.querySelectorAll('a,button,input,svg,.fp,.sw,.ic,.trk')){if(R.el.contains(e)||e.matches('.pn a'))continue;const c=e.getBoundingClientRect();if(c.width>1)H.push(c)}
-  const lama=R.P;R.P=[];const sudah=new Set();
+  const lama=R.P,bx=R.bc?R.bc.x:0,by=R.bc?R.bc.y:0;R.P=[];const sudah=new Set();
   for(const e of v.querySelectorAll('.hero,.nts .nt,.card,.pn a')){if(sudah.has(e))continue;sudah.add(e);const c=e.getBoundingClientRect();if(c.width<160||c.height<30)continue;const sd=Math.max(8,(parseFloat(getComputedStyle(e).borderTopLeftRadius)||0)*.6),l=c.left+R.w/2+sd,k=c.right-R.w/2-sd;let S=[[l,k]];
     for(const h of H){if(h.bottom<=c.top-R.t||h.top>=c.top+1)continue;const x0=h.left-R.w/2-8,x1=h.right+R.w/2+8;S=S.flatMap(([p,q])=>x1<=p||x0>=q?[[p,q]]:[[p,x0],[x1,q]].filter(z=>z[1]-z[0]>=210))}
     for(const [p,q] of S)R.P.push({e,y:c.top-a.top,l:p-a.left,r:q-a.left})}
   for(const o of R.L){if(!o.p)continue;const q=R.P.filter(z=>z.e===o.p.e);const b=q.find(z=>o.x>=z.l-1&&o.x<=z.r+1)||q[0];if(b){o.p=b;if(o.s!=='lompat'){o.y=b.y;o.x=Math.max(b.l,Math.min(b.r,o.x));o.tx=Math.max(b.l,Math.min(b.r,o.tx??o.x))}else o.s=o.s}else{o.p=null;o.s='hilang';o.a=0;o.w=.4+Math.random()}}
+  if(R.bc&&(!R.bc.p||Math.hypot(R.bc.x-bx,R.bc.y-by)>1)){rbTutup();R.dg=null;R.jd=2}
   if(!lama.length)R.w0=0}
 const rbAcak=(a,b)=>a+Math.random()*(b-a);
 // Kartu yang tepinya sedang terlihat di layar. Batas atasnya di bawah navigasi supaya kepalanya tidak terpotong
@@ -2318,19 +2319,21 @@ function rbLihat(){const R=ROM,y=R.el.getBoundingClientRect().top;return R.P.fil
 const rbKosong=(p,x,o,j)=>!ROM.L.some(z=>z!==o&&z.p===p&&z.s!=='hilang'&&(Math.abs(z.x-x)<j||z.s!=='diam'&&Math.abs((z.tx??z.x)-x)<j));
 function rbTempat(p,o,dekat){for(let i=0;i<12;i++){const x=dekat!=null?Math.max(p.l,Math.min(p.r,dekat+rbAcak(-120,120))):rbAcak(p.l,p.r);if(rbKosong(p,x,o,ROM.w+14))return x}return null}
 function rbPilih(o){const R=ROM,V=rbLihat(),y0=o.y,lain=V.filter(p=>p!==o.p&&!(R.dg&&R.dg.p===p)&&Math.abs(p.y-y0)<460);
-  if(lain.length&&Math.random()<.34){const p=lain[Math.random()*lain.length|0],x=rbTempat(p,o,o.x);if(x!=null&&Math.abs(x-o.x)<420){o.s='lompat';o.j={x0:o.x,y0:o.y,x1:x,y1:p.y,t:0,d:Math.min(1.25,.62+Math.hypot(x-o.x,p.y-o.y)/900)};o.p=p;o.tx=x;o.h=x<o.x?-1:1;return}}
+  if(lain.length&&!R.dg&&!R.ts&&Math.random()<.34){const p=lain[Math.random()*lain.length|0],x=rbTempat(p,o,o.x);if(x!=null&&Math.abs(x-o.x)<420){o.s='lompat';o.j={x0:o.x,y0:o.y,x1:x,y1:p.y,t:0,d:Math.min(1.25,.62+Math.hypot(x-o.x,p.y-o.y)/900)};o.p=p;o.tx=x;o.h=x<o.x?-1:1;return}}
   const n=rbTempat(o.p,o,Math.random()<.6?o.x:null);if(n==null||Math.abs(n-o.x)<14){o.s='diam';o.w=rbAcak(1,2.6);return}
   // Jangan menerobos teman yang sedang berdiri di jalurnya
   if(R.L.some(z=>z!==o&&z.p===o.p&&z.s!=='hilang'&&(z.x-o.x)*(z.x-n)<0&&!o.f)){o.s='diam';o.w=rbAcak(.8,2);return}
   o.tx=n;o.s='jalan';o.v=rbAcak(24,40)}
 function rbObrol(){const R=ROM,A=OBROL[R.n];if(!A)return null;const sk=!R.sdh.length&&LS.get('dasbor:sekte',0)!==1&&A.acak.find(q=>q.some(z=>z[1]===SEKTE));if(sk){R.sdh.push(sk);return sk}const k=keadaan(R.m),d=k.d||{},b=[...(A[k.s]||[]).map(q=>[q,2]),...A.acak.map(q=>[q,1])].filter(([q])=>!R.sdh.includes(q));if(!b.length){R.sdh=R.sdh.slice(-2);return rbObrol()}
   const mulai=b.filter(z=>z[1]===2),q=(mulai.length&&(!R.sdh.length||Math.random()<.4)?mulai:b);const p=q[Math.random()*q.length|0][0];R.sdh.push(p);return p.map(([i,t])=>[i,t.replace('{n}',d.n??'').replace('{t}',d.t??'')])}
+// Lebar balon diukur di salinan tersembunyi, jadi balon yang sedang tampil tidak ikut berubah
+const rbLebar=t=>{const e=ROM.uw;e.textContent=t;return e.offsetWidth};
 // Balon di samping kepala, menghadap lawan bicaranya. Untuk ketukan, sisi yang kosong dipilih sendiri
 function rbUcap(o,teks,lama,arah){const R=ROM,u=R.u,p=o.p;if(!p)return false;u.classList.remove('on');u.textContent=teks;u.style.left='0';const w=u.offsetWidth,g=o.dp+8,dl=k=>{const l=k?o.x-g-w:o.x+g;return l>=p.l-R.w/2-1&&l+w<=p.r+R.w/2+1},ks=k=>{const l=k?o.x-g-w:o.x+g;return !R.L.some(z=>z!==o&&z.p===p&&z.s!=='hilang'&&z.x>l-R.w/2-2&&z.x<l+w+R.w/2+2)};
   const ar=arah?[arah<0?1:0]:o.h<0?[1,0]:[0,1],k=ar.find(z=>dl(z)&&ks(z))??(arah?undefined:ar.find(dl));if(k==null)return false;const l=k?o.x-g-w:o.x+g;
   o.h=k?-1:1;o.s='bicara';o.w=lama;u.classList.toggle('ki',!!k);u.style.left=l.toFixed(1)+'px';u.style.top=(o.y-5-u.offsetHeight).toFixed(1)+'px';void u.offsetWidth;u.classList.add('on');R.bc=o;R.bt=lama;return true}
 // Sebelum mengobrol mereka berhadapan di satu kartu. Yang sedang bicara selalu berdiri paling depan di sisinya, jadi balonnya jelas keluar dari dia
-function rbMulaiObrol(q){const R=ROM,u=R.u,sp=[...new Set(q.map(z=>z[0]))].map(i=>R.L[i]);if(R.L.some(z=>z.s==='lompat'))return 0;u.style.left='0';let lb=0;for(const z of q){u.textContent=z[1];lb=Math.max(lb,u.offsetWidth)}
+function rbMulaiObrol(q){const R=ROM,sp=[...new Set(q.map(z=>z[0]))].map(i=>R.L[i]);if(R.L.some(z=>z.s==='lompat'))return 0;const lb=Math.max(...q.map(z=>rbLebar(z[1])));
   const mx=(L,k)=>Math.max(...L.map(z=>z[k])),sm=R.L,rp=mx(sm,'dp')+mx(sm,'bl')+4,F=lb+2*mx(sp,'dp')+20,C=rbLihat().map(p=>{const di=R.L.filter(z=>z.p===p&&z.s!=='hilang'&&!sp.includes(z)),muat=n=>F+(n-2)*rp<=p.r-p.l,lain=muat(sp.length+di.length)?di:[];return {p,di,lain,ok:muat(sp.length),k:sp.filter(z=>z.p===p&&z.s!=='hilang').length}}).filter(c=>c.ok).sort((a,b)=>b.k-a.k||Math.random()-.5),c=C[0];if(!c)return -1;
   // Yang tidak ikut bicara menyingkir dulu kalau jalurnya sempit
   for(const z of c.di)if(!c.lain.includes(z)){z.s='hilang';z.w=2}
@@ -2344,6 +2347,16 @@ function rbBaris(){const R=ROM,G=R.dg,p=G.p,ke=(z,x,h)=>{z.th=h;z.tj=x;if(z.p===
     z.j={x0:z.x,y0:z.y,x1:x,y1:p.y,t:0,d:Math.min(1.25,.62+Math.hypot(x-z.x,p.y-z.y)/900)};z.h=x<z.x?-1:1;z.p=p;z.tx=x;z.s='lompat'};
   // Yang paling depan berdiri di titik tetap, temannya mengantre rapat di belakangnya
   for(const [S,x0,h] of [[G.ki,G.x1,1],[G.ka,G.x2,-1]]){let x=x0;for(let i=S.length-1;i>=0;i--){ke(S[i],x,h);if(i)x-=h*(S[i].bl+S[i-1].dp+4)}}}
+// Saat diketuk, teman di kartu yang sama bergeser memberi tempat tanpa saling menerobos. Kalau tetap tidak muat, yang paling jauh pergi dulu
+function rbSapa(o,t){const R=ROM,p=o.p,w=rbLebar(t),mx=k=>Math.max(...R.L.map(z=>z[k])),rp=mx('dp')+mx('bl')+4,F=w+2*mx('dp')+20,di=R.L.filter(z=>z!==o&&z.p===p&&z.s!=='hilang');let bk=null;
+  for(const h of [o.h,-o.h]){const q=z=>z.x*h,l=h>0?p.l:-p.r,r=h>0?p.r:-p.l,B=di.filter(z=>q(z)<q(o)).sort((a,b)=>q(b)-q(a)),D=di.filter(z=>q(z)>=q(o)).sort((a,b)=>q(a)-q(b)),pg=[];let a,b;
+    for(;;){a=l+B.length*rp;b=r-(D.length?F+(D.length-1)*rp:o.dp+8+w-R.w/2);if(a<=b||!(B.length+D.length))break;pg.push((D.length>=B.length?D:B).pop())}
+    if(a>b)continue;const X=new Map(),x=Math.max(a,Math.min(b,q(o)));X.set(o,x);let c=x;
+    B.forEach((z,i)=>{c=Math.max(l+(B.length-1-i)*rp,Math.min(q(z),c-rp));X.set(z,c)});c=x+F-rp;D.forEach((z,i)=>{c=Math.min(r-(D.length-1-i)*rp,Math.max(q(z),c+rp));X.set(z,c)});
+    let n=pg.length*1000+(h===o.h?0:20);for(const [z,v] of X)n+=Math.abs(v-q(z));if(!bk||n<bk.n)bk={n,h,X,pg}}
+  if(!bk)return;for(const z of bk.pg){z.s='hilang';z.w=2}
+  const M=[...bk.X.keys()],xo=bk.X.get(o);for(const [z,v] of bk.X){const x=v*bk.h;z.th=z===o?bk.h:v<xo?bk.h:-bk.h;z.tj=x;if(Math.abs(z.x-x)>1){z.tx=x;z.s='jalan';z.v=Math.max(70,Math.min(190,Math.abs(z.x-x)/.55))}else{z.x=z.tx=x;z.s='diam';z.w=2;z.h=z.th}}
+  R.dg={q:[[R.L.indexOf(o),t]],i:0,c:0,p,M,ki:[o],ka:[],sp:1}}
 function rbTutup(){const R=ROM;R.u.classList.remove('on');if(R.bc&&R.bc.s==='bicara'){R.bc.s='diam';R.bc.w=rbAcak(.8,2)}R.bc=null}
 function rbPutar(now){const R=ROM;if(!R||!R.el.isConnected||document.hidden){rbRaf=0;return}rbRaf=requestAnimationFrame(rbPutar);const dt=Math.min(.05,(now-(R.last||now))/1000);R.last=now;
   if(R.uk&&(R.uk-=dt)<=0){R.uk=0;rbUkur()}if(R.w0>0){R.w0-=dt;return}
@@ -2363,22 +2376,23 @@ function rbPutar(now){const R=ROM;if(!R||!R.el.isConnected||document.hidden){rbR
   // Satu percakapan dalam satu waktu, lalu hening beberapa saat
   if(R.bc){if((R.bt-=dt)<=0){rbTutup();R.jd=.38}return}
   if((R.jd-=dt)>0)return;
+  if(R.ts){const [o,t]=R.ts;if(!o.p||o.s==='hilang'){R.ts=null;R.jd=3;return}if(R.L.some(z=>z.s==='lompat')){R.jd=.05;return}R.ts=null;R.jd=.02;rbSapa(o,t);if(!R.dg)R.jd=6;return}
   if(!R.dg){const q=rbObrol();if(!q){R.jd=20;return}const m=rbMulaiObrol(q);if(m<1){R.sdh.pop();R.jd=m?2:.3;return}}
   const G=R.dg,habis=(a,b)=>{for(const z of G.M)if(z.s==='diam')z.w=rbAcak(.5,2.6);R.dg=null;R.jd=rbAcak(a,b)};if(G.i>=G.q.length){habis(9,17);return}
-  if(!V.includes(G.p)||!R.P.includes(G.p)||++G.c>90){R.sdh.pop();habis(2,4);return}
-  R.jd=.12;const [w,t]=G.q[G.i],o=R.L[w],S=G.ki.includes(o)?G.ki:G.ka;
+  if(!V.includes(G.p)||!R.P.includes(G.p)||++G.c>(G.sp?300:90)){if(!G.sp)R.sdh.pop();habis(2,4);return}
+  R.jd=G.sp?.03:.12;const [w,t]=G.q[G.i],o=R.L[w],S=G.ki.includes(o)?G.ki:G.ka;
   if(S[S.length-1]!==o){S.splice(S.indexOf(o),1);S.push(o);rbBaris();return}
-  if(G.M.some(z=>z.s!=='diam'||Math.abs(z.x-z.tj)>1.5))return;for(const z of G.M)z.h=z.th;if(G.M.some(z=>Math.abs(z.hs-z.th)>.04))return;
-  if(rbUcap(o,t,1.35+t.length*.062+(t===SEKTE?.9:0),o.th)){if(t===SEKTE)LS.set('dasbor:sekte',1);G.i++;G.c=0;o.hv=55;o.hp=.01}}
+  if(G.M.some(z=>z.s!=='diam'||Math.abs(z.x-z.tj)>1.5)||R.L.some(z=>z.s==='lompat'&&!z.j.m||z.s==='hilang'&&z.p===G.p&&z.a>.05))return;for(const z of G.M)z.h=z.th;if(G.M.some(z=>Math.abs(z.hs-z.th)>.04))return;
+  if(rbUcap(o,t,1.35+t.length*.062+(t===SEKTE?.9:0),o.th)){if(t===SEKTE)LS.set('dasbor:sekte',1);G.i++;G.c=0;if(!G.sp){o.hv=55;o.hp=.01}}}
 let rbRO=null;
 function rbMulai(m){ROM=null;if(rbRO){rbRO.disconnect();rbRO=null}if(!m||RM.matches||!IKUT[m.n])return;const v=E('view'),el=document.createElement('div'),z=innerWidth<900?.74:.86;el.className='rbg';el.style.setProperty('--rz',z);el.setAttribute('aria-hidden','true');
-  el.innerHTML=`<span class="ikt ada">${IKUT[m.n].map(q=>`<i style="--w:${q.w};--h:${q.h};--u:${q.f?.64:q.z}"><svg viewBox="0 0 ${q.w} ${q.h}">${q.s}</svg></i>`).join('')}</span><div class="rbu"></div>`;v.append(el);
-  const q=IKUT[m.n];ROM={m,n:m.n,el,u:el.querySelector('.rbu'),P:[],V:[],sdh:[],w:q[0].w*z*.82,t:Math.ceil(50*z*.82),w0:1.1,uk:.9,jd:4.2,L:[...el.querySelectorAll('i')].map((e,i)=>({e,g:e.firstElementChild,f:q[i].f?3:0,x:0,y:0,tx:0,h:1,hs:1,hp:0,hv:0,a:0,k:i*1.7,s:'hilang',w:i*.35,p:null,kl:null}))};for(const o of ROM.L){const c=o.e.getBoundingClientRect(),m=(c.left+c.right)/2;let a=m,b=m;for(const e of o.g.querySelectorAll('path,circle,ellipse,rect,line,polygon')){if(e.closest('.ptk,.lmp,.lo,.hl'))continue;let n=e,t=1;while(n!==o.g){t*=+getComputedStyle(n).opacity;n=n.parentNode}if(t<.6)continue;const q=e.getBoundingClientRect();if(q.width||q.height){a=Math.min(a,q.left);b=Math.max(b,q.right)}}o.dp=b-m+.6;o.bl=m-a+.6;o.e.style.visibility='hidden'}
+  el.innerHTML=`<span class="ikt ada">${IKUT[m.n].map(q=>`<i style="--w:${q.w};--h:${q.h};--u:${q.f?.64:q.z}"><svg viewBox="0 0 ${q.w} ${q.h}">${q.s}</svg></i>`).join('')}</span><div class="rbu"></div><div class="rbu"></div>`;v.append(el);
+  const q=IKUT[m.n];ROM={m,n:m.n,el,u:el.querySelector('.rbu'),uw:el.lastElementChild,P:[],V:[],sdh:[],w:q[0].w*z*.82,t:Math.ceil(50*z*.82),w0:1.1,uk:.9,jd:4.2,L:[...el.querySelectorAll('i')].map((e,i)=>({e,g:e.firstElementChild,f:q[i].f?3:0,x:0,y:0,tx:0,h:1,hs:1,hp:0,hv:0,a:0,k:i*1.7,s:'hilang',w:i*.35,p:null,kl:null}))};for(const o of ROM.L){const c=o.e.getBoundingClientRect(),m=(c.left+c.right)/2;let a=m,b=m;for(const e of o.g.querySelectorAll('path,circle,ellipse,rect,line,polygon')){if(e.closest('.ptk,.lmp,.lo,.hl'))continue;let n=e,t=1;while(n!==o.g){t*=+getComputedStyle(n).opacity;n=n.parentNode}if(t<.6)continue;const q=e.getBoundingClientRect();if(q.width||q.height){a=Math.min(a,q.left);b=Math.max(b,q.right)}}o.dp=b-m+.6;o.bl=m-a+.6;o.e.style.visibility='hidden'}
   if('ResizeObserver' in window){rbRO=new ResizeObserver(()=>{if(ROM)ROM.uk=.18});rbRO.observe(v)}
   if(!rbRaf)rbRaf=requestAnimationFrame(rbPutar)}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ROM&&!rbRaf){ROM.last=0;rbRaf=requestAnimationFrame(rbPutar)}});
 // Diketuk: dia melonjak dan menyahut
-document.addEventListener('click',e=>{const i=e.target.closest&&e.target.closest('.rbg i');if(!i||!ROM)return;const o=ROM.L.find(z=>z.e===i),S=(OBROL[ROM.n]||{}).sapa||['Meong.'];if(!o||o.s==='lompat'||o.s==='hilang')return;if(ROM.bc)rbTutup();ROM.dg=null;ROM.jd=rbAcak(6,10);o.s='diam';o.w=2;o.hv=105;o.hp=.01;ROM.sp=((ROM.sp??-1)+1)%S.length;rbUcap(o,S[ROM.sp],2.1)});
+document.addEventListener('click',e=>{const i=e.target.closest&&e.target.closest('.rbg i');if(!i||!ROM)return;const o=ROM.L.find(z=>z.e===i),S=(OBROL[ROM.n]||{}).sapa||['Meong.'];if(!o||o.s==='lompat'||o.s==='hilang')return;ROM.jd=ROM.bc?.2:0;if(ROM.bc)rbTutup();ROM.dg=null;o.s='diam';o.w=2;o.hv=105;o.hp=.01;ROM.sp=((ROM.sp??-1)+1)%S.length;ROM.ts=[o,S[ROM.sp]]});
 
 function rvSec(m){const {on,old}=rvSplit(m.n);if(!on.length&&!old.length)return '';let first=null,n=0,k=0;
   const dup=t=>on.filter(q=>q.t===t).length>1,grp=g=>{const LK=lkList(m,g.no||0,g.items.map(i=>i.x));return `<div class="rg2"><h3>${esc(g.t)}${dup(g.t)?`<span class="tg">${esc(tglPanjang(g.tgl))}</span>`:''}</h3><ol>${g.items.map((it,ii)=>{const d=isDone(it.k);n++;if(d)k++;const nx=!d&&first===null;if(nx)first=it.k;

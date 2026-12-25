@@ -2317,7 +2317,7 @@ function rbPilih(o){const R=ROM,V=rbLihat(),y0=o.y,lain=V.filter(p=>p!==o.p&&Mat
 function rbObrol(){const R=ROM,A=OBROL[R.n];if(!A)return null;const sk=!R.sdh.length&&LS.get('dasbor:sekte',0)!==1&&A.acak.find(q=>q.some(z=>z[1]===SEKTE));if(sk){R.sdh.push(sk);return sk}const k=keadaan(R.m),d=k.d||{},b=[...(A[k.s]||[]).map(q=>[q,2]),...A.acak.map(q=>[q,1])].filter(([q])=>!R.sdh.includes(q));if(!b.length){R.sdh=R.sdh.slice(-2);return rbObrol()}
   const mulai=b.filter(z=>z[1]===2),q=(mulai.length&&(!R.sdh.length||Math.random()<.4)?mulai:b);const p=q[Math.random()*q.length|0][0];R.sdh.push(p);return p.map(([i,t])=>[i,t.replace('{n}',d.n??'').replace('{t}',d.t??'')])}
 // Balon di samping kepala, di jalur kosong yang sama dengan pengikutnya. Kalau tidak muat, dia bergeser dulu atau kalimatnya ditunda
-function rbUcap(o,teks,lama){const R=ROM,u=R.u;u.classList.remove('on');u.textContent=teks;const w=u.offsetWidth,p=o.p,g=R.w/2+7;if(!p)return false;const L=R.L.filter(z=>z!==o&&z.p===p&&z.s!=='hilang');
+function rbUcap(o,teks,lama){const R=ROM,u=R.u;u.classList.remove('on');u.textContent=teks;u.style.left='0';const w=u.offsetWidth,p=o.p,g=R.w/2+7;if(!p)return false;const L=R.L.filter(z=>z!==o&&z.p===p&&z.s!=='hilang');
   // Teman yang berdiri rapat dianggap satu barisan, jadi balonnya muncul di ujung barisan
   const ujung=k=>{let e=o.x,a=1;while(a){a=0;for(const z of L){const d=k?e-z.x:z.x-e;if(d>1&&d<=R.w+8){e=z.x;a=1}}}return e},kiri=k=>{const e=ujung(k),l=k?e-g-w:e+g;return l>=p.l-R.w/2&&l+w<=p.r+R.w/2&&!L.some(z=>z.x>l-R.w/2-4&&z.x<l+w+R.w/2+4)?l:null};
   const k=(o.h<0?[1,0]:[0,1]).find(z=>kiri(z)!=null);if(k==null)return false;const l=kiri(k);o.h=k?-1:1;for(const z of L)if(z.s==='diam'&&Math.abs(z.x-o.x)<R.w*3+12)z.h=(k?z.x>o.x:z.x<o.x)?o.h:-o.h;
@@ -2325,7 +2325,7 @@ function rbUcap(o,teks,lama){const R=ROM,u=R.u;u.classList.remove('on');u.textCo
 // Di jalur sempit, misalnya di HP, mereka berkumpul dulu di satu sisi supaya balonnya kebagian tempat
 function rbKumpul(o){const R=ROM,p=o.p,L=R.L.filter(z=>z.p===p&&(z.s==='diam'||z.s==='jalan')).sort((a,b)=>a.x-b.x);if(L.length<2)return false;const j=R.w+3,kn=L.reduce((q,z)=>q+z.x,0)/L.length>(p.l+p.r)/2;
   L.forEach((z,i)=>{z.tx=kn?p.r-(L.length-1-i)*j:p.l+i*j;if(Math.abs(z.tx-z.x)>1){z.s='jalan';z.v=70}});return true}
-function rbGeser(o,teks){const R=ROM,u=R.u;u.textContent=teks;const w=u.offsetWidth+R.w/2+10,p=o.p;if(!p||p.r-p.l<w)return false;const x=o.x+w<=p.r+R.w/2?o.x:p.r+R.w/2-w;const ok=[x,Math.max(p.l,p.l-R.w/2+w)].find(z=>z>=p.l&&z<=p.r&&rbKosong(p,z,o,R.w+10));if(ok==null||Math.abs(ok-o.x)<3)return false;o.tx=ok;o.s='jalan';o.v=62;return true}
+function rbGeser(o,teks){const R=ROM,u=R.u;u.textContent=teks;u.style.left='0';const w=u.offsetWidth+R.w/2+10,p=o.p;if(!p||p.r-p.l<w)return false;const x=o.x+w<=p.r+R.w/2?o.x:p.r+R.w/2-w;const ok=[x,Math.max(p.l,p.l-R.w/2+w)].find(z=>z>=p.l&&z<=p.r&&rbKosong(p,z,o,R.w+10));if(ok==null||Math.abs(ok-o.x)<3)return false;o.tx=ok;o.s='jalan';o.v=62;return true}
 function rbTutup(){const R=ROM;R.u.classList.remove('on');if(R.bc&&R.bc.s==='bicara'){R.bc.s='diam';R.bc.w=rbAcak(.8,2)}R.bc=null}
 function rbPutar(now){const R=ROM;if(!R||!R.el.isConnected||document.hidden){rbRaf=0;return}rbRaf=requestAnimationFrame(rbPutar);const dt=Math.min(.05,(now-(R.last||now))/1000);R.last=now;
   if(R.uk&&(R.uk-=dt)<=0){R.uk=0;rbUkur()}if(R.w0>0){R.w0-=dt;return}

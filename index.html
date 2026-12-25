@@ -1234,6 +1234,16 @@ html:not([data-tema=terang]) .rbu{background:#f1f1f3;color:#1b1b1f}
 @media(max-width:899px){.rbu::before{bottom:9px}}
 @media(max-width:899px){.rbu{height:26px;line-height:26px;font-size:12px;padding:.5px 9px 0}}
 @media print{.rbg{display:none}}
+/* Pak Nizar: kotak-kotak di wajahnya berganti dua pola. Stempel hanya tampak saat dipakai */
+.rbg .ikt .mz{animation:rbM 1.100s steps(1) infinite}.rbg .ikt .mz.b{animation-delay:-.55s}
+@keyframes rbM{0%{opacity:1}50%,100%{opacity:0}}
+.rbg .ikt .stm{display:none;transform-origin:21.800px 30.800px}
+.rbg .ikt .cp .stm{display:inline;animation:rbS 1.500s both}.rbg .ikt .cp .mpp{display:none}
+@keyframes rbS{0%{transform:rotate(-58deg);animation-timing-function:ease-out}38%{transform:rotate(-74deg);animation-timing-function:cubic-bezier(.6,0,1,.7)}50%,72%{transform:none;animation-timing-function:ease-in-out}100%{transform:rotate(-58deg)}}
+.rbc{position:absolute;left:0;top:0;box-sizing:border-box;height:28px;padding:0 10px;border:2px solid #3f8a1c;border-radius:7px;background:#f3faee;color:#2f7411;font-size:12.500px;font-weight:700;line-height:24.500px;white-space:nowrap;letter-spacing:.01em;opacity:0;transform:rotate(-3deg) scale(1.350);transition:opacity .22s ease}
+.rbc.on{opacity:1;transform:rotate(-3deg);transition:opacity .08s linear,transform .16s cubic-bezier(.2,.9,.3,1.200)}
+html:not([data-tema=terang]) .rbc{border-color:#8fd35a;background:#17240f;color:#a6e276}
+@media(max-width:899px){.rbc{height:26px;line-height:22px;font-size:12px;padding:0 9px}}
 /* Di atas kartu, kelopak dan nada melayang lebih rendah dan kilat kamera lebih kecil supaya tidak menyentuh tulisan */
 .rbg .ikt .not{animation-name:rbN}
 .rbg .ikt .klt{animation-name:rbF}.rbg .ikt .klt circle{display:none}
@@ -1921,10 +1931,17 @@ const IKUT=(()=>{const O=V('o'),P=V('p'),K=V('k'),ST=(d,f,w=1.4)=>`<path d="${d}
   para=[
     peri(P,R2,'#fff',ST('M12 13C7 13.500 4.500 19 6.500 24.500 10 24 13.500 21 14 17z',R1),poni(R1)+bunga(15,8.500,ug),`${tongkat}${tb('M22.500 30.500 26.500 33.500 31 33.500',2.400,P)}`),
     peri(V('g2'),'#fff',R3,'',ST('M10.800 18C9 9.500 15 4.500 23 4.700 31 4.700 36 9.500 35 17 32.500 15.500 30.500 13.500 29.500 11.500 25 14 18 14.500 14.500 14 14.300 17.500 13 20.500 10.800 18z',R4)+bunga(28.500,6.500,ug),tb('M22.500 30.500 28.500 31 34 27.500',2.400,V('g2'))),
-    peri(P,R3,'#fff',CI(12.500,7,3.600,R2)+CI(32.500,5.300,3.300,R2),poni(R2)+bunga(21.500,6.500,ug),tb('M22.500 30.500 27.500 34 32.500 31',2.400,P))];
+    peri(P,R3,'#fff',CI(12.500,7,3.600,R2)+CI(32.500,5.300,3.300,R2),poni(R2)+bunga(21.500,6.500,ug),tb('M22.500 30.500 27.500 34 32.500 31',2.400,P))],
+  // Pak Nizar: wajahnya disamarkan dengan kotak-kotak yang berganti seperti narasumber di berita. Map dan pulpennya diganti stempel saat menyetujui tahap
+  mozaik=(W,k)=>`<g class="ptk mz ${k}">${W.map((b,j)=>b.map((c,i)=>c?`<path d="M${(14.600+i*3.900).toFixed(1)} ${(11.400+j*3.700).toFixed(1)}h4v3.800h-4z" fill="${c}"/>`:'').join('')).join('')}</g>`,
+  nizar=meong({f:'#ead5c0',t:'#ead5c0',kk:R1,sp:K,bj:ST('M17.600 26.500C16 31 15.900 36 16.300 40.300h11.200C27.900 36 27.700 31 26.200 26.500z','#3f6f9f'),
+    rd:ST('M11 16C9.300 8.500 14.500 4.300 22 4.500 29.500 4.200 35.300 8.200 34.500 14.500 32.800 12.300 31.500 11.300 30.300 9.500 25.500 12 18.500 12 14 11.500 13.300 13.200 12.300 14.600 11 16z',R1)
+      +mozaik([['#e9d3bd','#d9bda2','#f0dfcd','#cfae91','#e3c9b0'],['#cba98b','#5b4a42','#e6cfb8','#6a574d','#d6b89c'],['#e8d1ba','#c9a588','#f1e1d0','#b98f78','#e2c7ad'],[0,'#dcc0a5','#a87f6c','#e7d0b9',0]],'a')
+      +mozaik([['#d6b89c','#ecd8c4','#cba98b','#e6cfb8','#d9bda2'],['#e6cfb8','#7a655a','#cfae91','#54443d','#ecd8c4'],['#c9a588','#efdecb','#b98f78','#e3c9b0','#cba98b'],[0,'#c39d82','#e8d1ba','#b38a75',0]],'b'),
+    dp:`<g class="mpp">${GS('M33.300 33 37.300 21.800',3.300)}${GS('M33.300 33 37.300 21.800',1.500,'#e5493a')}${ST('M26.500 30.500q0-1 1-1h3.300l1.200 1.500h6q1 0 1 1v7.300q0 1-1 1h-10.500q-1 0-1-1z',em,1.200)}${GS('M28.800 34.800h8M28.800 37.300h5.500',.9,'#a9741a')}${tb('M21.800 30.800 24.500 36.300 30 36.300',2.800,'#3f6f9f')}${CI(30.700,36.300,1.800,'#ead5c0',1.100)}</g><g class="stm">${ST('M33.600 36.500h4.800l1 6h-6.800z','#c47a45',1.200)}${CI(36,34.300,3,'#c47a45',1.200)}${ST('M29.500 42.300h13q1 0 1 1v2.900h-15v-2.900q0-1 1-1z','#8d5a34',1.200)}${ST('M28.900 46.200h14.200v2.200h-14.200z','#7cc142',1.100)}${tb('M21.800 30.800 28 34.800 33 34.500',2.800,'#3f6f9f')}${CI(33.500,34.500,1.900,'#ead5c0',1.100)}</g>`});
   // d jarak dari kucingnya, f tinggi terbang, z ukuran
   const o=(s,d,x)=>({w:40,h:50,f:0,z:.82,d,...x,s:`<g class="ayn">${tepi(s)}</g>`}),baris=(A,j=28)=>A.map((s,i)=>o(s,47+j*i));
-  return {Shalza:baris(dayang,35),Ayu:baris(band,37),Nanda:baris(papa,31),Erlinda:baris(jubah,37),Zakiyah:para.map((s,i)=>o(s,[48,77,105][i],{f:[40,30,45][i],z:[.7,.64,.6][i]}))}})();
+  return {Shalza:baris(dayang,35),Ayu:baris(band,37),Nanda:baris(papa,31),Erlinda:baris(jubah,37),Zakiyah:para.map((s,i)=>o(s,[48,77,105][i],{f:[40,30,45][i],z:[.7,.64,.6][i]})),nizar:o(nizar,0,{z:.98})}})();
 const TOGA=`<g class="tg0"><path d="M21.800 11.500C20.800 3 24.500 0 33 0s12.300 3 11.300 11.500C37.500 8.300 28.500 8.300 21.800 11.500z" fill="${V('k')}" stroke="${V('o')}" stroke-width="1.600" stroke-linejoin="round"/><path d="M23.900 8.600C28.300 7.100 33.500 6.700 38.300 7.300" fill="none" stroke="${V('g3')}" stroke-width="1.100" stroke-linecap="round"/><g transform="rotate(-5 33 0)"><path d="m33-6.200 14.300 5.400L33 4.600 18.700-.8z" fill="${V('k')}" stroke="${V('o')}" stroke-width="1.600" stroke-linejoin="round"/><path d="m22.800-.9L33-4.700 43.200-.9" fill="none" stroke="${V('g3')}" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="rotate(-5 33 0)"><g class="rmt"><path d="M33-.8Q35.200-.8 37.600 0" fill="none" stroke="${V('o')}" stroke-width="2.9" stroke-linecap="round"/></g></g><g transform="translate(-5 1.200)"><g class="rmb"><path d="M42.500-1.630C45.200-1 46.600.6 46.600 3.400V7.500" fill="none" stroke="${V('o')}" stroke-width="2.900" stroke-linecap="round"/><path d="M42.500-1.630C45.200-1 46.600.6 46.600 3.400V7.500" fill="none" stroke="${V('ak')}" stroke-width="1.400" stroke-linecap="round"/><g transform="translate(.4 .4)"><path d="M44.800 7.300h2.800l1 6.200c-1.400.7-3.400.7-4.800 0z" fill="${V('ak')}" stroke="${V('o')}" stroke-width="1.100" stroke-linejoin="round"/><path d="M45.500 10v3M47 10v3" stroke="${V('o')}" stroke-width=".6" stroke-opacity=".55"/></g></g></g><g transform="rotate(-5 33 0)"><g class="rmt"><path d="M33-.8Q35.200-.8 37.600 0" fill="none" stroke="${V('ak')}" stroke-width="1.4" stroke-linecap="round"/></g></g></g>`;
 // Foto profil: potret dada karakter dalam lingkaran berwarna khasnya. Saat sudah sampai sidang, fotonya memakai toga
 const LATAR={Shalza:'#fbd3e0',Nanda:'#f8cdc6',Ayu:'#cadef5',Erlinda:'#f9dda6',Zakiyah:'#e0d1f6'},BINGKAI={Shalza:'0 -14.500 66 66',Nanda:'-3 -16.500 72 72',Ayu:'0 -13.500 66 66',Erlinda:'-3.500 -14 67 67',Zakiyah:'0 -13 66 66'};
@@ -2299,6 +2316,14 @@ const OBROL={
     siap:[[[0,'Cling! Beres.'],[2,'Itu sihir apa kerja keras?'],[0,'Rahasia peri.']]],ngantuk:[[[1,'Kena mantra tidur sendiri.'],[2,'Siapa yang bacakan?'],[1,'Aku. Maaf.']]],
     acak:[[[0,'Sayapku gatal.'],[2,'Kena serbuk sendiri itu.']],[[1,'Itu lebah atau peri?'],[2,'Itu aku!']],[[0,'Aku sulap jadi kelinci, ya?'],[1,'Skripsinya?'],[0,'Bukan. Kamu.']],[[2,'Foto ini labelnya apa?'],[0,'Kucing.'],[2,'Itu foto kita.']],[[1,'Capek terbang.'],[0,'Jalan saja.'],[1,'Lupa caranya.']]],
     sapa:['Cling!','Awas, sayapku!','Satu permintaan saja, ya.']}};
+// Pak Nizar sesekali lewat. Nomor 3 adalah beliau, nomor lain pengikut yang menyapa. Satu naskah hanya memakai satu pengikut
+const NZR={sapa:['Saya tidak di sini.','Saya cuma lewat.','Identitas saya disamarkan.','Itu bukan saya.'],
+  revisi:[[3,'Revisinya sudah?'],['x','Sinyalnya putus, Pak.']],
+  Shalza:{x:0,q:[[[0,'Taburkan bunganya!'],[3,'Saya cuma lewat.'],[0,'Taburkan pelan-pelan.']],[[1,'Bapak mau kue?'],[3,'Itu buat sidang.'],[1,'Oh iya.']],[[2,'Itu raja, ya?'],[3,'Bukan.'],[2,'Tapi auranya raja.']]],acc:[1,'Kuenya boleh dipotong?']},
+  Nanda:{x:2,q:[[[0,'Yah, fotonya burem.'],[3,'Memang begitu.']],[[2,'Siapa sosok misterius ini?'],[3,'Bukan siapa-siapa.'],[2,'Oke, Pak Nizar.']],[[1,'Pak, wawancara sebentar!'],[3,'Tanpa komentar.'],[1,'Itu kalimatku.']]],acc:[2,'Ini berita utama!']},
+  Ayu:{x:0,q:[[[1,'Tooot!'],[3,'Nadanya salah.'],[1,'Itu lagu kedatangan, Pak.']],[[0,'Minta lagu apa, Pak?'],[3,'Yang judulnya Bab Tiga.'],[0,'Belum hafal.']],[[2,'Bapak suka solonya?'],[3,'Saya suka datanya.']]],acc:[1,'Tooot! Kali ini benar.']},
+  Erlinda:{x:0,q:[[[1,'k#4p::6n.0d/c.c4'],[3,'Belum. Revisi dulu.'],[1,'Lho, beliau paham.']],[[0,'Bubar, ada pembimbing!'],[3,'Ini rapat apa?'],[0,'Arisan, Pak.']],[[2,'Dia juga menyamar.'],[3,'Saya tidak menyamar.'],[2,'Wajahnya kotak-kotak.']]],acc:[0,'Ritualnya berhasil.']},
+  Zakiyah:{x:1,q:[[[0,'Hilanglah!'],[3,'Saya masih di sini.'],[0,'Mantranya tidak mempan.']],[[1,'Disulap jadi ACC, boleh?'],[3,'Tidak boleh.'],[1,'Dikit saja.']],[[2,'Wajah Bapak kena mantra?'],[3,'Kena sensor.']]],acc:[0,'Itu bukan sihirku.']}};
 let ROM=null,rbRaf=0;
 // Bahasa sekte. Dibaca dari belakang, artinya acc dong pak
 const SEKTE='k#4p::6n.0d/c.c4';
@@ -2309,10 +2334,11 @@ function rbUkur(){const R=ROM,v=E('view');if(!R||!R.el.isConnected)return;const 
   while(W.nextNode()){const n=W.currentNode;if(!n.data.trim()||R.el.contains(n)||rbLipat(n.parentElement))continue;r.selectNodeContents(n);for(const c of r.getClientRects())if(c.width>1)H.push(c)}
   for(const e of v.querySelectorAll('a,button,input,svg,.fp,.sw,.ic,.trk')){if(R.el.contains(e)||e.matches('.pn a')||rbLipat(e))continue;const c=e.getBoundingClientRect();if(c.width>1)H.push(c)}
   const lama=R.P,bx=R.bc?R.bc.x:0,by=R.bc?R.bc.y:0;R.P=[];const sudah=new Set();
-  for(const e of v.querySelectorAll('.hero,.nts .nt,.card,.pn a')){if(sudah.has(e))continue;sudah.add(e);const c=e.getBoundingClientRect();if(c.width<160||c.height<30)continue;const sd=Math.max(8,(parseFloat(getComputedStyle(e).borderTopLeftRadius)||0)*.6),l=c.left+R.w/2+sd,k=c.right-R.w/2-sd;let S=[[l,k]];
-    for(const h of H){if(h.bottom<=c.top-R.t||h.top>=c.top+1)continue;const x0=h.left-R.w/2-8,x1=h.right+R.w/2+8;S=S.flatMap(([p,q])=>x1<=p||x0>=q?[[p,q]]:[[p,x0],[x1,q]].filter(z=>z[1]-z[0]>=210))}
-    for(const [p,q] of S)R.P.push({e,y:c.top-a.top,l:p-a.left,r:q-a.left})}
+  for(const e of v.querySelectorAll('.hero,.nts .nt,.card,.pn a')){if(sudah.has(e))continue;sudah.add(e);const c=e.getBoundingClientRect();if(c.width<160||c.height<30)continue;const sd=Math.max(8,(parseFloat(getComputedStyle(e).borderTopLeftRadius)||0)*.6),l=c.left+R.w/2+sd,k=c.right-R.w/2-sd;const S=[[l,k]];
+    const jl=(t,mn)=>{let Z=S;for(const h of H){if(h.bottom<=c.top-t||h.top>=c.top+1)continue;const x0=h.left-R.w/2-8,x1=h.right+R.w/2+8;Z=Z.flatMap(([p,q])=>x1<=p||x0>=q?[[p,q]]:[[p,x0],[x1,q]].filter(z=>z[1]-z[0]>=mn))}return Z.map(([p,q])=>[p-a.left,q-a.left])},tg=jl(R.t2,90);
+    for(const [p,q] of jl(R.t,210))R.P.push({e,y:c.top-a.top,l:p,r:q,tg})}
   for(const o of R.L){if(!o.p)continue;const q=R.P.filter(z=>z.e===o.p.e);const b=q.find(z=>o.x>=z.l-1&&o.x<=z.r+1)||q[0];if(b){o.p=b;if(o.s!=='lompat'){o.y=b.y;o.x=Math.max(b.l,Math.min(b.r,o.x));o.tx=Math.max(b.l,Math.min(b.r,o.tx??o.x))}else o.s=o.s}else{o.p=null;o.s='hilang';o.a=0;o.w=.4+Math.random()}}
+  if(R.pn&&!R.P.includes(R.pn.p)){const b=R.P.find(z=>z.e===R.pn.p.e&&Math.abs(z.y-R.pn.p.y)<1&&Math.abs(z.l-R.pn.p.l)<1&&Math.abs(z.r-R.pn.p.r)<1);if(b){R.pn.p=R.dg.p=b;R.V=rbLihat()}else rbNizarUsai()}
   if(R.bc&&(!R.bc.p||Math.hypot(R.bc.x-bx,R.bc.y-by)>1)){rbTutup();R.dg=null;R.jd=2}
   if(!lama.length)R.w0=0}
 const rbAcak=(a,b)=>a+Math.random()*(b-a);
@@ -2321,7 +2347,7 @@ function rbLihat(){const R=ROM,y=R.el.getBoundingClientRect().top;return R.P.fil
 const rbKosong=(p,x,o,j)=>!ROM.L.some(z=>z!==o&&z.p===p&&z.s!=='hilang'&&(Math.abs(z.x-x)<j||z.s!=='diam'&&Math.abs((z.tx??z.x)-x)<j));
 function rbTempat(p,o,dekat){for(let i=0;i<12;i++){const x=dekat!=null?Math.max(p.l,Math.min(p.r,dekat+rbAcak(-120,120))):rbAcak(p.l,p.r);if(rbKosong(p,x,o,ROM.w+14))return x}return null}
 function rbPilih(o){const R=ROM,V=rbLihat(),y0=o.y,lain=V.filter(p=>p!==o.p&&!(R.dg&&R.dg.p===p)&&Math.abs(p.y-y0)<460);
-  if(lain.length&&!R.dg&&!R.ts&&Math.random()<.34){const p=lain[Math.random()*lain.length|0],x=rbTempat(p,o,o.x);if(x!=null&&Math.abs(x-o.x)<420){o.s='lompat';o.j={x0:o.x,y0:o.y,x1:x,y1:p.y,t:0,d:Math.min(1.25,.62+Math.hypot(x-o.x,p.y-o.y)/900)};o.p=p;o.tx=x;o.h=x<o.x?-1:1;return}}
+  if(lain.length&&!R.dg&&!R.ts&&R.nw>0&&Math.random()<.34){const p=lain[Math.random()*lain.length|0],x=rbTempat(p,o,o.x);if(x!=null&&Math.abs(x-o.x)<420){o.s='lompat';o.j={x0:o.x,y0:o.y,x1:x,y1:p.y,t:0,d:Math.min(1.25,.62+Math.hypot(x-o.x,p.y-o.y)/900)};o.p=p;o.tx=x;o.h=x<o.x?-1:1;return}}
   const n=rbTempat(o.p,o,Math.random()<.6?o.x:null);if(n==null||Math.abs(n-o.x)<14){o.s='diam';o.w=rbAcak(1,2.6);return}
   // Jangan menerobos teman yang sedang berdiri di jalurnya
   if(R.L.some(z=>z!==o&&z.p===o.p&&z.s!=='hilang'&&(z.x-o.x)*(z.x-n)<0&&!o.f)){o.s='diam';o.w=rbAcak(.8,2);return}
@@ -2359,11 +2385,37 @@ function rbSapa(o,t){const R=ROM,p=o.p,w=rbLebar(t),mx=k=>Math.max(...R.L.map(z=
   if(!bk)return;for(const z of bk.pg){z.s='hilang';z.w=2}
   const M=[...bk.X.keys()],xo=bk.X.get(o);for(const [z,v] of bk.X){const x=v*bk.h;z.th=z===o?bk.h:v<xo?bk.h:-bk.h;z.tj=x;if(Math.abs(z.x-x)>1){z.tx=x;z.s='jalan';z.v=Math.max(70,Math.min(190,Math.abs(z.x-x)/.55))}else{z.x=z.tx=x;z.s='diam';z.w=2;z.h=z.th}}
   R.dg={q:[[R.L.indexOf(o),t]],i:0,c:0,p,M,ki:[o],ka:[],sp:1}}
+// Tahap yang baru disetujui dan belum pernah dirayakan di perangkat ini
+const rbBaru=m=>{const k=okNo(m),L=(LS.get('dasbor:cap',null)||{})[m.h]||[];return k.filter(x=>!L.includes(x)).pop()};
+function rbNizarMulai(){const R=ROM,D=NZR[R.n],N=R.N;if(!D||R.L.some(z=>z.s==='lompat'))return false;const no=R.paksa==='acc'?okNo(R.m).pop()??3:R.paksa?null:rbBaru(R.m);let q;
+  if(no!=null)q=[['cap',`ACC Tahap ${no}`],D.acc];else{const A=[...D.q.map((z,i)=>[i,z])];if(keadaan(R.m).s==='revisi')A.push([9,NZR.revisi.map(([a,t])=>[a==='x'?D.x:a,t])]);const B=A.filter(z=>z[0]!==R.nl),c=R.nl==null?A[0]:B[Math.random()*B.length|0];R.nl=c[0];q=c[1]}
+  const kp=q.find(z=>z[0]!==3&&z[0]!=='cap')[0],S=R.L[kp],mx=k=>Math.max(...R.L.map(z=>z[k])),rp=mx('dp')+mx('bl')+4,F=Math.max(...q.map(z=>rbLebar(z[1])))+mx('dp')+(no!=null?R.sl:N.dp)+24,ms=mx('dp')+N.bl+8,at=R.el.getBoundingClientRect().top;let bk=null;
+  for(const p of rbLihat()){if(p.y+at<76+R.t2)continue;for(const [l,r] of p.tg)for(const d of [1,-1]){const L=R.L.filter(z=>z!==S&&z.s!=='hilang'),ada=[S,...L].filter(z=>z.p===p&&z.s!=='hilang'),xm=ada.length?ada.reduce((h,z)=>h+z.x,0)/ada.length:(p.l+p.r)/2;
+      for(let n=L.length;n>=0;n--){const a=d>0?Math.max(p.l+n*rp,l-ms):Math.max(p.l,l)+F,b=d>0?Math.min(p.r,r)-F:Math.min(p.r-n*rp,r+ms);if(a>b)continue;const f=Math.max(a,Math.min(b,xm)),sisa=(d>0?Math.min(p.r,r)-f:f-Math.max(p.l,l))-F,nl=n*400+ada.length*60+Math.min(sisa,160)+Math.random()*90;if(!bk||nl>bk.nl)bk={nl,p,d,f,n,xe:d>0?Math.min(p.r,r):Math.max(p.l,l),L};break}}}
+  if(!bk)return false;R.V=rbLihat();const {p,d,f,n}=bk,T=bk.L.sort((a,b)=>(b.p===p)-(a.p===p)).slice(0,n).sort((a,b)=>d*(a.x-b.x));for(const z of R.L)if(z!==S&&!T.includes(z)&&z.p===p&&z.s!=='hilang'){z.s='hilang';z.w=2}
+  const M=[...T,S];R.dg={q:[],i:0,c:0,p,M,ki:d>0?M:[],ka:d>0?[]:M,x1:f,x2:f};rbBaris();R.pn={t:'baris',p,d,q:q.slice(),S,M,ms,f,i:0,w:0,xe:bk.xe,xt:f+d*Math.min(Math.abs(bk.xe-f),F+(no!=null?0:rbAcak(0,70))),lm:0};R.paksa=null;return true}
+function rbNizarUsai(){const R=ROM,N=R.N;R.L=R.L.filter(z=>z!==N);N.a=0;N.s='hilang';N.cp=0;N.e.style.visibility='hidden';R.uc.classList.remove('on');for(const z of R.pn.M)if(z.s==='diam')z.w=rbAcak(.6,2.600);if(R.bc)rbTutup();R.pn=null;R.dg=null;R.nw=rbAcak(80,150);R.jd=rbAcak(6,11)}
+// Beliau turun di depan barisan, berjalan menjauh, berhenti saat disapa, menoleh, lalu melanjutkan jalannya
+function rbNizar(dt){const R=ROM,G=R.pn,N=R.N,d=G.d,hdp=(z,h)=>{z.h=h;return Math.abs(z.hs-h)<.04},lonjak=v=>{for(const z of G.M)if(z.hp<=0&&!z.hv){z.hv=v;z.hp=.01}};
+  if(!R.dg||!R.V.includes(G.p)||!R.P.includes(G.p)||(G.lm+=dt)>40)return rbNizarUsai();if((G.w-=dt)>0)return;
+  if(G.t==='baris'){if(R.L.some(z=>G.M.includes(z)?z.s!=='diam'||Math.abs(z.x-z.tj)>1.500:z.s==='lompat'&&!z.j.m||z.p===G.p&&z.a>.05))return;let ok=true;for(const z of G.M)ok=hdp(z,d)&&ok;if(!ok)return;
+    const x=G.f+d*G.ms;Object.assign(N,{p:G.p,x,tx:x,y:G.p.y-5,a:0,h:d,hs:d,hp:0,hv:0,s:'lompat',w:9,j:{x0:x,y0:G.p.y-5,x1:x,y1:G.p.y,t:0,d:.36,m:1}});R.L.push(N);G.t='masuk';return}
+  if(G.t==='masuk'){if(N.s!=='diam')return;N.tx=G.xt;N.v=36;N.s='jalan';G.t='jalan';return}
+  if(G.t==='jalan'){if(N.s!=='diam')return;N.w=99;G.t='ucap';G.w=.3;return}
+  if(G.t==='ucap'){N.w=99;const y=G.q[G.i];if(!y){G.t='pulang';G.w=.35;return}const [k,t]=y;
+    if(k==='cap'){if(!hdp(N,-d))return;N.cp=1;G.t='cap';G.w=.75;return}
+    if(k===3){if(!hdp(N,-d))return;if(G.i)lonjak(45)}else if(G.i===0){N.h=d;for(const z of G.M)if(!hdp(z,d))return}
+    G.i++;G.w=.28;rbUcap(k===3?N:G.S,t,1.450+t.length*.062,k===3?-d:d);return}
+  if(G.t==='cap'){const c=R.uc;c.textContent=G.q[G.i][1];const w=c.offsetWidth,x=N.x-d*R.sl;c.style.left=(d>0?x-w:x).toFixed(1)+'px';c.style.transformOrigin=d>0?'0 50%':'100% 50%';c.style.top=(G.p.y-5-c.offsetHeight).toFixed(1)+'px';void c.offsetWidth;c.classList.add('on');lonjak(85);const L=LS.get('dasbor:cap',null)||{};L[R.m.h]=okNo(R.m);LS.set('dasbor:cap',L);G.i++;G.t='cap2';G.w=.75;return}
+  if(G.t==='cap2'){N.cp=0;G.t='cap3';G.w=2.200;return}
+  if(G.t==='cap3'){R.uc.classList.remove('on');G.t='ucap';G.w=.35;return}
+  if(G.t==='pulang'){if(N.s==='diam'&&Math.abs(N.x-G.xe)>24){N.tx=G.xe;N.v=42;N.s='jalan';N.w=99;G.t='keluar';return}if(!hdp(N,d))return;G.t='keluar';return}
+  if(G.t==='keluar'){if(N.s==='jalan')return;if(N.s!=='hilang'){N.s='hilang';N.w=1e9;return}if(N.a<=0)rbNizarUsai()}}
 function rbTutup(){const R=ROM;R.u.classList.remove('on');if(R.bc&&R.bc.s==='bicara'){R.bc.s='diam';R.bc.w=rbAcak(.8,2)}R.bc=null}
 function rbPutar(now){const R=ROM;if(!R||!R.el.isConnected||document.hidden){rbRaf=0;return}rbRaf=requestAnimationFrame(rbPutar);const dt=Math.min(.05,(now-(R.last||now))/1000);R.last=now;
   if(R.uk&&(R.uk-=dt)<=0){R.uk=0;rbUkur()}if(R.w0>0){R.w0-=dt;return}
   if((R.ck=(R.ck||0)-dt)<=0){R.ck=.25;R.V=rbLihat();if(R.P.some(p=>!p.e.isConnected))rbUkur()}
-  const V=R.V||[];
+  R.nw-=dt;const V=R.V||[];
   for(const o of R.L){o.k+=dt;const tampak=o.p&&V.includes(o.p);
     if(o.s==='hilang'){o.a=Math.max(0,o.a-dt*5);o.w-=dt;if(o.w<=0&&o.a<=0){o.w=.5;const Vb=V.filter(p=>!(R.dg&&R.dg.p===p)),c=Vb.length?Vb[Math.random()*Vb.length|0]:null,x=c?rbTempat(c,o):null;if(x!=null){o.p=c;o.x=o.tx=x;o.y=c.y;o.s='lompat';o.h=Math.random()<.5?-1:1;o.j={x0:x,y0:c.y-16,x1:x,y1:c.y,t:0,d:.36,m:1}}}}
     else{o.a=Math.min(1,o.a+dt*5);if(!tampak&&o.s!=='lompat'){o.lr=(o.lr||0)+dt;if(o.lr>.5){if(R.bc===o){rbTutup();R.dg=null}o.lr=0;o.s='hilang';o.w=rbAcak(.3,1.3)}}else o.lr=0}
@@ -2373,11 +2425,13 @@ function rbPutar(now){const R=ROM;if(!R||!R.el.isConnected||document.hidden){rbR
       if(j.m)o.y=j.y0+(j.y1-j.y0)*q*q;else if(o.f)o.y=j.y0+(j.y1-j.y0)*e-Math.sin(Math.PI*q)*14;else{const a=Math.sqrt(j.y0-n),b=Math.sqrt(j.y1-n),s=-a+(a+b)*q;o.y=n+s*s}
       if(q>=1){o.x=j.x1;o.y=j.y1;o.s='diam';o.w=rbAcak(.8,2.4)}}
     o.hs+=(o.h-o.hs)*(1-Math.exp(-dt*15));if(o.hp>0||o.hv){o.hp+=o.hv*dt;o.hv-=620*dt;if(o.hp<=0)o.hp=o.hv=0}
-    const kl=(o.s==='jalan'||o.f&&o.s==='lompat'?'':'dm')+(o.s==='lompat'&&!o.f?' lp':'');if(kl!==o.kl){o.kl=kl;o.e.className=kl}
+    const kl=(o.s==='jalan'||o.f&&o.s==='lompat'?'':'dm')+(o.s==='lompat'&&!o.f?' lp':'')+(o.cp?' cp':'');if(kl!==o.kl){o.kl=kl;o.e.className=kl}
     const ty=o.f?o.f+1.6*Math.sin(o.k*2.4):0;o.e.style.opacity=o.a.toFixed(2);o.e.style.visibility=o.a>0?'':'hidden';o.e.style.transform=`translate(${o.x.toFixed(1)}px,${o.y.toFixed(1)}px)`;o.g.style.transform=`translate(0,${(-ty-o.hp).toFixed(1)}px) scaleX(${(Math.abs(o.hs)<.5?(o.h<0?-.5:.5):o.hs).toFixed(2)})`}
   // Satu percakapan dalam satu waktu, lalu hening beberapa saat
   if(R.bc){if((R.bt-=dt)<=0){rbTutup();R.jd=.38}return}
-  if((R.jd-=dt)>0)return;
+  if((R.jd-=dt)>0&&!R.pn)return;
+  if(R.pn){rbNizar(dt);return}
+  if(!R.dg&&!R.ts&&R.nw<=0){if(rbNizarMulai()){R.jd=R.nc=0;return}R.jd=.2;if((R.nc=(R.nc||0)+1)>18){R.nc=0;R.nw=6}return}
   if(R.ts){const [o,t]=R.ts;if(!o.p||o.s==='hilang'){R.ts=null;R.jd=3;return}if(R.L.some(z=>z.s==='lompat')){R.jd=.05;return}R.ts=null;R.jd=.02;rbSapa(o,t);if(!R.dg)R.jd=6;return}
   if(!R.dg){const q=rbObrol();if(!q){R.jd=20;return}const m=rbMulaiObrol(q);if(m<1){R.sdh.pop();R.jd=m?2:.3;return}}
   const G=R.dg,habis=(a,b)=>{for(const z of G.M)if(z.s==='diam')z.w=rbAcak(.5,2.6);R.dg=null;R.jd=rbAcak(a,b)};if(G.i>=G.q.length){habis(9,17);return}
@@ -2387,14 +2441,15 @@ function rbPutar(now){const R=ROM;if(!R||!R.el.isConnected||document.hidden){rbR
   if(G.M.some(z=>z.s!=='diam'||Math.abs(z.x-z.tj)>1.5)||R.L.some(z=>z.s==='lompat'&&!z.j.m||z.s==='hilang'&&z.p===G.p&&z.a>.05))return;for(const z of G.M)z.h=z.th;if(G.M.some(z=>Math.abs(z.hs-z.th)>.04))return;
   if(rbUcap(o,t,1.35+t.length*.062+(t===SEKTE?.9:0),o.th)){if(t===SEKTE)LS.set('dasbor:sekte',1);G.i++;G.c=0;if(!G.sp){o.hv=55;o.hp=.01}}}
 let rbRO=null;
-function rbMulai(m){ROM=null;if(rbRO){rbRO.disconnect();rbRO=null}if(!m||RM.matches||!IKUT[m.n])return;const v=E('view'),el=document.createElement('div'),z=innerWidth<900?.74:.86;el.className='rbg';el.style.setProperty('--rz',z);el.setAttribute('aria-hidden','true');
-  el.innerHTML=`<span class="ikt ada">${IKUT[m.n].map(q=>`<i style="--w:${q.w};--h:${q.h};--u:${q.f?.64:q.z}"><svg viewBox="0 0 ${q.w} ${q.h}">${q.s}</svg></i>`).join('')}</span><div class="rbu"></div><div class="rbu"></div>`;v.append(el);
-  const q=IKUT[m.n];ROM={m,n:m.n,el,u:el.querySelector('.rbu'),uw:el.lastElementChild,P:[],V:[],sdh:[],w:q[0].w*z*.82,t:Math.ceil(50*z*.82),w0:1.1,uk:.9,jd:4.2,L:[...el.querySelectorAll('i')].map((e,i)=>({e,g:e.firstElementChild,f:q[i].f?3:0,x:0,y:0,tx:0,h:1,hs:1,hp:0,hv:0,a:0,k:i*1.7,s:'hilang',w:i*.35,p:null,kl:null}))};for(const o of ROM.L){const c=o.e.getBoundingClientRect(),m=(c.left+c.right)/2;let a=m,b=m;for(const e of o.g.querySelectorAll('path,circle,ellipse,rect,line,polygon')){if(e.closest('.ptk,.lmp,.lo,.hl'))continue;let n=e,t=1;while(n!==o.g){t*=+getComputedStyle(n).opacity;n=n.parentNode}if(t<.6)continue;const q=e.getBoundingClientRect();if(q.width||q.height){a=Math.min(a,q.left);b=Math.max(b,q.right)}}o.dp=b-m+.6;o.bl=m-a+.6;o.e.style.visibility='hidden'}
+function rbMulai(m){ROM=null;if(rbRO){rbRO.disconnect();rbRO=null}if(!m||RM.matches||!IKUT[m.n])return;const v=E('view'),el=document.createElement('div'),z=innerWidth<900?.74:.86,nz={...IKUT.nizar,z:innerWidth<900?.86:.98};el.className='rbg';el.style.setProperty('--rz',z);el.setAttribute('aria-hidden','true');
+  el.innerHTML=`<span class="ikt ada">${[...IKUT[m.n],nz].map(q=>`<i style="--w:${q.w};--h:${q.h};--u:${q.f?.64:q.z}"><svg viewBox="0 0 ${q.w} ${q.h}">${q.s}</svg></i>`).join('')}</span><div class="rbu"></div><div class="rbc"></div><div class="rbu"></div>`;v.append(el);
+  const q=[...IKUT[m.n],nz];ROM={m,n:m.n,el,u:el.querySelector('.rbu'),uw:el.lastElementChild,uc:el.querySelector('.rbc'),sl:23.700*nz.z*z+(innerWidth<900?5:8),pn:null,nw:rbBaru(m)!=null?3:rbAcak(16,28),t2:Math.ceil(48.700*z*nz.z),P:[],V:[],sdh:[],w:q[0].w*z*.82,t:Math.ceil(50*z*.82),w0:1.1,uk:.9,jd:4.2,L:[...el.querySelectorAll('i')].map((e,i)=>({e,g:e.firstElementChild,f:q[i].f?3:0,x:0,y:0,tx:0,h:1,hs:1,hp:0,hv:0,a:0,k:i*1.7,s:'hilang',w:i*.35,p:null,kl:null}))};for(const o of ROM.L){const c=o.e.getBoundingClientRect(),m=(c.left+c.right)/2;let a=m,b=m;for(const e of o.g.querySelectorAll('path,circle,ellipse,rect,line,polygon')){if(e.closest('.ptk,.lmp,.lo,.hl'))continue;let n=e,t=1;while(n!==o.g){t*=+getComputedStyle(n).opacity;n=n.parentNode}if(t<.6)continue;const q=e.getBoundingClientRect();if(q.width||q.height){a=Math.min(a,q.left);b=Math.max(b,q.right)}}o.dp=b-m+.6;o.bl=m-a+.6;o.e.style.visibility='hidden'}
+  ROM.N=ROM.L.pop();
   if('ResizeObserver' in window){rbRO=new ResizeObserver(()=>{if(ROM)ROM.uk=.18});rbRO.observe(v)}
   if(!rbRaf)rbRaf=requestAnimationFrame(rbPutar)}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ROM&&!rbRaf){ROM.last=0;rbRaf=requestAnimationFrame(rbPutar)}});
 // Diketuk: dia melonjak dan menyahut
-document.addEventListener('click',e=>{const i=e.target.closest&&e.target.closest('.rbg i');if(!i||!ROM)return;const o=ROM.L.find(z=>z.e===i),S=(OBROL[ROM.n]||{}).sapa||['Meong.'];if(!o||o.s==='lompat'||o.s==='hilang')return;ROM.jd=ROM.bc?.2:0;if(ROM.bc)rbTutup();ROM.dg=null;o.s='diam';o.w=2;o.hv=105;o.hp=.01;ROM.sp=((ROM.sp??-1)+1)%S.length;ROM.ts=[o,S[ROM.sp]]});
+document.addEventListener('click',e=>{const i=e.target.closest&&e.target.closest('.rbg i');if(!i||!ROM)return;const o=ROM.L.find(z=>z.e===i),G=ROM.pn;if(G){if(!o||o.s==='lompat'||o.s==='hilang')return;o.hv=95;o.hp=.01;if(o===ROM.N&&!(G.q[G.i]&&G.q[G.i].kt)){ROM.sn=((ROM.sn??-1)+1)%NZR.sapa.length;const y=[3,NZR.sapa[ROM.sn]];y.kt=1;G.q.splice(G.i,0,y);if(G.t==='pulang'||G.t==='keluar'){if(o.s==='jalan'){o.s='diam';o.tx=o.x}G.t='ucap';G.w=.15}}return}const S=(OBROL[ROM.n]||{}).sapa||['Meong.'];if(!o||o.s==='lompat'||o.s==='hilang')return;ROM.jd=ROM.bc?.2:0;if(ROM.bc)rbTutup();ROM.dg=null;o.s='diam';o.w=2;o.hv=105;o.hp=.01;ROM.sp=((ROM.sp??-1)+1)%S.length;ROM.ts=[o,S[ROM.sp]]});
 
 function rvSec(m){const {on,old}=rvSplit(m.n);if(!on.length&&!old.length)return '';let first=null,n=0,k=0;
   const dup=t=>on.filter(q=>q.t===t).length>1,grp=g=>{const LK=lkList(m,g.no||0,g.items.map(i=>i.x));return `<div class="rg2"><h3>${esc(g.t)}${dup(g.t)?`<span class="tg">${esc(tglPanjang(g.tgl))}</span>`:''}</h3><ol>${g.items.map((it,ii)=>{const d=isDone(it.k);n++;if(d)k++;const nx=!d&&first===null;if(nx)first=it.k;

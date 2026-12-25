@@ -2145,7 +2145,7 @@ function gmSerpih(g,b,H,depan){for(const s of b.S){const c=Math.sin(s.a);if((c>0
 const gmKosong=c=>{if(c.style.visibility!=='hidden')c.style.visibility='hidden'};
 function gmKanvas(c,mx,a,b){const d=Math.min(mx||1.5,devicePixelRatio||1),x0=a==null?0:Math.floor(a/80)*80,W=a==null?GM.W:Math.ceil(b/80)*80-x0,H=GM.H;if(c.style.visibility!=='visible')c.style.visibility='visible';if(c._x!==x0||c._w!==W){c._x=x0;c._w=W;c.style.left=x0+'px';c.style.width=W+'px'}if(c.width!==Math.round(W*d)||c.height!==Math.round(H*d)){c.width=Math.round(W*d);c.height=Math.round(H*d)}const g=c.getContext('2d');g.setTransform(d,0,0,d,-x0*d,0);g.clearRect(x0,0,W,H);return g}
 // Setiap tertangkap diminum seteguk. Kalau habis, gelasnya berganti
-const gmTeguk=()=>{const G=GM;if(G.isi<=.05){gmGelas();return}G.isi-=1/3;const q=G.el.querySelector('.mn .isi');const s=Math.max(0,G.isi);if(q)q.style.transform=`scaleY(${s.toFixed(2)})`};
+const gmTeguk=()=>{const G=GM;if(G.isi<=.05){gmGelas();return}G.isi-=1/3;const q=G.el.querySelector('.mn svg>.isi');const s=Math.max(0,G.isi);if(q)q.style.transform=`scaleY(${s.toFixed(2)})`};
 function gmMnn(dt){const G=GM,e=G.el.querySelector('.mn');if(!e)return;gmAtur();const p=G.p;if(p&&p.u){p.u-=dt;if(p.u<=0)G.p=null}
   const ada=!!G.p&&!(G.p.o.jr>0);e.classList.toggle('ada',ada);G.el.classList.toggle('mk',ada&&!G.p.u);if(!G.p){G.mh=null;return}
   if(G.mh!==p.o.h){G.mh=p.o.h;gmGelas()}

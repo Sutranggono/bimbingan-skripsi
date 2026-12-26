@@ -1252,10 +1252,15 @@ html:not([data-tema=terang]) .rbu{background:#f1f1f3;color:#1b1b1f}
 @keyframes rbG{0%,72%,100%{transform:none}78%{transform:rotate(-7deg)}84%{transform:rotate(6deg)}90%{transform:rotate(-3deg)}}
 #view .card.rbh{outline:2px solid var(--ink);outline-offset:3px;animation:rbH 2.200s ease-out both}
 @keyframes rbH{0%,55%{outline-color:var(--ink)}100%{outline-color:transparent}}
-.rbc{position:absolute;left:0;top:0;box-sizing:border-box;height:28px;padding:0 10px;border:2px solid #1d1d1f;border-radius:7px;background:#fff;color:#1d1d1f;box-shadow:0 0 0 3px rgba(255,255,255,.7),0 0 16px 3px rgba(29,29,31,.22);font-size:12.500px;font-weight:700;line-height:24.500px;white-space:nowrap;letter-spacing:.01em;opacity:0;transform:rotate(-3deg) scale(1.350);transition:opacity .22s ease}
-.rbc.on{opacity:1;transform:rotate(-3deg);transition:opacity .08s linear,transform .16s cubic-bezier(.2,.9,.3,1.200)}
-html:not([data-tema=terang]) .rbc{border-color:#fff;background:#1a1a1d;color:#fff;text-shadow:0 0 8px rgba(255,255,255,.65);box-shadow:0 0 14px 1px rgba(255,255,255,.5),inset 0 0 8px rgba(255,255,255,.16)}
-@media(max-width:899px){.rbc{height:26px;line-height:22px;font-size:12px;padding:0 9px}}
+/* Cap ACC: menghantam, berkilat sekali dengan riak kecil, lalu padam menjadi cap tinta bergaris ganda */
+.rbc{--ct:#1d1d1f;--cl:#fff;--cg:rgba(29,29,31,.34);position:absolute;left:0;top:0;box-sizing:border-box;height:28px;padding:0 12px;border:2px solid var(--ct);border-radius:7px;background:var(--cl);color:var(--ct);box-shadow:inset 0 0 0 1.500px var(--cl),inset 0 0 0 2.500px var(--ct);font-size:12px;font-weight:700;line-height:24.500px;white-space:nowrap;letter-spacing:.02em;opacity:0;transform:rotate(-3deg);transition:opacity .25s ease}
+.rbc.on{opacity:1;transition:none;animation:rbC .8s both}
+.rbc::after{content:"";position:absolute;inset:-2px;border:1.500px solid var(--ct);border-radius:8px;opacity:0;pointer-events:none}
+.rbc.on::after{animation:rbR .55s .09s cubic-bezier(.1,.6,.3,1) both}
+@keyframes rbC{0%{opacity:0;transform:rotate(-4deg) scale(var(--cs,1.160));animation-timing-function:cubic-bezier(.6,0,1,.8)}12%{opacity:1;transform:rotate(-3deg) scale(.94);filter:drop-shadow(0 0 9px var(--cg));animation-timing-function:ease-out}26%{transform:rotate(-3deg) scale(1.020)}38%{transform:rotate(-3deg);filter:drop-shadow(0 0 7px var(--cg))}100%{opacity:1;transform:rotate(-3deg);filter:drop-shadow(0 0 0 transparent)}}
+@keyframes rbR{0%{opacity:.7;transform:none}100%{opacity:0;transform:scale(1.080,1.300)}}
+html:not([data-tema=terang]) .rbc{--ct:#fff;--cl:#1a1a1d;--cg:rgba(255,255,255,.95)}
+@media(max-width:899px){.rbc{--cs:1.060;height:26px;line-height:22.500px;font-size:11.500px;padding:0 11px}}
 /* Di atas kartu, kelopak dan nada melayang lebih rendah dan kilat kamera lebih kecil supaya tidak menyentuh tulisan */
 .rbg .ikt .not{animation-name:rbN}
 .rbg .ikt .klt{animation-name:rbF}.rbg .ikt .klt circle{display:none}
@@ -2435,7 +2440,7 @@ function rbNizar(dt){const R=ROM,G=R.pn,N=G.A,d=G.d,hdp=(z,h)=>{z.h=h;return Mat
     if(k===3){if(!hdp(N,-d))return;if(G.i)lonjak(45)}else if(G.i===0){if(!G.mj)N.h=d;for(const z of G.M)if(!hdp(z,d))return}
     G.i++;G.w=.28;rbUcap(k===3?N:G.S,t,1.450+t.length*.062,k===3?-d:d);return}
   if(G.t==='krt'){N.kr=1;G.t='ucap';G.w=.5;return}
-  if(G.t==='cap'){const c=R.uc;c.textContent=G.q[G.i][1];const w=c.offsetWidth,x=N.x-d*R.sl;c.style.left=(d>0?x-w:x).toFixed(1)+'px';c.style.transformOrigin=d>0?'0 50%':'100% 50%';c.style.top=(G.p.y-5-c.offsetHeight).toFixed(1)+'px';void c.offsetWidth;c.classList.add('on');lonjak(85);const L=LS.get('dasbor:cap',null)||{};L[R.m.h]=okNo(R.m);LS.set('dasbor:cap',L);G.i++;G.t='cap2';G.w=.75;return}
+  if(G.t==='cap'){const c=R.uc;c.textContent=G.q[G.i][1];const w=c.offsetWidth,x=N.x-d*R.sl;c.style.left=(d>0?x-w:x).toFixed(1)+'px';c.style.transformOrigin=d>0?'100% 50%':'0 50%';c.style.top=(G.p.y-5-c.offsetHeight).toFixed(1)+'px';void c.offsetWidth;c.classList.add('on');lonjak(85);const L=LS.get('dasbor:cap',null)||{};L[R.m.h]=okNo(R.m);LS.set('dasbor:cap',L);G.i++;G.t='cap2';G.w=.75;return}
   if(G.t==='cap2'){N.cp=0;G.t='cap3';G.w=2.200;return}
   if(G.t==='cap3'){R.uc.classList.remove('on');G.t='ucap';G.w=.35;return}
   if(G.t==='pulang'){if(G.mj){G.t='keluar';return}if(N.s==='diam'&&Math.abs(N.x-G.xe)>24){N.tx=G.xe;N.v=42;N.s='jalan';N.w=99;G.t='keluar';return}if(!hdp(N,d))return;G.t='keluar';return}

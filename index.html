@@ -187,12 +187,12 @@ html.iv .top{opacity:var(--np);z-index:99}
 </nav></div></div>
 <div class="dock" id="dock"><button class="tema" type="button" aria-label="Ganti ke mode terang"><svg viewBox="0 0 24 24" aria-hidden="true"><mask id="tmB"><rect width="24" height="24" fill="#fff"/><circle class="tb" cx="17" cy="8.4" r="7" fill="#000"/></mask><g mask="url(#tmB)"><circle class="ts" cx="12" cy="12" r="5"/></g><path class="tr" d="M20.40 12.00L22.60 12.00M17.94 17.94L19.50 19.50M12.00 20.40L12.00 22.60M6.06 17.94L4.50 19.50M3.60 12.00L1.40 12.00M6.06 6.06L4.50 4.50M12.00 3.60L12.00 1.40M17.94 6.06L19.50 4.50"/></svg></button></div>
 <script>(function(){var H=document.documentElement,K="dasbor:tema",mq=matchMedia("(prefers-color-scheme: light)"),rm=matchMedia("(prefers-reduced-motion: reduce)");
-function sync(){var t=H.dataset.tema==="terang",m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t?"#f5f5f7":"#08090b";document.querySelectorAll(".tema").forEach(function(b){var l=t?"Ganti ke mode gelap":"Ganti ke mode terang";b.setAttribute("aria-label",l);b.title=l})}
+function sync(){var t=H.dataset.tema==="terang",m=document.querySelector('meta[name="theme-color"]');if(m){var m2=m.cloneNode();m2.content=t?"#f5f5f7":"#08090b";m.replaceWith(m2)}document.querySelectorAll(".tema").forEach(function(b){var l=t?"Ganti ke mode gelap":"Ganti ke mode terang";b.setAttribute("aria-label",l);b.title=l})}
 var siap=null;
 function siapkan(t){if(siap&&siap.t===t&&Date.now()-siap.w<900)return siap.e;var c=H.cloneNode(true),q=function(s){return c.querySelectorAll(s)};q("script,link,meta,title,.dock,.tema-io,#intro,#introbg").forEach(function(e){e.remove()});
 c.dataset.tema=t;c.removeAttribute("data-vt");c.style.cssText="display:block;position:absolute;left:0;right:0;background:transparent!important";var bd=c.querySelector("body");bd.style.setProperty("min-height",H.scrollHeight+"px");
 q("style").forEach(function(s){if(s.textContent.indexOf(":root")>=0)s.textContent=s.textContent.replace(/:root/g,"html")});
-var s=document.createElement("style");s.textContent="*,*::before,*::after{animation-delay:-60s!important;animation-play-state:paused!important;transition:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;will-change:auto!important}body::before{position:absolute!important;top:"+scrollY+"px!important;bottom:auto!important;height:"+innerHeight+"px!important}.cap.glass{background:"+(t==="terang"?"#fcfcfd":"#0f1013")+"!important}";c.appendChild(s);siap={t:t,w:Date.now(),e:c};return c}
+var s=document.createElement("style");s.textContent="*,*::before,*::after{animation-delay:-60s!important;animation-play-state:paused!important;transition:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;will-change:auto!important}.cap.glass{background:"+(t==="terang"?"#fcfcfd":"#0f1013")+"!important}";c.appendChild(s);siap={t:t,w:Date.now(),e:c};return c}
 function set(t,b){if(H.dataset.tema===t)return;var go=function(){H.dataset.tema=t;sync()};
 if(!b||rm.matches||document.hidden){go();return}
 // Safari iPhone dan iPad: potret layar bawaan peramban tidak mencakup area di balik bilah alamat dan memotret tombol sebagai kotak. Di sana lingkarannya digambar sendiri dan ditempel ke halaman sampai tepi bawah layar, sedangkan kabut di balik bilah (sewarna latar halaman) dipudarkan mengikuti lingkaran
@@ -214,6 +214,8 @@ v.ready.then(function(){var fx=null,fy=null;try{var g=getComputedStyle(H,"::view
 if(fx===null||!isFinite(fx)||!isFinite(fy)){var pr=document.createElement("div");pr.style.cssText="position:fixed;inset:0;visibility:hidden;pointer-events:none";document.body.appendChild(pr);var pb=pr.getBoundingClientRect();pr.remove();fx=(x-pb.left)/pb.width;fy=(y-pb.top)/pb.height}
 var at=" at "+(fx*100).toFixed(3)+"% "+(fy*100).toFixed(3)+"%)";H.animate({clipPath:["circle(0%"+at,"circle(150%"+at]},{duration:800,easing:ez,pseudoElement:"::view-transition-new(root)"});}).catch(function(){});
 v.finished.finally(function(){delete H.dataset.vt;b.style.removeProperty("view-transition-name")})}
+// Kembali ke dasbor: warna area jam dan baterai disamakan lagi dengan temanya
+function balik(){if(!document.hidden&&!H.dataset.vt)sync()}document.addEventListener("visibilitychange",balik);addEventListener("pageshow",balik);
 // Salinannya mulai disiapkan sejak jari menyentuh tombol
 document.addEventListener("pointerdown",function(e){if(e.target.closest&&e.target.closest(".tema")&&/iP(hone|ad|od)/.test(navigator.userAgent)&&!rm.matches&&!H.dataset.vt)try{siap=null;siapkan(H.dataset.tema==="terang"?"gelap":"terang")}catch(x){}},{passive:true});
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".tema");if(!b)return;var t=H.dataset.tema==="terang"?"gelap":"terang";try{localStorage.setItem(K,t)}catch(x){}set(t,b)});
@@ -910,6 +912,8 @@ html[data-tema=terang] .pk::before{opacity:.13}
 /* Cahaya latar versi terang: rona biru, hijau, dan koral tipis supaya halaman tidak terasa datar */
 html[data-tema=terang] body{background:transparent}
 html[data-tema=terang] body::before{background:radial-gradient(60vw 50vh at 8% -10%,rgba(79,134,198,.2),transparent 70%),radial-gradient(42vw 38vh at 100% -4%,rgba(243,123,103,.13),transparent 70%),radial-gradient(50vw 42vh at 50% 108%,rgba(126,200,69,.1),transparent 70%)}
+/* iPhone dan iPad: cahaya latar ikut halaman, bukan menempel di layar. Lapisan yang menempel terpotong lurus di atas bilah alamat dan membuat area jam dan baterai memakai warna tema lama */
+@supports (-webkit-touch-callout:none){body::before{position:absolute;inset:0 0 auto;height:100vh;-webkit-mask-image:linear-gradient(transparent,#000 120px);mask-image:linear-gradient(transparent,#000 120px)}html[data-tema=terang] body::before{background:radial-gradient(60vw 50vh at 8% -10%,rgba(79,134,198,.2),transparent 70%),radial-gradient(42vw 38vh at 100% -4%,rgba(243,123,103,.13),transparent 70%)}}
 .tema-ov{position:fixed;inset:0;z-index:2147483646;pointer-events:none}
 html[data-vt=tema]::view-transition-group(temabtn){animation:none;z-index:2}
 html[data-vt=tema]::view-transition-old(temabtn){display:none}
@@ -2359,10 +2363,10 @@ function rbUkur(){const R=ROM,v=E('view');if(!R||!R.el.isConnected)return;const 
   for(const e of v.querySelectorAll('.hero,.nts .nt,.card,.pn a')){if(sudah.has(e))continue;sudah.add(e);const c=e.getBoundingClientRect();if(c.width<160||c.height<30)continue;const sd=Math.max(8,(parseFloat(getComputedStyle(e).borderTopLeftRadius)||0)*.6),l=c.left+R.w/2+sd,k=c.right-R.w/2-sd;const S=[[l,k]];
     const jl=(t,mn)=>{let Z=S;for(const h of H){if(h.bottom<=c.top-t||h.top>=c.top+1)continue;const x0=h.left-R.w/2-8,x1=h.right+R.w/2+8;Z=Z.flatMap(([p,q])=>x1<=p||x0>=q?[[p,q]]:[[p,x0],[x1,q]].filter(z=>z[1]-z[0]>=mn))}Z=Z.map(([p,q])=>[p-a.left,q-a.left]);const u=R.sr;if(u&&u.e===e){R.se.style.top=(c.top-a.top-19).toFixed(1)+'px';if(u.kunci){const g=R.w/2+20;Z=Z.flatMap(([p,q])=>[[p,Math.min(q,u.x-g)],[Math.max(p,u.x+g),q]].filter(z=>z[1]-z[0]>=60))}}return Z},tg=jl(R.t2,90);
     for(const [p,q] of jl(R.t,210))R.P.push({e,y:c.top-a.top,l:p,r:q,tg})}
-  for(const o of R.L){if(!o.p)continue;const q=R.P.filter(z=>z.e===o.p.e);const b=q.find(z=>o.x>=z.l-1&&o.x<=z.r+1)||q[0];if(b){o.p=b;if(o.s!=='lompat'){o.y=b.y;o.x=Math.max(b.l,Math.min(b.r,o.x));o.tx=Math.max(b.l,Math.min(b.r,o.tx??o.x))}else o.s=o.s}else{o.p=null;o.s='hilang';o.a=0;o.w=.4+Math.random()}}
-  if(R.pn&&!R.P.includes(R.pn.p)){const b=R.P.find(z=>z.e===R.pn.p.e&&Math.abs(z.y-R.pn.p.y)<1&&Math.abs(z.l-R.pn.p.l)<1&&Math.abs(z.r-R.pn.p.r)<1);if(b){R.pn.p=R.dg.p=b;R.V=rbLihat()}else rbNizarUsai()}
+  for(const o of R.L){if(!o.p)continue;const q=R.P.filter(z=>z.e===o.p.e);const xb=o.s==='lompat'?o.j.x1:o.x,b=q.find(z=>xb>=z.l-1&&xb<=z.r+1)||q[0];if(b){o.p=b;if(o.s!=='lompat'){o.y=b.y;o.x=Math.max(b.l,Math.min(b.r,o.x));o.tx=Math.max(b.l,Math.min(b.r,o.tx??o.x))}else{const j=o.j,x=Math.max(b.l,Math.min(b.r,j.x1));j.y0+=b.y-j.y1;j.y1=b.y;if(j.m)j.x0=x;j.x1=x;o.tx=x}}else{o.p=null;o.s='hilang';o.a=0;o.w=.4+Math.random()}}
+  if(R.pn&&!R.P.includes(R.pn.p)){const b=R.P.find(z=>z.e===R.pn.p.e&&Math.abs(z.y-R.pn.p.y)<1&&Math.abs(z.l-R.pn.p.l)<1&&Math.abs(z.r-R.pn.p.r)<1);if(b&&R.dg){R.pn.p=R.dg.p=b;R.V=rbLihat()}else rbNizarUsai()}
   if(R.bc&&(!R.bc.p||Math.hypot(R.bc.x-bx,R.bc.y-by)>1)){rbTutup();R.dg=null;R.jd=2}
-  if(!lama.length)R.w0=0}
+  R.V=rbLihat();if(!lama.length)R.w0=0}
 const rbAcak=(a,b)=>a+Math.random()*(b-a);
 // Kartu yang tepinya sedang terlihat di layar. Batas atasnya di bawah navigasi supaya kepalanya tidak terpotong
 function rbLihat(){const R=ROM,y=R.el.getBoundingClientRect().top;return R.P.filter(p=>p.y+y>74+R.t&&p.y+y<innerHeight-(innerWidth<760?96:14))}
@@ -2392,7 +2396,7 @@ function rbMulaiObrol(q){const R=ROM,sp=[...new Set(q.map(z=>z[0]))].map(i=>R.L[
   if(d){const i=q.findIndex(z=>R.L[z[0]]===d);(R.L[q[i-1][0]]===a?B:A).unshift(d)}for(const z of c.lain)A.unshift(z);
   const M=[...A,...B],ki=kiri?A:B,ka=kiri?B:A,wk=(ki.length-1)*rp,wa=(ka.length-1)*rp,ada=M.filter(z=>z.p===c.p&&z.s!=='hilang'),xm=ada.length?ada.reduce((h,z)=>h+z.x,0)/ada.length:(c.p.l+c.p.r)/2,x1=Math.max(c.p.l+wk,Math.min(c.p.r-wa-F,xm-F/2));
   R.dg={q,i:0,c:0,p:c.p,M,ki,ka,x1,x2:x1+F};rbBaris();return 1}
-function rbBaris(){const R=ROM,G=R.dg,p=G.p,ke=(z,x,h)=>{z.th=h;z.tj=x;if(z.p===p&&z.s!=='hilang'){if(Math.abs(z.x-x)>1){z.tx=x;z.s='jalan';z.v=Math.max(62,Math.min(120,Math.abs(z.x-x)/1.6))}else z.h=h;return}
+function rbBaris(){const R=ROM,G=R.dg,p=G.p,ke=(z,x,h)=>{z.th=h;z.tj=x;if(z.p===p&&z.s!=='hilang'){if(Math.abs(z.x-x)>1){z.tx=x;z.s='jalan';z.v=Math.max(62,Math.min(120,Math.abs(z.x-x)/1.6))}else{z.h=h;z.x=z.tx=x;if(z.s==='jalan')z.s='diam'}return}
     if(z.s==='hilang'||Math.abs(z.y-p.y)>460||Math.abs(z.x-x)>620){z.p=p;z.x=z.tx=x;z.y=p.y;z.a=0;z.s='lompat';z.h=h;z.j={x0:x,y0:p.y-16,x1:x,y1:p.y,t:0,d:.36,m:1};return}
     z.j={x0:z.x,y0:z.y,x1:x,y1:p.y,t:0,d:Math.min(1.25,.62+Math.hypot(x-z.x,p.y-z.y)/900)};z.h=x<z.x?-1:1;z.p=p;z.tx=x;z.s='lompat'};
   // Yang paling depan berdiri di titik tetap, temannya mengantre rapat di belakangnya
@@ -2443,7 +2447,7 @@ function rbNizar(dt){const R=ROM,G=R.pn,N=G.A,d=G.d,hdp=(z,h)=>{z.h=h;return Mat
   if(!R.dg||!R.V.includes(G.p)||!R.P.includes(G.p)||(G.lm+=dt)>40)return rbNizarUsai();if((G.w-=dt)>0)return;
   if(G.sp){const [t,h]=G.sp;N.w=99;if(!hdp(N,h))return;G.sp=null;G.w=.12;rbUcap(N,t,1.200+t.length*.055,h);return}
   if(G.lj!=null){N.tx=G.lj;N.s='jalan';N.w=99;G.lj=null;return}
-  if(G.t==='baris'){if(R.L.some(z=>G.M.includes(z)?z.s!=='diam'||Math.abs(z.x-z.tj)>1.500:z.s==='lompat'&&!z.j.m||z.p===G.p&&z.a>.05))return;let ok=true;for(const z of G.M)ok=hdp(z,d)&&ok;if(!ok)return;
+  if(G.t==='baris'){if(R.L.some(z=>G.M.includes(z)?z.s!=='diam'||Math.abs(z.x-z.tj)>1.500:z.s==='lompat'&&!z.j.m||z.p===G.p&&z.a>.05)){if((G.bw=(G.bw||0)+dt)>9){rbNizarUsai();R.nw=4}return}let ok=true;for(const z of G.M)ok=hdp(z,d)&&ok;if(!ok)return;
     const x=G.mj?G.xt:G.no!=null?G.xt-R.lw-5:G.f+d*G.ms,h=G.mj||G.no!=null?-d:d;N.mj=G.mj?1:0;Object.assign(N,{p:G.p,x,tx:x,y:G.p.y-5,a:0,h,hs:h,hp:0,hv:0,s:'lompat',w:9,j:{x0:x,y0:G.p.y-5,x1:x,y1:G.p.y,t:0,d:.36,m:1}});R.L.push(N);R.dg.M=[...G.M,N];G.t='masuk';return}
   if(G.t==='masuk'){if(N.s!=='diam')return;if(G.mj||G.no!=null){N.w=99;G.t='ucap';G.w=.9;return}N.tx=G.xt;N.v=36;N.s='jalan';G.t='jalan';return}
   if(G.t==='jalan'){if(N.s!=='diam')return;N.w=99;G.t='ucap';G.w=.3;return}
@@ -2472,7 +2476,7 @@ function rbJawab(N){const R=ROM,G=R.pn,Z=N===R.N?NZR.sapa:OBROL[R.gn].sapa,d=G.d
 function rbTutup(){const R=ROM;R.u.classList.remove('on');if(R.bc&&R.bc.s==='bicara'){R.bc.s='diam';R.bc.w=rbAcak(.8,2)}R.bc=null}
 function rbPutar(now){const R=ROM;if(!R||!R.el.isConnected||document.hidden){rbRaf=0;return}rbRaf=requestAnimationFrame(rbPutar);const dt=Math.min(.05,(now-(R.last||now))/1000);R.last=now;
   if(R.uk&&(R.uk-=dt)<=0){R.uk=0;rbUkur()}if(R.w0>0){R.w0-=dt;return}
-  if((R.ck=(R.ck||0)-dt)<=0){R.ck=.25;R.V=rbLihat();if(R.P.some(p=>!p.e.isConnected))rbUkur()}
+  if((R.ck=(R.ck||0)-dt)<=0){R.ck=.25;R.V=rbLihat();const y=R.el.getBoundingClientRect().top;if(R.P.some(p=>!p.e.isConnected)||!R.uk&&R.L.some(o=>o.p&&Math.abs(o.p.e.getBoundingClientRect().top-y-o.p.y)>1.500))rbUkur()}
   R.nw-=dt;const V=R.V||[];
   for(const o of R.L){o.k+=dt;const tampak=o.p&&V.includes(o.p);
     if(o.s==='hilang'){o.a=Math.max(0,o.a-dt*5);o.w-=dt;if(o.w<=0&&o.a<=0){o.w=.5;const Vb=V.filter(p=>!(R.dg&&R.dg.p===p)),c=Vb.length?Vb[Math.random()*Vb.length|0]:null,x=c?rbTempat(c,o):null;if(x!=null){o.p=c;o.x=o.tx=x;o.y=c.y;o.s='lompat';o.h=Math.random()<.5?-1:1;o.j={x0:x,y0:c.y-16,x1:x,y1:c.y,t:0,d:.36,m:1}}}}
@@ -2505,7 +2509,9 @@ function rbMulai(m){ROM=null;if(rbRO){rbRO.disconnect();rbRO=null}if(!m||RM.matc
   for(const o of ROM.L)o.dp0=o.dp;ROM.N=ROM.L.pop();ROM.G=ROM.L.pop();
   if('ResizeObserver' in window){rbRO=new ResizeObserver(()=>{if(ROM)ROM.uk=.18});rbRO.observe(v)}
   if(!rbRaf)rbRaf=requestAnimationFrame(rbPutar)}
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ROM&&!rbRaf){ROM.last=0;rbRaf=requestAnimationFrame(rbPutar)}});
+// Kembali ke dasbor: putarannya selalu dimulai ulang dan letak kartunya diukur lagi
+const rbLanjut=()=>{if(document.hidden||!ROM)return;cancelAnimationFrame(rbRaf);ROM.last=0;ROM.uk=.05;rbRaf=requestAnimationFrame(rbPutar)};
+document.addEventListener('visibilitychange',rbLanjut);addEventListener('pageshow',rbLanjut);
 // Surat diketuk: layar bergeser ke daftar revisinya
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.rbs');if(!b||!ROM||!ROM.sr)return;const R=ROM,c=document.querySelector('#view .card.rv');if(R.sr.k){const L=LS.get('dasbor:surat',null)||{};L[R.m.h]=R.sr.k;LS.set('dasbor:surat',L)}b.classList.remove('on');b.classList.add('buka');R.sr=null;if(!R.pn)R.uk=.3;
   if(c){scrollTo({top:Math.max(0,c.getBoundingClientRect().top+scrollY-96),behavior:'smooth'});c.classList.remove('rbh');void c.offsetWidth;c.classList.add('rbh');setTimeout(()=>c.classList.remove('rbh'),2300)}});

@@ -2231,14 +2231,14 @@ function gmBadai(dt){const G=GM,kecil=G.W<620,R=kecil?74:Math.min(150,G.W*.16);
   gmKilat(dt);gmBadaiGambar(dt);gmJejak(dt);gmCuaca(dt)}
 // Kilat datang acak: sambaran pertama singkat, sambaran kedua lebih terang, lalu meredup perlahan
 function gmKilat(dt){const G=GM,b=G.td,d=G.el.querySelector('.kld');let k=G.kt;
-  const gl=G.el.classList.contains('brd')&&(G.hi||0)>.28;if(!k){if(!gl)return;G.kn=(G.kn??.9)-dt;if(G.kn>0)return;const R=G.el.getBoundingClientRect(),A=[...G.el.querySelectorAll('.aw')].map(e=>{const q=e.querySelector('g').getBoundingClientRect();return {e:e.querySelector('.kl'),g:e.querySelector('radialGradient'),x:q.left-R.left+q.width/2,w:q.width}}).filter(a=>a.x>20&&a.x<G.W-G.e-50);
+  const gl=G.el.classList.contains('brd')&&(G.hi||0)>.28;if(!k){if(!gl)return;G.kn=(G.kn??.9)-dt;if(G.kn>0)return;const R=G.el.getBoundingClientRect(),A=[...G.el.querySelectorAll('.aw')].map(e=>{const q=e.querySelector('g').getBoundingClientRect();return {e:e.querySelector('.kl'),g:e.querySelector('radialGradient'),x:q.left-R.left+q.width/2,w:q.width,y:q.bottom-R.top}}).filter(a=>a.x>20&&a.x<G.W-G.e-50);
     if(!A.length){G.kn=1;return}let i=Math.random()*A.length|0;if(A.length>1&&Math.abs(A[i].x-(G.kx??-999))<40)i=(i+1)%A.length;const x=A[i].x+(Math.random()-.5)*A[i].w*.5;G.kx=x;d.style.setProperty('--kx',(x/G.W*100).toFixed(1)+'%');
     for(const a of A){a.f=Math.pow(Math.max(0,1-Math.abs(a.x-x)/(G.W<620?210:330)),1.8);a.g.setAttribute('cx',Math.max(-6,Math.min(70,32+(x-a.x)/a.w*64)).toFixed(1))}
-    k=G.kt={t:0,A,a:.45+Math.random()*.25,j:.13+Math.random()*.07,s:.24+Math.random()*.14};if(x>G.s+8&&Math.random()<(b?.8:.5))gmPetir(x,k.j)}
+    k=G.kt={t:0,A,a:.45+Math.random()*.25,j:.13+Math.random()*.07,s:.24+Math.random()*.14};if(x>G.s+8&&Math.random()<(b?.8:.5))gmPetir(x,k.j,A[i].y)}
   k.t+=dt;const S=(t,a,s)=>t<0?0:a*Math.min(1,t/.03)*Math.exp(-Math.max(0,t-.03)/s),v=Math.min(1,S(k.t,k.a,.05)+S(k.t-k.j,1,k.s)),akhir=k.t>k.j+k.s*5||!gl;
   for(const a of k.A)a.e.style.opacity=akhir?0:(v*a.f).toFixed(3);d.style.opacity=akhir?0:(v*.8).toFixed(3);if(akhir){G.kt=null;G.kn=b?1.100+Math.random()*2:1.400+Math.random()*2}}
 // Petir menyambar sampai garis tanah salah satu lintasan. Kucing tidak pernah kena, yang dekat hanya kaget
-function gmPetir(x,j){const G=GM,L=[...G.L].sort(()=>Math.random()-.5),o=L.find(z=>G.L.slice(0,G.L.indexOf(z)+1).every(q=>Math.abs(q.px-x)>46));if(!o)return;const y1=o.lt+o.lh-13,P=[],C=[];let px=x,y=30;P.push([px,y]);
+function gmPetir(x,j,y0){const G=GM,L=[...G.L].sort(()=>Math.random()-.5),o=L.find(z=>G.L.slice(0,G.L.indexOf(z)+1).every(q=>Math.abs(q.px-x)>46));if(!o)return;const y1=o.lt+o.lh-13,P=[],C=[];let px=x,y=y0+1;P.push([px,y]);
   while(y<y1-8){y=Math.min(y1,y+12+Math.random()*17);px=x+(px-x)*.72+(Math.random()-.5)*30;P.push([px,y]);if(y<y1-34&&Math.random()<.24){const d=Math.random()<.5?-1:1,Q=[[px,y]];let a=px,b=y;for(let i=0;i<3+Math.random()*2;i++){a+=d*(7+Math.random()*12);b+=8+Math.random()*11;Q.push([a,b])}C.push(Q)}}
   if(P[P.length-1][1]<y1)P.push([px,y1]);G.pt={t:-j,P,C,x:P[P.length-1][0],y:y1,o}}
 // Hujan, cipratan, petir, kertas yang terbawa angin, dan bintang jatuh. Kanvasnya disembunyikan saat tidak ada yang digambar
@@ -2272,9 +2272,11 @@ function gmBadaiGambar(dt){const G=GM,c=G.el.querySelector('.bdi'),b=G.td;if(!c|
     const y=a.y*H,s=halus((a.x-G.s+60)/110)*halus((W-a.x)/60);g.globalAlpha=.55*b.k*s;g.lineWidth=1.6;g.beginPath();for(let i=0;i<=10;i++){const x=a.x+a.l*i/10,yy=y+Math.sin(x/26+a.p)*3;i?g.lineTo(x,yy):g.moveTo(x,yy)}g.stroke()}
   g.globalAlpha=1;gmPusar(g,b,H,0);for(const s of b.S){s.a+=s.w*dt;s.u-=s.v*dt;if(s.u<.02)s.u=.97;s.q+=dt*4}gmSerpih(g,b,H,0)}
 // Bentuk pusaran: makin ke bawah makin ramping dan sedikit meliuk
-const pusarR=(b,u)=>b.R*(.13+.87*Math.pow(1-u,1.65)),pusarX=(b,u)=>b.x+Math.sin(b.t*1.5+u*3.4)*b.R*.13*(.35+u),pusarY=(H,u)=>-14+(H-4)*u;
+const pusarR=(b,u)=>b.R*(.12+.36*(1-u)+.56*Math.pow(1-u,4)),pusarX=(b,u)=>b.x+Math.sin(b.t*1.500+u*4.200)*b.R*.19*(.2+u),pusarY=(H,u)=>-14+(H-4)*u;
+// Badan pusaran: satu baris kabut yang memudar halus ke kedua tepi, ditumpuk dari atas ke bawah mengikuti bentuk corong
+let pkC=null;function pusarKabut(w){if(pkC&&pkC.w===w)return pkC;const c=pkC=document.createElement('canvas'),g=c.getContext('2d');c.w=w;c.width=256;c.height=1;g.fillStyle=w;for(let i=0;i<256;i++){const t=Math.abs(i/127.500-1);g.globalAlpha=halus((1-t)/.34)*(.2+.26*t*t);g.fillRect(i,0,1,1)}return c}
 function gmPusar(g,b,H,depan){const G=GM,n=G.W<620?18:21,P=Math.PI;g.lineCap='round';
-  if(!depan){g.fillStyle=G.ik;[1.060,.9,.74,.57,.4].forEach((z,q)=>{g.globalAlpha=[.07,.09,.085,.075,.07][q];g.beginPath();for(const d of [-1,1])for(let i=0;i<=36;i++){const u=d<0?i/36:1-i/36,r=pusarR(b,u)*z*(1+.05*Math.sin(u*24-b.t*9+q*1.300+d)),x=pusarX(b,u)+d*r,y=pusarY(H,u);d<0&&!i?g.moveTo(x,y):g.lineTo(x,y)}g.closePath();g.fill()});
+  if(!depan){const s=pusarKabut(G.ik);for(let y=0;y<H-6;y+=4){const u=(y+16)/(H-4),r=pusarR(b,u)*1.140;g.globalAlpha=Math.min(1,(H-6-y)/46);g.drawImage(s,pusarX(b,u)-r,y,2*r,4)}
     g.fillStyle=G.ik;for(let i=0;i<9;i++){const a=b.t*(3+i%3)+i*.7,z=.5+.5*Math.sin(b.t*5+i*2);g.globalAlpha=.16+.16*z;g.beginPath();g.arc(pusarX(b,1)+Math.cos(a)*b.R*.42,H-20+Math.sin(a)*5-z*5,3+z*5*(b.R/150+.4),0,7);g.fill()}}
   g.strokeStyle=G.ik;for(let i=0;i<n;i++){const u=.02+.97*i/(n-1),r0=pusarR(b,u),x=pusarX(b,u),y=pusarY(H,u);if(depan&&y<30)continue;g.lineWidth=1.2+1.1*(1-u);
     for(let j=0;j<2;j++){let a=((b.t*(3.1+2.6*u)+i*1.93+j*P*(.8+.2*Math.sin(i)))%(2*P)),l=1+.75*Math.abs(Math.sin(i*2.3+j));const r=r0*(j?.8+.1*Math.sin(i*1.7):1);

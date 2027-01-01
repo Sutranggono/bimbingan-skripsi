@@ -2144,7 +2144,7 @@ function asbUbah(m){if(!ASB||ASB.h!==m.h)return;const a=asbAntre(m);if(a.k.c[0]=
 // Badai muncul saat batas tahap yang sedang berjalan tinggal dua hari dan masih ada yang belum beres
 const pekanBeres=m=>CUR.every(t=>{const L=FLW?stepsOf(m,t):[];return L.length?L.every((_,i)=>isDone(`tugas:${m.h}:${t.no}:${i}`)):pctOf(m.progress[t.no])>=100});
 function genting(){const L=CUR.filter(t=>Date.now()>=t.a&&Date.now()<=t.b&&dayDiff(t.b)<=2);if(!L.length||M.every(pekanBeres))return null;const d=Math.min(...L.map(t=>dayDiff(t.b)));return {d,no:L.filter(t=>dayDiff(t.b)===d).map(t=>t.no).join(' dan ')}}
-function gmKabar(){const cara=HV.matches?'Ketuk kucingmu untuk melihat jurusnya, atau geser jarimu di lintasannya untuk memancingnya pakai kopi.':'Ketuk kucingmu untuk melihat jurusnya, atau pancing pakai kopi.';const b=genting(),e=b?`<b>Badai tenggat.</b> Tahap ${b.no} ${b.d<=0?'berakhir hari ini':b.d===1?'berakhir besok':`berakhir ${b.d} hari lagi`}.${RM.matches?'':' Kucing yang langkah pekan ininya sudah beres tidak ikut terbang.'}`:'';
+function gmKabar(){const cara=HV.matches?'Ketuk kucingmu untuk melihat jurusnya, atau geser jarimu di lintasannya untuk memancingnya pakai kopi.':'Ketuk kucingmu untuk melihat jurusnya, atau pancing pakai kopi.';const b=genting(),e=b?`<b>Badai tenggat.</b> Tahap ${b.no} ${b.d<=0?'berakhir hari ini':b.d===1?'berakhir besok':`berakhir ${b.d} hari lagi`}.${RM.matches?'':' Selesaikan langkah pekan ini supaya kucingmu tidak ikut terbang.'}`:'';
   if(SINCE)return `<b>Kabar terbaru.</b> ${SINCE.items.slice(0,3).map(o=>o.t+'.').join(' ')}<br>${e||cara}`;
   return e||'Kucingmu maju mengikuti progres skripsimu. '+cara}
 const HV=matchMedia('(hover:none)');

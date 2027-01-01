@@ -1341,7 +1341,7 @@ html:not([data-tema=terang]) .rbc{color:#fff;--kg:rgba(255,255,255,.9)}
 .pj .hjn{visibility:hidden;position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
 .pj .bdi{visibility:hidden;position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
 .pj .gm{transition:background-color .9s}.pj .gm.brd{--bg:#e7e7e8}html:not([data-tema=terang]) .pj .gm.brd{--bg:#111112}
-.pj .hw .lo{rotate:var(--ag,0deg);scale:1;transition:scale .22s cubic-bezier(.3,1.6,.5,1)}.pj .hw.sn .lo{scale:1.07}
+.pj .hw .lo{rotate:0deg;scale:1;transition:scale .22s cubic-bezier(.3,1.6,.5,1)}.pj .hw.sn .lo{scale:1.07}
 .pj .gm.dk{cursor:pointer}
 .pj .pl,.pj .ta,.pj .tbg .jl,.pj .tbg .t1,.pj .tbg .t2{display:none}.pj .pl{transform-origin:33px 44px}.pj .ln.ag{--t:1.05s}.pj .ag .pl{display:block;animation:pjPl .34s ease-in-out infinite alternate}.pj .ag .t2{display:none}
 @keyframes pjPl{from{transform:rotate(-5deg)}to{transform:rotate(4deg)}}
@@ -2226,7 +2226,8 @@ function gmBadai(dt){const G=GM,kecil=G.W<620,R=kecil?74:Math.min(150,G.W*.16);
     if(o.tb>0){o.tb+=dt;const p=o.tb/2.2,H=o.hh,f=Math.PI/2+p*Math.PI*4,m=halus(p/.16)*(1-halus((p-.66)/.34)),px=b?b.x:o.lx;o.lx=px;
       o.tx=m*(Math.max(G.s+8,px)+Math.cos(f)*H*(kecil?.3:.6)-(o.bx+o.wx));o.fy=H*.58*Math.pow(Math.sin(Math.PI*Math.min(1,p)),.75);o.sx=Math.cos(p*Math.PI*4);sd=-20*Math.sin(f)*m;
       if(p>=1){o.tb=0;o.tx=0;o.fy=0;o.sx=null;if(b&&b.bic===o)gmUcap(o,suara(o.n).badai,o.px,o.hh);if(tdr)gmBangun(o);else{o.jt=1.7}}}
-    const s=sd.toFixed(1);if(s!==o.agv){o.agv=s;o.hw.style.setProperty('--ag',s+'deg')}});
+    const s=sd.toFixed(1);// Ditulis langsung ke badannya. Lewat variabel CSS, seluruh isi karakter ikut dihitung ulang di setiap gambar
+    if(s!==o.agv){if(!o.lo||!o.lo.isConnected)o.lo=o.hw.querySelector('.lo');o.agv=s;o.lo.style.rotate=s+'deg'}});
   gmKilat(dt);gmBadaiGambar(dt);gmJejak(dt);gmCuaca(dt)}
 // Kilat datang acak: sambaran pertama singkat, sambaran kedua lebih terang, lalu meredup perlahan
 function gmKilat(dt){const G=GM,b=G.td,d=G.el.querySelector('.kld');let k=G.kt;

@@ -2295,7 +2295,7 @@ const BDT={angin:[0,[[0,0],[3,.3]],[[0,0],[3,.3],[10,.32],[14,.5]],[[0,0],[3,.3]
 const bdKurva=(t,P)=>{for(let i=1;i<P.length;i++)if(t<P[i][0]){const a=P[i-1],b=P[i];return a[1]+(b[1]-a[1])*halus((t-a[0])/(b[0]-a[0]))}return P[P.length-1][1]};
 // Langit gelap, tirai hujan, dan tiga lapis awan dilukis sekali saat badai datang. Setelah itu cukup digeser dan dipudarkan oleh kartu grafis
 function bdBahan(){const G=GM,z=G.bs,cr=gmCerah()?0:1,W=G.W,H=G.H,k=W<620,Lb=Math.ceil(W*1.700),d=Math.min(k?2:1.5,devicePixelRatio||1),rn=z.tk===1,ky=[W,H,cr,d,rn].join();if(BDB&&BDB.ky===ky&&BDB.el.isConnected)return BDB;const w=BDW[cr],R=acak(977),kv=(a,b,c)=>{const e=document.createElement('canvas');e.width=Math.ceil(a*c);e.height=Math.ceil(b*c);const g=e.getContext('2d');g.scale(c,c);return [e,g]};
-  const T=k?58:80,[la,g]=kv(W,H,.25),[tr,h]=kv(W,H,.4);{const q=g.createLinearGradient(0,0,0,H);[0,.24,.6,1].forEach((p,i)=>q.addColorStop(p,w.l[i]+Math.round(w.a[i]*255).toString(16).padStart(2,'0')));g.fillStyle=q;g.fillRect(0,0,W,H);
+  const T=k?58:80,[la,g]=kv(W,H,.25),[tr,h]=kv(W,H,.4);{const q=g.createLinearGradient(0,0,0,H);[0,.24,.6,1].forEach((p,i)=>q.addColorStop(p,w.l[i]+Math.round(w.a[i]*255).toString(16).padStart(2,'0')));g.fillStyle=q;g.fillRect(0,0,W+9,H+9);
     // Tirai hujan di kejauhan
     for(let i=0;i<W/15;i++){const x=R()*(W+H*.4)-H*.3,l=5+R()*26,q=h.createLinearGradient(0,T*.5,0,H);q.addColorStop(0,w.hj+'00');q.addColorStop(.25,w.hj+(cr?'14':'26'));q.addColorStop(1,w.hj+'00');h.fillStyle=q;h.beginPath();h.moveTo(x+H*.34,0);h.lineTo(x+H*.34+l,0);h.lineTo(x+l*1.300,H);h.lineTo(x,H);h.fill()}}
   // Lapis awan: gumpalan bulat yang rapat, makin tipis di kedua ujungnya supaya datang dan perginya berupa barisan awan

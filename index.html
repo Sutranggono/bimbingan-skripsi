@@ -1354,7 +1354,7 @@ html:not([data-tema=terang]) .rbc{color:#fff;--kg:rgba(255,255,255,.9)}
 @keyframes pjUc{from{opacity:0;scale:.85}}
 /* Badai tenggat: satu puting beliung menyapu semua lintasan. Yang jalan melawan angin menunduk, yang belum beres ikut terbawa */
 .pj .hjn{visibility:hidden;position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
-.pj .bdw{position:absolute;inset:0;pointer-events:none;overflow:hidden;visibility:hidden}.pj .gm.brd .bdw{visibility:visible}.pj .gm.ttp :is(.mth,.bln,.btg){opacity:0!important}.pj .bdw>canvas:not(.hjn){position:absolute;left:0;top:0;will-change:transform,opacity}
+.pj .bdw{position:absolute;inset:0;pointer-events:none;overflow:hidden;visibility:hidden}.pj .gm.brd .bdw{visibility:visible}.pj .gm.ttp :is(.mth,.bln,.btg){opacity:0!important}.pj .sky .aw>g{transition:opacity 1.500s}.pj .gm.mnd .sky .aw>g{opacity:0}.pj .bdw>canvas:not(.hjn){position:absolute;left:0;top:0;will-change:transform,opacity}
 .pj .bdi{visibility:hidden;position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
 .pj .hw .lo{rotate:0deg;scale:1;transition:scale .22s cubic-bezier(.3,1.6,.5,1)}.pj .hw.sn .lo{scale:1.07}
 .pj .gm.dk{cursor:pointer}
@@ -2262,14 +2262,14 @@ const gmGelas=()=>{const G=GM,e=G.el.querySelector('.mn');G.gl=((G.gl??-1)+1)%MI
 // G.bs menyimpan jalannya badai: t detik, tk tingkat, rd saat mulai reda, A angin, H hujan, L gelapnya langit. G.td pusarannya
 const gmKebal=o=>o.kbl||o.s==='sampai'||o.q.s==='siap',halus=v=>{v=Math.max(0,Math.min(1,v));return v*v*(3-2*v)};
 function gmBadai(dt){const G=GM,kecil=G.W<620,R=kecil?74:Math.min(150,G.W*.16);
-  if(!G.bs){if(G.bd&&!(G.ry&&G.ry.length)&&!G.L.some(o=>o.gn>0||o.jr>0)){G.bt=(G.bt??4)-dt;if(G.bt<=0){const q=genting();if(q){G.bs={t:0,tk:q.d<=0?3:q.d===1?2:1,iq:0,rd:null,A:0,H:0,L:0,S:[...Array(kecil?3:6)].map((_,i)=>({x:G.W+Math.random()*G.W*.8,y:.2+.74*(i+Math.random()*.7)/(kecil?3:6),l:90+Math.random()*110,v:380+Math.random()*200,p:Math.random()*6}))};G.kr=G.kt=G.kn=null;G.el.classList.add('brd')}}}}
+  if(!G.bs){if(G.bd&&!(G.ry&&G.ry.length)&&!G.L.some(o=>o.gn>0||o.jr>0)){G.bt=(G.bt??4)-dt;if(G.bt<=0){const q=genting();if(q){G.bs={t:0,tk:q.d<=0?3:q.d===1?2:1,iq:0,rd:null,A:0,H:0,L:0};G.kr=G.kt=G.kn=null;G.el.classList.add('brd')}}}}
   else{const z=G.bs,b=G.td;z.t+=dt;if(b){b.t+=dt;b.x-=(G.W+2.4*R)/(kecil?7.5:9.5)*dt;b.k=halus((b.x+R*1.05)/(G.s+R*.7));if(b.x<-R*1.1)G.td=null}
     if(z.rd==null){if(z.tk===3&&!z.pu&&z.t>=16&&G.bd){z.pu=1;const P=G.L.filter(o=>!gmKebal(o));G.td={t:0,R,x:G.W+R*1.2,k:1,bic:P[Math.random()*P.length|0],
       S:[...Array(kecil?14:25)].map((_,i)=>({a:Math.random()*6.283,u:Math.random(),v:.07+Math.random()*.1,w:4.4+Math.random()*2,r:1.02+Math.random()*.3,s:(kecil?.72:1)*(.8+Math.random()*.45),j:i%5,q:Math.random()*6}))}}
       else if(z.pu?!G.td:!G.bd||z.tk<3&&z.t>=(z.tk===1?16:20))z.rd=z.t}
     const f=(a,b)=>z.rd==null?1:1-halus((z.t-z.rd-a)/b);z.A=bdKurva(z.t,BDT.angin[z.tk])*f(0,3.2);z.H=bdKurva(z.t,BDT.hujan[z.tk])*f(0,3);z.L=bdKurva(z.t,BDT.langit[z.tk])*f(.6,4.4);
     // Matahari, bulan, dan bintang hilang penuh begitu awannya menutup, jadi tidak ada yang mengintip separuh
-    G.el.classList.toggle('ttp',z.t>5.600&&(z.rd==null||z.t<z.rd+3.300));
+    G.el.classList.toggle('mnd',z.t>.2&&(z.rd==null||z.t<z.rd+4.200));G.el.classList.toggle('ttp',z.t>3.400&&(z.rd==null||z.t<z.rd+2.600));
     if(z.rd!=null&&z.t>z.rd+6.8){G.bs=null;G.bt=(z.tk===3?28:20)+Math.random()*6;G.el.classList.remove('brd')}}
   const b=G.td;G.L.forEach((o,i)=>{const kb=gmKebal(o),d=b?b.x-o.bx:0;const A=G.bs?G.bs.A:0;let w=A<.35?A*.35:.12+.4*halus((A-.35)/.65);if(b)w=Math.max(w*halus(.3+(d+G.W*.5)/G.W),b.k*(d>0?.3+.7*halus(1-d/(G.W*.5)):.8*halus(1+d/220)));if(kb)w*=.4;
     o.aw=(o.aw||0)+(w-(o.aw||0))*(1-Math.exp(-dt*4));if(o.aw<.004&&!G.bs)o.aw=0;
@@ -2283,8 +2283,8 @@ function gmBadai(dt){const G=GM,kecil=G.W<620,R=kecil?74:Math.min(150,G.W*.16);
     if(s!==o.agv){if(!o.lo||!o.lo.isConnected)o.lo=o.hw.querySelector('.lo');o.agv=s;o.lo.style.rotate=s+'deg'}});
   gmKilat(dt);gmBadaiGambar(dt);gmJejak(dt);gmCuaca(dt)}
 // Warna badai untuk mode cerah dan gelap, semuanya abu-abu netral. Awan bersusun dari yang paling dekat dan gelap di atas sampai yang paling jauh dan terang di bawah
-const BDW=[{l:['#4c4c51','#7c7c82','#a2a2a7','#b9b9bd'],a:[.98,.96,.93,.9],aw:['#2c2c30','#404045','#5a5a60'],am:['#7b7b81','#929298','#adadb2'],ny:['#8a8a90','#c6c6cb','#ffffff'],hj:'#ffffff',hk:[.42,.74],ct:'#3f3f45',kb:['#35353a','#57575e','#2c2c30','#17171a'],ps:['#b9b9c0','#0c0c0e','#7d7d85'],db:['#85858b','#66666c']},
-  {l:['#323236','#29292d','#202023','#1a1a1d'],a:[.98,.96,.94,.92],aw:['#17171a','#232327','#323237'],am:['#2b2b2f','#39393e','#4a4a50'],ny:['#77777e','#bdbdc3','#ffffff'],hj:'#d2d2d7',hk:[.26,.46],ct:'#a5a5ac',kb:['#1f1f23','#2b2b30','#0e0e10','#050506'],ps:['#a9a9b1','#000000','#6c6c74'],db:['#4c4c53','#232327']}];
+const BDW=[{l:['#55555a','#77777d','#939398','#b0b0b5'],a:[.98,.96,.93,.9],aw:[[38,38,42],[98,98,104]],am:[[112,112,118],[172,172,177]],aj:[[74,74,80],[142,142,148]],hj:'#ffffff',hk:[.4,.72],ct:'#3f3f45',kb:['#35353a','#57575e','#2c2c30','#17171a'],ps:['#b9b9c0','#0c0c0e','#7d7d85'],db:['#85858b','#66666c'],ag:['#85858b','#ffffff']},
+  {l:['#2a2a2e','#242428','#1d1d20','#18181b'],a:[.98,.96,.94,.92],aw:[[15,15,17],[62,62,68]],am:[[34,34,38],[84,84,90]],aj:[[28,28,31],[88,88,95]],hj:'#d2d2d7',hk:[.24,.44],ct:'#a5a5ac',kb:['#1f1f23','#2b2b30','#0e0e10','#050506'],ps:['#a9a9b1','#000000','#6c6c74'],db:['#4c4c53','#232327'],ag:['#8d8d94','#d6d6db']}];
 const acak=b=>{let s=b;return()=>(s=(s*16807)%2147483647)/2147483647};
 let BDB=null;
 // Urutan badai. Tingkatnya mengikuti tenggat: dua hari lagi hanya sampai gerimis, besok sampai kilat, dan hari terakhir sampai puting beliung.
@@ -2293,54 +2293,61 @@ const BDT={angin:[0,[[0,0],[3,.3]],[[0,0],[3,.3],[10,.32],[14,.5]],[[0,0],[3,.3]
   // Gemuruh berpendar redup, kilat menyala singkat, dan yang bertanda 2 menyambar
   tanda:[0,[],[[6.2,0],[8.6,0],[11.700,1],[13.600,2],[16.800,1]],[[6.2,0],[8.6,0],[11.700,1],[13.600,2],[15.400,0]]]};
 const bdKurva=(t,P)=>{for(let i=1;i<P.length;i++)if(t<P[i][0]){const a=P[i-1],b=P[i];return a[1]+(b[1]-a[1])*halus((t-a[0])/(b[0]-a[0]))}return P[P.length-1][1]};
-// Langit gelap, tirai hujan, dan tiga lapis awan dilukis sekali saat badai datang. Setelah itu cukup digeser dan dipudarkan oleh kartu grafis
-function bdBahan(){const G=GM,z=G.bs,cr=gmCerah()?0:1,W=G.W,H=G.H,k=W<620,Lb=Math.ceil(W*1.700),d=Math.min(k?2:1.5,devicePixelRatio||1),rn=z.tk===1,ky=[W,H,cr,d,rn].join();if(BDB&&BDB.ky===ky&&BDB.el.isConnected)return BDB;const w=BDW[cr],R=acak(977),kv=(a,b,c)=>{const e=document.createElement('canvas');e.width=Math.ceil(a*c);e.height=Math.ceil(b*c);const g=e.getContext('2d');g.scale(c,c);return [e,g]};
-  const T=k?58:80,[la,g]=kv(W,H,.25),[tr,h]=kv(W,H,.4);{const q=g.createLinearGradient(0,0,0,H);[0,.24,.6,1].forEach((p,i)=>q.addColorStop(p,w.l[i]+Math.round(w.a[i]*255).toString(16).padStart(2,'0')));g.fillStyle=q;g.fillRect(0,0,W+9,H+9);
-    // Tirai hujan di kejauhan
-    for(let i=0;i<W/15;i++){const x=R()*(W+H*.4)-H*.3,l=5+R()*26,q=h.createLinearGradient(0,T*.5,0,H);q.addColorStop(0,w.hj+'00');q.addColorStop(.25,w.hj+(cr?'14':'26'));q.addColorStop(1,w.hj+'00');h.fillStyle=q;h.beginPath();h.moveTo(x+H*.34,0);h.lineTo(x+H*.34+l,0);h.lineTo(x+l*1.300,H);h.lineTo(x,H);h.fill()}}
-  // Lapis awan: gumpalan bulat yang rapat, makin tipis di kedua ujungnya supaya datang dan perginya berupa barisan awan
-  const tebal=x=>halus((x-4)/(W*.26))*halus((Lb-x)/(W*.34)),L=[2,1,0].map(j=>{const P=[],l=k?[15,13,12][j]:[21,18,16][j];for(let x=6+j*8;x<Lb-8;x+=l*(.75+R()*.55)){const t=tebal(x);if(t<.05)continue;const r=l*(.72+R()*.62)*(.5+.5*t),y=T*(.34+.17*j)*t+(R()-.5)*T*.13-r*.55;P.push([x,y,r])}
-    const gb=C=>{const [e,g]=kv(Lb,T*1.450,d),q=g.createLinearGradient(0,0,0,T*(.5+.2*j));q.addColorStop(0,C[0]);q.addColorStop(1,C[1]);g.fillStyle=q;g.beginPath();for(const [x,y,r] of P){g.moveTo(x+r,y);g.arc(x,y,r,0,6.284);g.rect(x-r*.94,-4,r*1.880,Math.max(0,y+4))}g.fill();
-      // Cahaya lembut di sisi kiri tiap gumpalan memberi volume
-      g.save();g.clip();g.globalAlpha=.45;for(const [x,y,r] of P){const q=g.createRadialGradient(x-r*.35,y-r*.1,r*.1,x-r*.1,y,r);q.addColorStop(0,C[2]);q.addColorStop(1,C[2]+'00');g.fillStyle=q;g.beginPath();g.arc(x,y,r,0,6.284);g.fill()}g.restore();return e};
-    const a=rn?w.am:w.aw,n=w.ny;return {j,e:gb([a[Math.max(0,j-1)],a[j],j<2?a[j+1]:w.ny[0]]),n:gb([n[Math.max(0,j-1)],n[j],'#ffffff'])}});
-  const r=k?130:220,kt=kv(2*r,T*1.450,1),D=G.el.querySelector('.bdw');D.replaceChildren();const pasang=(e,a,b)=>{e.style.width=a+'px';e.style.height=b+'px';D.append(e);return e};pasang(la,W,H).style.opacity=0;pasang(tr,W,H).style.opacity=0;if(G.hj)D.append(G.hj);for(const a of L){pasang(a.e,Lb,T*1.450).style.transform=`translate3d(${W+20}px,0,0)`}pasang(kt[0],2*r,T*1.450).style.opacity=0;
-  return BDB={ky,el:D,w,la,tr,L,Lb,T,d,r,t:kt}}
-// Letak tiap lapis awan: berdatangan dari kanan satu per satu, melayang pelan, lalu menyingkir ke kiri saat badai reda
-const bdLetak=j=>{const G=GM,z=G.bs,W=G.W,u=Math.max(0,Math.min(1,(z.t-2-(2-j)*.9)/6)),v=z.rd==null?0:Math.max(0,Math.min(1,(z.t-z.rd-.5-j*.4)/5.400));return W*1.020-W*1.260*(1-(1-u)**1.900)-(3+j)*Math.max(0,z.t-9)*.8-v*v*(W*1.700)};
-// Gemuruh: awan berpendar redup dari dalam dan menggembung pelan. Kilat: nyala singkat di bawah setengah detik, sambaran kedua lebih terang
-function bdNyala(jn,x){const G=GM,b=bdBahan(),[,h]=b.t,r=b.r,t=b.T*1.450;G.kx=x;G.kt={t:0,jn,x,j:.11+Math.random()*.05,a:.5+Math.random()*.2,s:.075+Math.random()*.03,v:0};
-  h.globalCompositeOperation='source-over';h.clearRect(0,0,2*r,t);for(const a of b.L)h.drawImage(a.n,bdLetak(a.j)+r-x,0,b.Lb,t);h.globalCompositeOperation='destination-in';const q=h.createRadialGradient(r,b.T*.45,0,r,b.T*.45,r);q.addColorStop(0,'#000');q.addColorStop(.35,'rgba(0,0,0,.6)');q.addColorStop(1,'rgba(0,0,0,0)');h.fillStyle=q;h.fillRect(0,0,2*r,t);
-  if(jn===2)gmPetir(x,G.kt.j,G.W<620?30:44);else if(!jn){const A=G.L.filter(o=>o.y<=0&&!(o.jt>0)&&!(o.tb>0)&&!(o.jr>0)&&!(o.gn>0)&&o.s!=='ngantuk'&&o.s!=='sampai');if(A.length&&!G.td)gmLompat(A[Math.random()*A.length|0],120)}}
+// Tekstur awan: derau halus bertumpuk yang dibentuk menjadi gumpalan, tebal di atas dan sobek-sobek di tepi bawahnya
+const bdDerau=(()=>{const P=new Uint8Array(512),R=acak(4177);for(let i=0;i<256;i++)P[i]=i;for(let i=255;i>0;i--){const j=R()*(i+1)|0,t=P[i];P[i]=P[j];P[j]=t}for(let i=0;i<256;i++)P[256+i]=P[i];
+  // Derau gradien: arah di tiap titik kisi diundi, jadi teksturnya tidak bergaris mengikuti kisi
+  const GX=new Float32Array(256),GY=new Float32Array(256);for(let i=0;i<256;i++){const a=R()*6.2832;GX[i]=Math.cos(a);GY[i]=Math.sin(a)}
+  return (x,y)=>{const a=Math.floor(x),b=Math.floor(y),u=x-a,v=y-b,p=u*u*u*(u*(u*6-15)+10),q=v*v*v*(v*(v*6-15)+10),A=a&255,B=b&255,k=P[A]+B,l=P[A+1]+B,i=P[k],j=P[l],m=P[k+1],n=P[l+1],c=GX[i]*u+GY[i]*v,d=GX[j]*(u-1)+GY[j]*v,e=GX[m]*u+GY[m]*(v-1),f=GX[n]*(u-1)+GY[n]*(v-1),h=c+(d-c)*p;return .5+.72*(h+(e+(f-e)*p-h)*q)}})();
+const bdMedan=(w,h,c,ox,T)=>{const F=new Float32Array(w*h),B=F.B=new Float32Array(w*h);for(let j=0;j<h;j++)for(let i=0;i<w;i++){const x=i/c+ox,y=j/c,a=(bdDerau(x/90,y/70+9)-.5)*22,b=(bdDerau(x/80+40,y/60)-.5)*16,X=x+a,Y=y+b;let m=0,n=.5*bdDerau(X/120,Y/78),g=.34,q=X/50,r=Y/42;for(let o=0;o<4;o++){const v=2*bdDerau(q+o*17.300,r+o*31.700)-1;n+=g*Math.min(1,Math.sqrt(v*v+.012)*1.600);g*=.42;if(o<3)m=n;const t=q*1.640-r*1.240;r=q*1.240+r*1.640;q=t}F[j*w+i]=n*1.450+.72-1.020*Math.pow(y/T,1.500);B[j*w+i]=m}return F};
+// Langit gelap dan dua lapis awan dilukis sekali saat badai datang. Tiap lapis punya dua tingkat ketebalan dari tekstur yang sama,
+// jadi awannya terlihat menebal di tempat, bukan datang bergeser. Setelah itu cukup digerakkan dan dipudarkan oleh kartu grafis
+function bdBahan(){const G=GM,z=G.bs,cr=gmCerah()?0:1,W=G.W,H=G.H,k=W<620,Lb=Math.ceil(W+380),rn=z.tk===1,ky=[W,H,cr,rn].join();if(BDB&&BDB.ky===ky&&BDB.el.isConnected)return BDB;const w=BDW[cr],kv=(a,b,c)=>{const e=document.createElement('canvas');e.width=Math.ceil(a*c);e.height=Math.ceil(b*c);const g=e.getContext('2d');g.scale(c,c);return [e,g]};
+  const T=k?58:80,Ta=T*1.900,c=k?.62:.5,[la,g]=kv(W,H,.25),[cy,h]=kv(8,H,.5);{const q=g.createLinearGradient(0,0,0,H);[0,.24,.6,1].forEach((p,i)=>q.addColorStop(p,w.l[i]+Math.round(w.a[i]*255).toString(16).padStart(2,'0')));g.fillStyle=q;g.fillRect(0,0,W+9,H+9);const p=h.createLinearGradient(0,0,0,H);p.addColorStop(0,'rgba(255,255,255,.62)');p.addColorStop(.35,'rgba(255,255,255,.26)');p.addColorStop(1,'rgba(255,255,255,0)');h.fillStyle=p;h.fillRect(0,0,9,H+9)}
+  const L=[1,0].map(j=>{const nw=Math.ceil(Lb*c),nh=Math.ceil(Ta*c),F=bdMedan(nw,nh,c,j?900:0,T*(j?1.180:.980)),C=rn?w.am:j?w.aj:w.aw,sm=v=>v<=0?0:v>=1?1:v*v*(3-2*v);
+    const lukis=(th,nyala)=>{const [e,g]=kv(Lb,Ta,c),I=g.createImageData(nw,nh),D=I.data;for(let y=0;y<nh;y++)for(let x=0;x<nw;x++){const i=y*nw+x,d=F[i],o=i*4,t=sm((d-th)/.62),M=F.B,e0=M[i],q=M[Math.max(0,y-4)*nw+Math.max(0,x-3)],r=M[Math.max(0,y-1)*nw+Math.max(0,x-1)],
+        // Sisi yang menghadap cahaya lebih terang, bagian yang tebal lebih gelap
+        b=Math.max(0,Math.min(1,.2+(e0-.3)*.85+(e0-q)*1.100+(e0-r)*.8)),f=Math.max(0,Math.min(1,(1-t)*.62+b*.55-.08));
+      if(nyala){const v=120+135*Math.min(1,(1-t)*.5+b*.85);D[o]=D[o+1]=D[o+2]=v}else for(let m=0;m<3;m++)D[o+m]=C[0][m]+(C[1][m]-C[0][m])*f;
+      D[o+3]=255*sm((d-th)/.3)*(1-sm((y/nh-.86)/.14))}g.putImageData(I,0,0);return e};
+    return {j,a:lukis(.98),b:lukis(.46),n:lukis(.46,1)}});
+  const r=k?105:185,D=G.el.querySelector('.bdw');D.replaceChildren();const pasang=(e,a,b)=>{e.style.width=a+'px';e.style.height=b+'px';e.style.opacity=0;D.append(e);return e};pasang(la,W,H);pasang(cy,W,H);if(G.hj)D.append(G.hj);for(const a of L){pasang(a.a,Lb,Ta);pasang(a.b,Lb,Ta)}const N=[0,1,2].map(()=>{const q=kv(2*r,Ta,1);pasang(q[0],2*r,Ta);return q});
+  return BDB={ky,el:D,w,la,cy,L,Lb,T,Ta,r,N}}
+// Awan melayang pelan ke kiri, lapis depan sedikit lebih cepat
+const bdLetak=j=>-GM.bs.t*(j?5:8.500);
+// Cahaya di dalam awan terdiri dari tiga titik yang menyala bergantian, jadi kilatnya merambat di sela gumpalan, bukan satu lingkaran lampu.
+// Gemuruh: tiga nyala redup yang menyusul satu sama lain. Kilat: nyala singkat di bawah setengah detik. Yang bertanda 2 menyambar
+function bdNyala(jn,x){const G=GM,b=bdBahan(),r=b.r,R=Math.random,d=R()<.5?-1:1;G.kx=x;const A=jn?[[0,0,1],[d*r*(.55+R()*.3),.05,.62],[-d*r*(.5+R()*.4),.1,.45]]:[[0,0,.34],[d*r*(.6+R()*.4),.24,.5],[d*r*(1.200+R()*.5),.62,.3]];
+  const k=G.kt={t:0,jn,x,j:.1+R()*.05,a:.5+R()*.2,s:.08+R()*.03,v:0,A:A.map(([dx,t,p],i)=>{const X=x+dx,[,h]=b.N[i];h.globalCompositeOperation='source-over';h.clearRect(0,0,2*r,b.Ta);for(const a of b.L)h.drawImage(a.n,bdLetak(a.j)+r-X,0,b.Lb,b.Ta);h.globalCompositeOperation='destination-in';const q=h.createRadialGradient(0,0,0,0,0,r);q.addColorStop(0,'#000');q.addColorStop(.3,'rgba(0,0,0,.62)');q.addColorStop(.65,'rgba(0,0,0,.18)');q.addColorStop(1,'rgba(0,0,0,0)');h.save();h.translate(r,b.T*(.45+R()*.35));h.scale(1,.62);h.fillStyle=q;h.fillRect(-2*r,-4*r,4*r,8*r);h.restore();return {x:X,l:bdLetak(0),t,p,f:9+R()*5}})};
+  if(jn===2)gmPetir(x,k.j,b.T*.55);else if(!jn){const A=G.L.filter(o=>o.y<=0&&!(o.jt>0)&&!(o.tb>0)&&!(o.jr>0)&&!(o.gn>0)&&o.s!=='ngantuk'&&o.s!=='sampai');if(A.length&&!G.td)gmLompat(A[Math.random()*A.length|0],120)}}
 function gmKilat(dt){const G=GM,z=G.bs,k=G.kt;if(z&&z.rd==null){const P=BDT.tanda[z.tk],a=G.s+20,b=G.W-G.e-50,X=()=>{let x=a+Math.random()*(b-a);if(Math.abs(x-(G.kx??-999))<G.W*.22)x=a+Math.random()*(b-a);return x};
     if(z.iq<P.length&&z.t>=P[z.iq][0])bdNyala(P[z.iq++][1],X());
     // Selama puting beliung lewat, kilat menyusul sesekali di belakangnya dan gemuruh menyala di dalam badannya
     else if(G.td&&(G.kn=(G.kn??1.600)-dt)<=0){G.kn=1.900+Math.random()*1.300;z.ik=(z.ik||0)+1;const c=G.td.x+G.td.R;if(z.ik%2)G.td.ny={t:0,u:.2+Math.random()*.5};else{const e=b-c>60;bdNyala(z.ik%4===0&&e?2:1,e?c+Math.random()*(b-c):X())}}}
-  if(!k)return;k.t+=dt;if(!k.jn){k.v=.42*Math.max(0,Math.sin(Math.PI*Math.min(1,k.t/.7)))+.55*Math.max(0,Math.sin(Math.PI*Math.max(0,Math.min(1,(k.t-.55)/.9))));if(k.t>1.5)G.kt=null;return}
-  const S=(t,a,s)=>t<0?0:a*Math.min(1,t/.025)*Math.exp(-Math.max(0,t-.025)/s);k.v=Math.min(1,S(k.t,k.a,.045)+S(k.t-k.j,1,k.s));if(k.t>k.j+k.s*5)G.kt=null}
+  if(!k)return;k.t+=dt;if(!k.jn){for(const q of k.A){const t=k.t-q.t;q.v=t<0?0:q.p*Math.min(1,t/.09)*Math.exp(-Math.max(0,t-.09)/.26)*(.72+.28*Math.sin(t*q.f*3))}k.v=0;if(k.t>1.900)G.kt=null;return}
+  const S=(t,a,s)=>t<0?0:a*Math.min(1,t/.02)*Math.exp(-Math.max(0,t-.02)/s),N=t=>Math.min(1,S(t,k.a,.04)+S(t-k.j,1,k.s));k.v=N(k.t);for(const q of k.A)q.v=q.p*N(k.t-q.t);if(k.t>k.j+k.s*5+.1)G.kt=null}
 // Petir menyambar sampai garis tanah salah satu lintasan. Kucing tidak pernah kena, yang dekat hanya kaget
-// Jalurnya dipatahkan berulang di titik tengah supaya patahannya alami, lalu bercabang dan meruncing
-function gmPetir(x,j,y0){const G=GM,L=[...G.L].sort(()=>Math.random()-.5),o=L.find(z=>G.L.slice(0,G.L.indexOf(z)+1).every(q=>Math.abs(q.px-x)>46));if(!o)return;const y1=o.lt+o.lh-13,R=Math.random,x1=x-(y1-y0)*(.04+R()*.14);
-  const patah=(P,g)=>{while(g>2.200){const Q=[P[0]];for(let i=1;i<P.length;i++){const a=P[i-1],b=P[i];Q.push([(a[0]+b[0])/2+(R()-.5)*g,(a[1]+b[1])/2+(R()-.5)*g*.35],b)}P=Q;g*=.52}return P},P=patah([[x,y0],[x1,y1]],Math.min(54,(y1-y0)*.3)),C=[];
-  for(let i=0,n=y1-y0>150?3:y1-y0>80?2:1;i<n;i++){const q=P[Math.floor(P.length*(.18+.5*(i+R()*.6)/n))],d=i%2?1:-1,l=(y1-q[1])*(.28+R()*.25);if(l>16)C.push(patah([q,[q[0]+d*l*(.55+R()*.5),q[1]+l]],l*.26))}
-  G.pt={t:-j,P,C,x:x1,y:y1,o}}
+// Jalurnya melangkah turun dengan patahan tajam yang panjangnya berbeda-beda, lalu bercabang dan beranting makin tipis
+function gmPetir(x,j,y0){const G=GM,L=[...G.L.slice(1).sort(()=>Math.random()-.5),G.L[0]],o=L.find(z=>G.L.slice(0,G.L.indexOf(z)+1).every(q=>Math.abs(q.px-x)>46));if(!o)return;const y1=o.lt+o.lh-13,R=Math.random,B=[],jalan=(x,y,ar,pj,tb,tk)=>{const P=[[x,y]];let s=0,m=ar;while(s<pj){const l=(tk?4:5)+R()*(tk?9:13);m+=(R()-.5)*1.500;m=ar+(m-ar)*.55;const a=m+(R()-.5)*.9;x+=Math.sin(a)*l;y+=Math.cos(a)*l;if(!tk&&y>=y1){P.push([x+(R()-.5)*3,y1]);break}if(y>y1-6&&tk)break;P.push([x,y]);s+=l;
+    if(tk<2&&s>pj*.1&&s<pj*.82&&B.length<(G.W<620?7:11)&&R()<(tk?.1:.17)){const d=R()<.5?-1:1;jalan(x,y,ar+d*(.5+R()*.55),(y1-y)*(tk?.22:.3+R()*.3),tb*(tk?.5:.42),tk+1)}}
+    if(P.length>1)B.push({P,w:tb,tk});return P},P=jalan(x,y0,(R()-.5)*.3,(y1-y0)*2,2.900,0);
+  G.pt={t:-j,B,x:P[P.length-1][0],y:y1,o}}
 // Suasana di dalam rombongan badai: langit gelap, hujan, cipratan, awan, petir, lalu kertas yang terbawa angin. Bintang jatuh juga digambar di sini. Kanvasnya disembunyikan saat tidak ada yang digambar
 function gmCuaca(dt){const G=GM,W=G.W,H=G.H,k=W<620,z=G.bs,tj=z?1:0;G.hi=(G.hi||0)+(tj-(G.hi||0))*(1-Math.exp(-dt*(tj?1.100:.9)));if(G.hi<.01&&!tj)G.hi=0;
   const malam=G.el.dataset.w==='malam';if(malam&&!z&&!G.hi){G.bj=(G.bj??3+Math.random()*4)-dt;if(G.bj<=0){G.bj=7+Math.random()*9;const d=Math.random()<.5?-1:1;G.js={t:0,x:d<0?W*(.45+Math.random()*.4):W*(.12+Math.random()*.3),y:6+Math.random()*16,d,l:k?84:150}}}
-  let c=G.hj;if(!c||!c.isConnected){if(!G.hi&&!G.pt&&!G.js)return;c=G.hj=document.createElement('canvas');c.className='hjn';c.setAttribute('aria-hidden','true');const D=G.el.querySelector('.bdw');D.insertBefore(c,D.children[1]||null)}
+  let c=G.hj;if(!c||!c.isConnected){if(!G.hi&&!G.pt&&!G.js)return;c=G.hj=document.createElement('canvas');c.className='hjn';c.setAttribute('aria-hidden','true');const D=G.el.querySelector('.bdw');D.insertBefore(c,D.children[2]||null)}
   if(!G.hi&&!G.pt&&!G.js){gmKosong(c);return}const g=gmKanvas(c,k?1.500:1.150),I=G.hi;g.lineCap='round';
   if(G.js){const s=G.js;s.t+=dt;const u=s.t/.95;if(u>=1)G.js=null;else{const e=1-(1-u)**2,a=Math.sin(Math.PI*Math.min(1,u*1.050)),x=s.x+s.d*s.l*e,y=s.y+s.l*.3*e,n=8,p=(k?40:66)*Math.min(1,u*4);g.strokeStyle='#fff';for(let i=0;i<n;i++){g.globalAlpha=a*.9*(1-i/n)**1.700;g.lineWidth=1.900*(1-i/n)+.3;g.beginPath();g.moveTo(x-s.d*p*i/n*.958,y-p*i/n*.287);g.lineTo(x-s.d*p*(i+1)/n*.958,y-p*(i+1)/n*.287);g.stroke()}}}
-  if(z){const b=bdBahan(),w=b.w,kt=G.kt,ny=kt&&kt.jn?kt.v:0;bdAngin(g,dt);
-    if(ny>.01){const r=k?230:400,q=g.createRadialGradient(0,0,0,0,0,r);q.addColorStop(0,'rgba(255,255,255,.6)');q.addColorStop(.45,'rgba(255,255,255,.2)');q.addColorStop(1,'rgba(255,255,255,0)');g.save();g.translate(kt.x,b.T*.5);g.globalAlpha=ny;g.fillStyle=q;g.fillRect(-r,-b.T,2*r,r+b.T);g.restore()}
+  if(z){const b=bdBahan(),w=b.w,kt=G.kt;bdAngin(g,dt);
     // Hujan: gerimis tegak dan jarang, lalu makin rapat dan makin miring saat anginnya kencang
-    if(z.H>.01){const N=k?76:160,V=G.hr||(G.hr=[...Array(160)].map((_,i)=>({x:Math.random(),y:Math.random(),z:i%3?0:1,v:.85+Math.random()*.3,h:Math.random()}))),mr=.1+.38*z.A,pj=.5+.5*z.H;g.strokeStyle=w.hj;
-      for(const j of [0,1]){g.globalAlpha=w.hk[j];g.lineWidth=j?1.400:.9;g.beginPath();for(let i=0;i<N;i++){const q=V[i];if(q.z!==j)continue;const v=(j?980:720)*q.v*(.62+.38*z.H);q.y+=v*dt/(H+50);q.x-=v*mr*dt/(W+260);if(q.y>1){q.y-=1;q.x=Math.random()}if(q.x<0)q.x+=1;const x=q.x*(W+260)-40,y=q.y*(H+50)-25,l=(j?24:15)*q.v*pj;if(y<b.T*.5||z.H<=q.h)continue;g.moveTo(x,y);g.lineTo(x+mr*l,y-l)}g.stroke()}}
+    if(z.H>.01){const N=k?130:280,V=G.hr||(G.hr=[...Array(280)].map((_,i)=>({x:Math.random(),y:Math.random(),z:i%7<3?2:i%7<5?0:1,v:.85+Math.random()*.3,h:Math.random()}))),mr=.1+.38*z.A,pj=.5+.5*z.H;g.strokeStyle=w.hj;
+      for(const j of [2,0,1]){g.globalAlpha=j===2?w.hk[0]*.62:w.hk[j];g.lineWidth=j===1?1.300:j?.7:.9;g.beginPath();for(let i=0;i<N;i++){const q=V[i];if(q.z!==j)continue;const v=(j===1?980:j?520:720)*q.v*(.62+.38*z.H);q.y+=v*dt/(H+50);q.x-=v*mr*dt/(W+260);if(q.y>1){q.y-=1;q.x=Math.random()}if(q.x<0)q.x+=1;const x=q.x*(W+260)-40,y=q.y*(H+50)-25,l=(j===1?24:j?9:15)*q.v*pj;if(y<b.T*.5||z.H<=q.h)continue;g.moveTo(x,y);g.lineTo(x+mr*l,y-l)}g.stroke()}}
     // Cipratan di garis tanah
     const C=G.ci||(G.ci=[]);G.cw=(G.cw||0)+dt*z.H*(k?22:44);while(G.cw>1){G.cw--;const o=G.L[Math.random()*G.L.length|0];C.push({x:G.s+Math.random()*(W-G.s),y:o.lt+o.lh-13,t:0,b:.7+Math.random()*.6})}
     g.strokeStyle=w.ct;g.lineWidth=1.200;for(let m=0;m<3;m++){g.globalAlpha=.7*(1-m/3);g.beginPath();for(const q of C){const u=q.t/.3;if((u*3|0)!==m)continue;const e=u*q.b;g.moveTo(q.x-2-5*e,q.y-2-7*e+6*e*u);g.lineTo(q.x-1-2.500*e,q.y-1-3*e);g.moveTo(q.x+2+5*e,q.y-2-7*e+6*e*u);g.lineTo(q.x+1+2.500*e,q.y-1-3*e);if(u>.3){g.moveTo(q.x+6*e,q.y);g.ellipse(q.x,q.y,6*e,1.500*e,0,0,6.284)}}g.stroke()}for(const q of C)q.t+=dt;G.ci=C.filter(q=>q.t<.3);
     if(G.pt)bdPetir(g,dt,k);
-    b.la.style.opacity=z.L.toFixed(3);b.tr.style.opacity=(z.H*z.H).toFixed(3);const gm=kt&&!kt.jn?kt.v:0;for(const a of b.L)a.e.style.transform=`translate3d(${bdLetak(a.j).toFixed(1)}px,0,0) scale(1,${(1+gm*(.05+.03*a.j)).toFixed(4)})`;
-    const e=b.t[0],v=kt?kt.v:0;e.style.opacity=v<.01?0:v.toFixed(3);if(v>=.01)e.style.transform=`translate3d(${(kt.x-b.r).toFixed(1)}px,0,0) scale(1,${(1+gm*.08).toFixed(4)})`}
+    // Awan tipis muncul dulu, lalu menebal di tempat. Saat reda urutannya dibalik
+    b.la.style.opacity=z.L.toFixed(3);const rd=z.rd==null?-9:z.t-z.rd,tk=(a,b,c,d)=>(halus((z.t-a)/b)*(1-halus((rd-c)/d))).toFixed(3),y=(-10*(1-halus((z.t-2)/6))).toFixed(1);for(const a of b.L){const q=`translate3d(${bdLetak(a.j).toFixed(1)}px,${y}px,0)`;a.a.style.transform=a.b.style.transform=q;a.a.style.opacity=tk(2+(a.j?0:1.200),3,2.600,3);a.b.style.opacity=tk(4+(a.j?0:1.300),3.800,.6+(a.j?.8:0),3.200)}
+    b.N.forEach(([e],i)=>{const q=kt&&kt.A[i],v=q?q.v||0:0;e.style.opacity=v<.01?0:v.toFixed(3);if(v>=.01)e.style.transform=`translate3d(${(q.x-b.r+bdLetak(0)-q.l).toFixed(1)}px,${y}px,0)`});b.cy.style.opacity=kt&&kt.v>.01?(kt.v*(gmCerah()?.55:.34)).toFixed(3):0}
   else G.pt=null;
   // Kertas dan daun: beberapa lembar saat angin baru datang, makin banyak dan kencang menjelang puting beliung
   if(I){const A=z?z.A:0,K=G.kr||(G.kr=[...Array(k?6:12)].map((_,i)=>({x:W+20+Math.random()*W*1.300,y:.16+.76*Math.random(),v:150+Math.random()*130,q:Math.random()*6,j:[0,1,4,0,1,4][i%6],s:(k?.66:.86)*(.8+Math.random()*.4)})));
@@ -2348,10 +2355,10 @@ function gmCuaca(dt){const G=GM,W=G.W,H=G.H,k=W<620,z=G.bs,tj=z?1:0;G.hi=(G.hi||
   g.globalAlpha=1}
 // Petir: turun dari awan, menyala dua kali, lalu meredup. Batangnya meruncing ke bawah dan cabangnya lebih tipis
 function bdPetir(g,dt,k){const G=GM,p=G.pt,t0=p.t;p.t+=dt;if(t0<0&&p.t>=0)for(const o of G.L)if(Math.abs(o.px-p.x)<(k?90:190)&&o.y<=0&&!(o.jt>0)&&!(o.tb>0)&&!(o.jr>0)&&!(o.gn>0)&&o.s!=='ngantuk'&&o.s!=='sampai')gmLompat(o,130);
-  if(p.t>.5){G.pt=null;return}if(p.t<0)return;const a=p.t<.07?1:p.t<.11?.4:p.t<.19?1:Math.max(0,1-(p.t-.19)/.3),m=Math.min(1,p.t/.05);g.lineJoin='round';
-  // Batang bercahaya: pita yang melebar di atas dan lancip di ujungnya
-  const pita=(Q,w0,w1)=>{const n=Math.max(2,Math.ceil(Q.length*m)),A=[],B=[];for(let i=0;i<n;i++){const u=Q[Math.max(0,i-1)],v=Q[Math.min(n-1,i+1)],dx=v[0]-u[0],dy=v[1]-u[1],l=Math.hypot(dx,dy)||1,w=(w0+(w1-w0)*i/(n-1))/2;A.push([Q[i][0]-dy/l*w,Q[i][1]+dx/l*w]);B.unshift([Q[i][0]+dy/l*w,Q[i][1]-dx/l*w])}g.beginPath();[...A,...B].forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();g.fill()};
-  if(gmCerah()){g.fillStyle='#2c2c30';g.globalAlpha=a*.3;pita(p.P,7,4.500);for(const q of p.C)pita(q,4.500,1.500)}g.fillStyle='#fff';for(const [w,z] of [[28,.08],[16,.14],[8,.26]]){g.globalAlpha=a*z;pita(p.P,w,w*.5)}for(const q of p.C){g.globalAlpha=a*.16;pita(q,7,2)}g.fillStyle='#fff';g.globalAlpha=a;pita(p.P,3.600,1.300);g.globalAlpha=a*.9;for(const q of p.C)pita(q,1.900,.3);
+  if(p.t>.5){G.pt=null;return}if(p.t<0)return;const a=p.t<.07?1:p.t<.11?.4:p.t<.19?1:Math.max(0,1-(p.t-.19)/.3),m=Math.min(1,p.t/.05);
+  // Tiap ruas ditumpuk dari cahaya lebar yang samar sampai inti putih yang tipis. Ranting muncul sekejap lalu padam lebih dulu dari batangnya
+  const gr=(q,w,al)=>{const n=Math.max(2,Math.ceil(q.P.length*(q.tk?1:m)));g.globalAlpha=al;g.lineWidth=w;g.beginPath();for(let i=0;i<n;i++)i?g.lineTo(q.P[i][0],q.P[i][1]):g.moveTo(q.P[i][0],q.P[i][1]);g.stroke()},rt=m<1?0:Math.max(0,1-Math.max(0,p.t-.16)/.16);g.strokeStyle='#fff';g.lineJoin='miter';g.miterLimit=3;
+  for(const q of p.B){const c=q.tk?rt*a:a;if(c<.02)continue;if(!q.tk){gr(q,22,c*.05);gr(q,13,c*.09);gr(q,7,c*.17)}else if(q.tk===1)gr(q,6,c*.1);gr(q,Math.max(.6,q.w*(.7+.3*a)),c)}
   if(m<1)return;const e=Math.min(1,p.t/.35),r=k?40:62;g.save();g.translate(p.x,p.y);g.scale(1,.28);const q=g.createRadialGradient(0,0,0,0,0,r);q.addColorStop(0,'rgba(255,255,255,.95)');q.addColorStop(.35,'rgba(255,255,255,.4)');q.addColorStop(1,'rgba(255,255,255,0)');g.globalAlpha=a;g.fillStyle=q;g.fillRect(-r,-r,2*r,2*r);g.restore();
   g.strokeStyle='#fff';g.globalAlpha=(1-e)*.9;g.lineWidth=1.400;g.beginPath();for(let i=0;i<6;i++){const q=Math.PI*(1.120+.76*i/5),r=6+22*e;g.moveTo(p.x+Math.cos(q)*r*.55,p.y+Math.sin(q)*r*.55);g.lineTo(p.x+Math.cos(q)*r,p.y+Math.sin(q)*r)}g.stroke()}
 // Kepulan debu dari kaki kucing yang sedang berlari
@@ -2361,9 +2368,12 @@ function gmJejak(dt){const G=GM,c=G.el.querySelector('.bdi');if(!c)return;let ad
   if(G.td||(!ada&&!G.jj))return;G.jj=ada;if(!ada){gmKosong(c);return}let a=1e4,b=0;for(const o of G.L)for(const q of o.db){a=Math.min(a,q.x);b=Math.max(b,q.x)}const g=gmKanvas(c,1.5,a-10,b+10);const gel=G.el.classList.contains('mlm')||document.documentElement.dataset.tema!=='terang';
   for(const o of G.L){const by=o.lt+o.lh-13,D=o.db.map(q=>{const k=q.t/.62,z=Math.sin(Math.PI*Math.pow(k,.6));return [q.x,by-1-q.r*.5*z-k*7,Math.max(0,q.r*z*1.25)]}).filter(q=>q[2]>.3);
     if(D.length){g.fillStyle=gel?'#9a9ba3':'#a9a9b2';for(const q of D){g.beginPath();g.arc(q[0],q[1],q[2]+1.3,0,7);g.fill()}g.fillStyle=gel?'#3a3b42':'#fff';for(const q of D){g.beginPath();g.arc(q[0],q[1],q[2],0,7);g.fill()}}}}
-// Garis angin yang meruncing di kedua ujungnya. Sedikit saja, makin jelas saat anginnya kencang
-function bdAngin(g,dt){const G=GM,z=G.bs,W=G.W,H=G.H,n=14;g.fillStyle=gmCerah()?z.L>.6?'#fff':'#535358':'#e4e4e8';z.S.forEach((a,i)=>{a.x-=a.v*(.55+.7*z.A)*dt;if(a.x<-a.l-20){if(z.A<.08||i>=z.S.length*(.35+.7*z.A))return;a.x=W+Math.random()*220;a.y=.2+.74*Math.random()}
-  const y=a.y*H,s=halus((a.x+a.l-G.s)/110)*Math.min(1,z.A*2.200);if(s<.02)return;g.globalAlpha=(.2+.22*z.A)*s;g.beginPath();const F=i=>{const x=a.x+a.l*i/n;return [x,y+Math.sin(x/34+a.p)*4]},w=i=>1.150*Math.sin(Math.PI*i/n);for(let i=0;i<=n;i++){const q=F(i);i?g.lineTo(q[0],q[1]-w(i)):g.moveTo(q[0],q[1])}for(let i=n;i>=0;i--){const q=F(i);g.lineTo(q[0],q[1]+w(i))}g.fill()});g.globalAlpha=1}
+// Hembusan angin: satu goresan panjang yang mengalir dari kanan ke kiri, kadang melingkar sekali, lalu hilang. Tebal di tengah dan lenyap di kedua ujungnya
+function bdHembus(W,G){const R=Math.random,k=W<620,n=120,l=(k?200:360)*(.75+R()*.5),P=[],f=R()*6,a=.1+R()*.12,c=R()<.5?.42+R()*.22:0,r=(k?8:12)*(.8+R()*.5),lb=6.2832*r/l,ar=R()<.5?-1:1;let x=G.s+(W-G.s)*(.4+R()*.75),y=G.H*(.22+.68*R());
+  // Arahnya diputar sedikit demi sedikit, jadi goresannya selalu mulus termasuk saat melingkar
+  for(let i=0;i<=n;i++){P.push([x,y]);const u=i/n,q=c?halus((u-c+lb*.75)/(lb*1.500)):0,t=Math.PI+Math.sin(u*6+f)*a+ar*q*6.2832;x+=Math.cos(t)*l/n;y+=Math.sin(t)*l/n}return {P,t:0,d:1.300+R()*.5,n}}
+function bdAngin(g,dt){const G=GM,z=G.bs,W=G.W,A=z.A,w=BDB.w;z.S=z.S||[];z.sj=(z.sj??.5)-dt*(.25+A*1.500);if(z.sj<=0&&A>.1){z.sj=.42+Math.random()*.5;z.S.push(bdHembus(W,G))}
+  g.strokeStyle=w.ag[z.L>.55?1:0];g.lineCap='butt';for(const q of z.S){q.t+=dt*(.85+.35*A);const u=q.t/q.d,n=q.n,h=u*1.450,e=h-.45;let p=null;for(let i=0;i<n;i+=2){const v=i/n;if(v<e||v>h)continue;const s=Math.sin(Math.PI*(v-e)/.45),a=q.P[i],b=q.P[Math.min(n,i+2)];if(a[0]<G.s-20)continue;g.globalAlpha=.5*s*Math.min(1,.45+A);g.lineWidth=.5+1.250*s;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(q.P[i+1][0],q.P[i+1][1]);g.lineTo(b[0],b[1]);g.stroke()}}z.S=z.S.filter(q=>q.t<q.d);g.globalAlpha=1}
 function gmBadaiGambar(dt){const G=GM,c=G.el.querySelector('.bdi'),b=G.td;if(!c||(!b&&!G.bg0))return;const W=G.W,H=G.H;G.bg0=!!b;if(!b){gmKosong(c);return}bdBahan();b.dt=dt;const g=gmKanvas(c,1.250,Math.max(0,b.x-b.R*1.700),Math.min(W+80,Math.max(80,b.x+b.R*1.700)));
   g.globalAlpha=1;gmPusar(g,b,H);gmPita(g,b,H,0);for(const s of b.S){s.a+=s.w*dt;s.u-=s.v*dt;if(s.u<.02)s.u=.97;s.q+=dt*4}gmSerpih(g,b,H,0)}
 // Bentuk pusaran: corong yang melebar halus ke awan, makin ke bawah makin ramping dan meliuk

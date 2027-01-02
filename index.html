@@ -413,7 +413,7 @@ footer{color:var(--faint);font-size:13px;padding:28px 0 56px}
 .pk b{font-size:18px;font-weight:600;letter-spacing:-.02em}
 .pk small{color:var(--mute);font-size:13.5px;display:block;margin-top:2px}
 .pk .ft{display:flex;align-items:center;justify-content:space-between;margin-top:auto}
-.pk .pc2{font-size:22px;font-weight:500;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.pc2.wd{font-size:16px;line-height:33px;letter-spacing:-.01em;color:var(--ink2)}
+.pk .pc2{font-size:22px;font-weight:500;letter-spacing:0;font-variant-numeric:tabular-nums}.pc2.wd{font-size:16px;line-height:33px;letter-spacing:-.01em;color:var(--ink2)}
 </style>
 <style>
 .rm2 .th,.rm2 .rr{grid-template-columns:20px 92px minmax(0,1fr) 200px 120px 104px}
@@ -1519,9 +1519,9 @@ const atStart=d=>Date.parse(d+'T00:00:00+07:00'),atEnd=d=>Date.parse(d+'T23:59:5
 const now=Date.now();
 const H=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'],B=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
 const wib=ms=>new Date(ms+TZ);
-const fmtDay=ms=>{const d=wib(ms);return `${H[d.getUTCDay()]}, ${d.getUTCDate()} ${B[d.getUTCMonth()]}`};
-const fmtShort=ms=>{const d=wib(ms);return `${d.getUTCDate()} ${B[d.getUTCMonth()].slice(0,3)}`};
-const fmtRange=(a,b)=>{const x=wib(a),y=wib(b);return x.getUTCMonth()===y.getUTCMonth()?`${x.getUTCDate()} sampai ${y.getUTCDate()} ${B[y.getUTCMonth()].slice(0,3)}`:`${fmtShort(a)} sampai ${fmtShort(b)}`};
+const fmtDay=ms=>{const d=wib(ms);return `${H[d.getUTCDay()]}, ${d.getUTCDate()}\u00a0${B[d.getUTCMonth()]}`};
+const fmtShort=ms=>{const d=wib(ms);return `${d.getUTCDate()}\u00a0${B[d.getUTCMonth()].slice(0,3)}`};
+const fmtRange=(a,b)=>{const x=wib(a),y=wib(b);return x.getUTCMonth()===y.getUTCMonth()?`${x.getUTCDate()} sampai ${y.getUTCDate()}\u00a0${B[y.getUTCMonth()].slice(0,3)}`:`${fmtShort(a)} sampai ${fmtShort(b)}`};
 const dayDiff=ms=>{const a=wib(now),b=wib(ms);return Math.round((Date.UTC(b.getUTCFullYear(),b.getUTCMonth(),b.getUTCDate())-Date.UTC(a.getUTCFullYear(),a.getUTCMonth(),a.getUTCDate()))/DAY)};
 const today=`${fmtDay(now)} ${wib(now).getUTCFullYear()}`;
 
@@ -1879,8 +1879,8 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 const LAST=T[T.length-1];
 function eta(m){const E=T.reduce((q,t)=>q+(now>=t.b?1:now>=t.a?(now-t.a)/(t.b-t.a):0),0),U=T.reduce((q,t)=>q+(now>=t.a?Math.min(1,pctOf(m.progress[t.no])/100):0),0);
   const lag=Math.max(0,E-U),days=Math.round(lag*7);return {lag,days,at:LAST.b+days*DAY}}
-function etaHTML(m){const e=eta(m),d=wib(e.at),tgl=`${d.getUTCDate()} ${B[d.getUTCMonth()]}`;
-  const p=wib(LAST.b),tp=`${p.getUTCDate()} ${B[p.getUTCMonth()]}`;return e.days<=3?`<div class="eta ok"><b>Sesuai jadwal.</b> Dengan kecepatan sekarang, siap sidang sekitar ${tp}.</div>`:`<div class="eta lg"><b>Tertinggal sekitar ${e.days>=7?Math.round(e.days/7)+' pekan':e.days+' hari'}.</b> Kalau kecepatannya tetap, sidang bergeser ke sekitar ${tgl}. Kejar dengan menyelesaikan tunggakan lebih dulu.</div>`}
+function etaHTML(m){const e=eta(m),d=wib(e.at),tgl=`${d.getUTCDate()}\u00a0${B[d.getUTCMonth()]}`;
+  const p=wib(LAST.b),tp=`${p.getUTCDate()}\u00a0${B[p.getUTCMonth()]}`;return e.days<=3?`<div class="eta ok"><b>Sesuai jadwal.</b> Dengan kecepatan sekarang, siap sidang sekitar ${tp}.</div>`:`<div class="eta lg"><b>Tertinggal sekitar ${e.days>=7?Math.round(e.days/7)+' pekan':e.days+' hari'}.</b> Kalau kecepatannya tetap, sidang bergeser ke sekitar ${tgl}. Kejar dengan menyelesaikan tunggakan lebih dulu.</div>`}
 
 // Perayaan: muncul sekali di perangkat ini setiap kali ada tahap yang selesai
 function celebrateHTML(m){const k=`dasbor:raya:${m.h}`,seen=LS.get(k,null),fin=T.filter(t=>FLW?(m.progress[t.no]||{}).fl==='ok':pctOf(m.progress[t.no])>=100).map(t=>t.no);

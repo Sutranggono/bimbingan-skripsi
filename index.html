@@ -1270,7 +1270,8 @@ html:not([data-tema=terang]) .bsd .blc{--ptb:#f8f4ec;color:#2f2c29}html:not([dat
 
 /* Jawaban ditulis sebagai paragraf. Kalimat yang diketuk menjadi tegas dan bergaris bawah */
 .jwbn{margin-top:12px!important;font-size:17px;line-height:30px;color:var(--mute)}.jwbn label{cursor:pointer}.jwbn input{position:absolute;opacity:0;width:1px;height:1px;margin:0}.jwbn span{padding:2px 0;text-decoration:underline;text-decoration-color:var(--line2);text-decoration-thickness:1.500px;text-underline-offset:6px;transition:color .15s,text-decoration-color .15s}.jwbn :checked+span{color:var(--ink);text-decoration-color:currentColor}.jwbn input:focus-visible+span{outline:2px solid var(--acc);outline-offset:2px;border-radius:4px}
-html.bson{overflow:hidden}body>.dock.dock{transition:opacity .3s,filter .42s ease-out}html.bson .dock{opacity:0}
+/* Tempat batang gulir tetap disisakan dan main selalu menjadi acuan letak pengikut, jadi tidak ada yang bergeser saat jendela dibuka atau ditutup */
+html.bson{overflow:hidden}html.bsgl{scrollbar-gutter:stable}body>main{position:relative}body>.dock.dock{transition:opacity .3s,filter .42s ease-out}html.bson .dock{opacity:0}
 @media(hover:hover){.bsd :is(.bsa .bsi,.kmb):hover{background:var(--hov);color:var(--ink)}.bsd .bbt:not(.p):hover{background:var(--hov)}}
 @media(max-width:760px){.bks{flex-direction:column;align-items:flex-start;gap:14px;padding:18px}}
 /* Susunannya dipilih di bkDenah dari ukuran jendelanya sendiri. Di sini hanya rupa tiap susunan */
@@ -1476,7 +1477,8 @@ else get().then(d=>{if(!d||!d.students)throw 0;window.__offline=false;start(d)})
 let busy=0,pend=0,n=0,tag=null,lastIn=Date.now();
 ["pointerdown","keydown","wheel","touchstart"].forEach(t=>addEventListener(t,()=>{lastIn=Date.now()},{passive:true,capture:true}));
 const idle=()=>{const a=document.activeElement,sel=(getSelection&&String(getSelection()))||"";return Date.now()-lastIn>15000&&!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.type!=="checkbox")&&!sel};
-function swap(){if(!pend||!(document.hidden||idle()))return;pend=0;
+// Selama ada jendela yang terbuka, misalnya Bekal sidang, halaman tidak diganti supaya latihannya tidak terputus
+function swap(){if(!pend||document.querySelector('dialog[open]')||!(document.hidden||idle()))return;pend=0;
   try{sessionStorage.setItem(K,document.getElementById("dashboard-data").dataset.json);sessionStorage.setItem(Y,scrollY)}catch(e){}location.reload()}
 const ver=()=>fetch("./",{method:"HEAD",cache:"no-store",credentials:"omit"}).then(r=>r.ok?(r.headers.get("etag")||r.headers.get("last-modified")):null).catch(()=>null);
 function poll(){if(busy||document.visibilityState!=="visible"||!window.__raw)return;busy=1;const cv=n++%2===0;
@@ -3355,12 +3357,12 @@ let BK=null;
 const bkPas=b=>{b.style.width='';const c=getComputedStyle(b),k=b.getBoundingClientRect().width/b.offsetWidth||1,g=document.createRange();g.selectNodeContents(b);const q=[...b.querySelectorAll('span')].flatMap(e=>[...e.getClientRects()]),w=q.length?Math.max(...q.map(a=>a.right))-Math.min(...q.map(a=>a.left)):g.getBoundingClientRect().width;b.style.width=Math.ceil(w/k+parseFloat(c.paddingLeft)*2+1)+'px'};
 function bkMulai(m){const A=bkBuka(m);if(!A.length||BK)return;const d=document.createElement('dialog');d.className='bsd';d.setAttribute('aria-label','Bekal sidang '+m.n);
   d.innerHTML='<div class="rgn"><canvas class="rg" tabindex="-1"></canvas><div class="blc" aria-live="polite"><p></p></div><div class="clkt" aria-hidden="true"></div></div><div class="lyr"></div><button type="button" class="bsi kmb" data-a="balik"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4.500 6.500 10l5.500 5.500"/></svg>Ganti penguji</button><div class="bsa"><button type="button" class="bsi" data-a="tutup" aria-label="Keluar"><svg viewBox="0 0 20 20"><path d="m5 5 10 10M15 5 5 15"/></svg></button></div>';
-  const c=d.querySelector('.rg');BK={m,A,d,c,x:c.getContext('2d'),sk:'p',pj:-1,lp:[0,0,0,0,0,0,0],mp:[...RSD.pt,0],sl:bkSlide(m),is:0,ts:-9,ud:0,dk:0,pu:0,tn:0,sf:0,wk:bkJamN(),wt:null,dn:[0,6],au:-1,nu:-1,at:3,yaw:-70,tj:22,vy:0,ps:0,p:Math.max(0,PGJ.findIndex(p=>p.id===LS.get('dasbor:penguji',''))),L:[],mt:'',i:0,j:0,kd:3.400,t:0,ny:[],bc:0,k:null};bkSpr(m.n);bkPgg(m.n);document.body.append(d);document.documentElement.classList.add('bson','bsbr');
+  const c=d.querySelector('.rg');BK={m,A,d,c,x:c.getContext('2d'),sk:'p',pj:-1,lp:[0,0,0,0,0,0,0],mp:[...RSD.pt,0],sl:bkSlide(m),is:0,ts:-9,ud:0,dk:0,pu:0,tn:0,sf:0,wk:bkJamN(),wt:null,dn:[0,6],au:-1,nu:-1,at:3,yaw:-70,tj:22,vy:0,ps:0,p:Math.max(0,PGJ.findIndex(p=>p.id===LS.get('dasbor:penguji',''))),L:[],mt:'',i:0,j:0,kd:3.400,t:0,ny:[],bc:0,k:null};bkSpr(m.n);bkPgg(m.n);document.body.append(d);document.documentElement.classList.toggle('bsgl',innerWidth>document.documentElement.clientWidth);document.documentElement.classList.add('bson','bsbr');
   d.addEventListener('click',bkKlik);d.addEventListener('change',bkCentang);d.addEventListener('keydown',bkTombol);c.addEventListener('click',bkSentuh);c.addEventListener('pointerdown',bkSeret);
   BK.ro=new ResizeObserver(()=>{if(!BK)return;const st=BK.d.dataset.st;bkLuas();bkTata();if(!st)return;bkGulir();
     // Digambar saat itu juga, supaya tidak ada kedipan kosong selama jendelanya digeser
     if(st==='pilih')bkLukisP();else if(BK.k){bkLukis();bkBalon()}});
-  d.addEventListener('close',()=>{cancelAnimationFrame(BK.rf);clearInterval(BK.jm);BK.ny.forEach(clearTimeout);BK.ro.disconnect();const h=BK.m.h;BK=null;d.remove();document.documentElement.classList.remove('bson','bsbr');const b=document.querySelector(`.bks[data-h="${h}"] .btn`);if(b)b.focus({preventScroll:true})});
+  d.addEventListener('close',()=>{cancelAnimationFrame(BK.rf);clearInterval(BK.jm);BK.ny.forEach(clearTimeout);BK.ro.disconnect();const h=BK.m.h;BK=null;d.remove();document.documentElement.classList.remove('bson','bsbr','bsgl');const b=document.querySelector(`.bks[data-h="${h}"] .btn`);if(b)b.focus({preventScroll:true})});
   d.addEventListener('cancel',e=>{e.preventDefault();bkTutup()});d.showModal();bkMhs(m);bkLuas();bkLayar('pilih');BK.ro.observe(d);BK.ro.observe(d.querySelector('.rgn'));if(!RM.matches)BK.lr={u:0};BK.rf=requestAnimationFrame(bkLoop)}
 const bkGelap=()=>document.documentElement.dataset.tema!=='terang';
 // ----- Warna dan bahan -----

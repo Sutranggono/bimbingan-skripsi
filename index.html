@@ -2214,7 +2214,7 @@ const gmGelas=()=>{const G=GM,e=G.el.querySelector('.mn');G.gl=((G.gl??-1)+1)%MI
 const gmKebal=o=>o.kbl||o.s==='sampai'||o.q.s==='siap',halus=v=>{v=Math.max(0,Math.min(1,v));return v*v*(3-2*v)};
 function gmBadai(dt){const G=GM,kecil=G.W<620,R=kecil?74:Math.min(150,G.W*.16);
   if(!G.td){if(G.bd&&!(G.ry&&G.ry.length)&&!G.L.some(o=>o.gn>0||o.jr>0)){G.bt=(G.bt??7)-dt;if(G.bt<5.500&&!G.el.classList.contains('brd'))G.el.classList.add('brd');if(G.bt<=0){const P=G.L.filter(o=>!gmKebal(o));G.td={t:0,R,x:G.W+R*1.1,k:0,bic:P[Math.random()*P.length|0],
-      A:[...Array(kecil?5:9)].map((_,i)=>({x:Math.random()*G.W,y:.1+.86*(i+Math.random()*.7)/(kecil?5:9),l:46+Math.random()*70,v:330+Math.random()*190,p:Math.random()*6})),
+      A:[...Array(kecil?2:3)].map((_,i)=>({x:Math.random()*G.W,y:.1+.86*(i+Math.random()*.7)/(kecil?2:3),l:46+Math.random()*70,v:330+Math.random()*190,p:Math.random()*6})),
       S:[...Array(kecil?14:25)].map((_,i)=>({a:Math.random()*6.283,u:Math.random(),v:.07+Math.random()*.1,w:4.4+Math.random()*2,r:1.02+Math.random()*.3,s:(kecil?.72:1)*(.8+Math.random()*.45),j:i%5,q:Math.random()*6}))};G.el.classList.add('brd')}}}
   else{const b=G.td;b.t+=dt;const jalan=b.t>1.7;if(jalan)b.x-=(G.W+2.2*R)/(kecil?8:10.5)*Math.min(1,(b.t-1.7)/.8)*dt;b.k=halus(b.t/1.6)*halus((b.x+R*1.05)/(G.s+R*.7));if(b.x<-R*1.05){G.td=null;G.bt=20+Math.random()*8;G.sb=3.500}}
   if(G.sb>0&&(G.sb-=dt)<=0)G.el.classList.remove('brd');if(!G.bd&&!G.td&&!(G.sb>0)&&G.el.classList.contains('brd'))G.el.classList.remove('brd');
@@ -2234,12 +2234,12 @@ function gmKilat(dt){const G=GM,b=G.td,d=G.el.querySelector('.kld');let k=G.kt;
   const gl=G.el.classList.contains('brd')&&(G.hi||0)>.28;if(!k){if(!gl)return;G.kn=(G.kn??.9)-dt;if(G.kn>0)return;const R=G.el.getBoundingClientRect(),A=[...G.el.querySelectorAll('.aw')].map(e=>{const q=e.querySelector('g').getBoundingClientRect();return {e:e.querySelector('.kl'),g:e.querySelector('radialGradient'),x:q.left-R.left+q.width/2,w:q.width,y:q.bottom-R.top}}).filter(a=>a.x>20&&a.x<G.W-G.e-50);
     if(!A.length){G.kn=1;return}let i=Math.random()*A.length|0;if(A.length>1&&Math.abs(A[i].x-(G.kx??-999))<40)i=(i+1)%A.length;const x=A[i].x+(Math.random()-.5)*A[i].w*.5;G.kx=x;d.style.setProperty('--kx',(x/G.W*100).toFixed(1)+'%');
     for(const a of A){a.f=Math.pow(Math.max(0,1-Math.abs(a.x-x)/(G.W<620?210:330)),1.8);a.g.setAttribute('cx',Math.max(-6,Math.min(70,32+(x-a.x)/a.w*64)).toFixed(1))}
-    k=G.kt={t:0,A,a:.45+Math.random()*.25,j:.13+Math.random()*.07,s:.24+Math.random()*.14};if(x>G.s+8&&Math.random()<(b?.8:.5))gmPetir(x,k.j,A[i].y)}
+    k=G.kt={t:0,A,a:.45+Math.random()*.25,j:.13+Math.random()*.07,s:.24+Math.random()*.14};if(x>G.s+8&&Math.random()<(b?.4:.5))gmPetir(x,k.j,A[i].y)}
   k.t+=dt;const S=(t,a,s)=>t<0?0:a*Math.min(1,t/.03)*Math.exp(-Math.max(0,t-.03)/s),v=Math.min(1,S(k.t,k.a,.05)+S(k.t-k.j,1,k.s)),akhir=k.t>k.j+k.s*5||!gl;
-  for(const a of k.A)a.e.style.opacity=akhir?0:(v*a.f).toFixed(3);d.style.opacity=akhir?0:(v*.8).toFixed(3);if(akhir){G.kt=null;G.kn=b?1.100+Math.random()*2:1.400+Math.random()*2}}
+  for(const a of k.A)a.e.style.opacity=akhir?0:(v*a.f).toFixed(3);d.style.opacity=akhir?0:(v*.8).toFixed(3);if(akhir){G.kt=null;G.kn=b?2.600+Math.random()*2.400:2+Math.random()*2.400}}
 // Petir menyambar sampai garis tanah salah satu lintasan. Kucing tidak pernah kena, yang dekat hanya kaget
 function gmPetir(x,j,y0){const G=GM,L=[...G.L].sort(()=>Math.random()-.5),o=L.find(z=>G.L.slice(0,G.L.indexOf(z)+1).every(q=>Math.abs(q.px-x)>46));if(!o)return;const y1=o.lt+o.lh-13,P=[],C=[];let px=x,y=y0+1;P.push([px,y]);
-  while(y<y1-8){y=Math.min(y1,y+12+Math.random()*17);px=x+(px-x)*.72+(Math.random()-.5)*30;P.push([px,y]);if(y<y1-34&&Math.random()<.24){const d=Math.random()<.5?-1:1,Q=[[px,y]];let a=px,b=y;for(let i=0;i<3+Math.random()*2;i++){a+=d*(7+Math.random()*12);b+=8+Math.random()*11;Q.push([a,b])}C.push(Q)}}
+  while(y<y1-8){y=Math.min(y1,y+12+Math.random()*17);px=x+(px-x)*.72+(Math.random()-.5)*30;P.push([px,y]);if(y<y1-34&&C.length<2&&Math.random()<.16){const d=Math.random()<.5?-1:1,Q=[[px,y]];let a=px,b=y;for(let i=0;i<3+Math.random()*2;i++){a+=d*(7+Math.random()*12);b+=8+Math.random()*11;Q.push([a,b])}C.push(Q)}}
   if(P[P.length-1][1]<y1)P.push([px,y1]);G.pt={t:-j,P,C,x:P[P.length-1][0],y:y1,o}}
 // Hujan, cipratan, petir, kertas yang terbawa angin, dan bintang jatuh. Kanvasnya disembunyikan saat tidak ada yang digambar
 function gmCuaca(dt){const G=GM,W=G.W,H=G.H,k=W<620,brd=G.el.classList.contains('brd'),tj=G.td?1:brd?(G.sb>0?.42:.5):0;G.hi=(G.hi||0)+(tj-(G.hi||0))*(1-Math.exp(-dt*(tj>(G.hi||0)?1.100:.9)));if(G.hi<.01&&!tj)G.hi=0;
@@ -2247,11 +2247,11 @@ function gmCuaca(dt){const G=GM,W=G.W,H=G.H,k=W<620,brd=G.el.classList.contains(
   let c=G.hj;if(!c||!c.isConnected){if(!G.hi&&!G.pt&&!G.js)return;c=G.hj=document.createElement('canvas');c.className='hjn';c.setAttribute('aria-hidden','true');G.el.querySelector('.kld').after(c)}
   if(!G.hi&&!G.pt&&!G.js){gmKosong(c);return}const g=gmKanvas(c,k?1.500:1.150),I=G.hi;g.lineCap='round';
   if(G.js){const s=G.js;s.t+=dt;const u=s.t/.95;if(u>=1)G.js=null;else{const e=1-(1-u)**2,a=Math.sin(Math.PI*Math.min(1,u*1.050)),x=s.x+s.d*s.l*e,y=s.y+s.l*.3*e,n=8,p=(k?40:66)*Math.min(1,u*4);g.strokeStyle='#fff';for(let i=0;i<n;i++){g.globalAlpha=a*.9*(1-i/n)**1.700;g.lineWidth=1.900*(1-i/n)+.3;g.beginPath();g.moveTo(x-s.d*p*i/n*.958,y-p*i/n*.287);g.lineTo(x-s.d*p*(i+1)/n*.958,y-p*(i+1)/n*.287);g.stroke()}}}
-  if(I){const N=k?60:120,R=G.hr||(G.hr=[...Array(150)].map((_,i)=>({x:Math.random(),y:Math.random(),z:i%3?0:1,v:.85+Math.random()*.3}))),vx=-(70+330*I);g.strokeStyle=G.ik;
-    for(const z of [0,1]){g.globalAlpha=(z?.62:.34)*Math.min(1,I*1.500);g.lineWidth=z?1.500:1.050;g.beginPath();for(let i=0;i<N;i++){const q=R[i];if(q.z!==z)continue;const v=(z?900:640)*q.v;q.y+=v*dt/(H+40);q.x+=vx*q.v*dt/(W+260);if(q.y>1){q.y-=1;q.x=Math.random()}if(q.x<0)q.x+=1;if(i/N>.25+.75*I)continue;const x=q.x*(W+260)-40,y=q.y*(H+40)-20,l=(z?19:12)*(.55+.45*I);if(z&&x<G.s-8)continue;g.moveTo(x,y);g.lineTo(x-vx/v*l,y-l)}g.stroke()}
+  if(I){const N=k?36:72,R=G.hr||(G.hr=[...Array(150)].map((_,i)=>({x:Math.random(),y:Math.random(),z:i%3?0:1,v:.85+Math.random()*.3}))),vx=-(70+330*I);g.strokeStyle=G.ik;
+    for(const z of [0,1]){g.globalAlpha=(z?.4:.24)*Math.min(1,I*1.500);g.lineWidth=z?1.250:1;g.beginPath();for(let i=0;i<N;i++){const q=R[i];if(q.z!==z)continue;const v=(z?900:640)*q.v;q.y+=v*dt/(H+40);q.x+=vx*q.v*dt/(W+260);if(q.y>1){q.y-=1;q.x=Math.random()}if(q.x<0)q.x+=1;if(i/N>.25+.75*I)continue;const x=q.x*(W+260)-40,y=q.y*(H+40)-20,l=(z?19:12)*(.55+.45*I);if(z&&x<G.s-8)continue;g.moveTo(x,y);g.lineTo(x-vx/v*l,y-l)}g.stroke()}
     // Cipratan di garis tanah
-    const C=G.ci||(G.ci=[]);G.cw=(G.cw||0)+dt*I*(k?34:70);while(G.cw>1){G.cw--;const o=G.L[Math.random()*G.L.length|0];C.push({x:G.s+Math.random()*(W-G.s),y:o.lt+o.lh-13,t:0,b:.7+Math.random()*.6})}
-    g.lineWidth=1.200;for(let m=0;m<3;m++){g.globalAlpha=.66*(1-m/3)*Math.min(1,I*1.400);g.beginPath();for(const q of C){const u=q.t/.3;if((u*3|0)!==m)continue;const e=u*q.b;g.moveTo(q.x-2-5*e,q.y-2-7*e+6*e*u);g.lineTo(q.x-1-2.500*e,q.y-1-3*e);g.moveTo(q.x+2+5*e,q.y-2-7*e+6*e*u);g.lineTo(q.x+1+2.500*e,q.y-1-3*e);if(u>.3){g.moveTo(q.x+6*e,q.y);g.ellipse(q.x,q.y,6*e,1.500*e,0,0,6.284)}}g.stroke()}for(const q of C)q.t+=dt;G.ci=C.filter(q=>q.t<.3);
+    const C=G.ci||(G.ci=[]);G.cw=(G.cw||0)+dt*I*(k?14:26);while(G.cw>1){G.cw--;const o=G.L[Math.random()*G.L.length|0];C.push({x:G.s+Math.random()*(W-G.s),y:o.lt+o.lh-13,t:0,b:.7+Math.random()*.6})}
+    g.lineWidth=1.200;for(let m=0;m<3;m++){g.globalAlpha=.45*(1-m/3)*Math.min(1,I*1.400);g.beginPath();for(const q of C){const u=q.t/.3;if((u*3|0)!==m)continue;const e=u*q.b;g.moveTo(q.x-2-5*e,q.y-2-7*e+6*e*u);g.lineTo(q.x-1-2.500*e,q.y-1-3*e);g.moveTo(q.x+2+5*e,q.y-2-7*e+6*e*u);g.lineTo(q.x+1+2.500*e,q.y-1-3*e);if(u>.3){g.moveTo(q.x+6*e,q.y);g.ellipse(q.x,q.y,6*e,1.500*e,0,0,6.284)}}g.stroke()}for(const q of C)q.t+=dt;G.ci=C.filter(q=>q.t<.3);
     // Kertas dan daun yang terbawa angin sebelum dan selama badai
     const K=G.kr||(G.kr=[...Array(k?4:8)].map((_,i)=>({x:Math.random()*W,y:.12+.8*Math.random(),v:150+Math.random()*130,q:Math.random()*6,j:[0,1,4,0,1][i%5],s:(k?.66:.86)*(.8+Math.random()*.4)})));
     for(const s of K){s.x-=s.v*(.5+I)*dt;s.q+=dt*(3+I*3);if(s.x<-20){if(I<.35&&!tj)continue;s.x=W+20+Math.random()*120;s.y=.12+.8*Math.random()}g.save();g.globalAlpha=Math.min(1,I*1.700)*.9*halus((s.x-G.s+30)/70);g.translate(s.x,s.y*H+Math.sin(s.q*.9)*14);g.rotate(Math.sin(s.q*.7)*1.200);g.scale(s.s*(.3+.7*Math.abs(Math.cos(s.q))),s.s);gmLembar(g,s.j);g.restore()}}
@@ -2269,18 +2269,19 @@ function gmJejak(dt){const G=GM,c=G.el.querySelector('.bdi');if(!c)return;let ad
     if(D.length){g.fillStyle=gel?'#9a9ba3':'#a9a9b2';for(const q of D){g.beginPath();g.arc(q[0],q[1],q[2]+1.3,0,7);g.fill()}g.fillStyle=gel?'#3a3b42':'#fff';for(const q of D){g.beginPath();g.arc(q[0],q[1],q[2],0,7);g.fill()}}}}
 function gmBadaiGambar(dt){const G=GM,c=G.el.querySelector('.bdi'),b=G.td;if(!c||(!b&&!G.bg0))return;const W=G.W,H=G.H;G.bg0=!!b;if(!b){gmKosong(c);return}const g=gmKanvas(c,1.25);
   g.lineCap='round';g.strokeStyle=G.ik;for(const a of b.A){a.x-=a.v*dt;if(a.x<-140){a.x=W+Math.random()*120;a.y=Math.min(.95,Math.max(.08,a.y+(Math.random()-.5)*.1))}
-    const y=a.y*H,s=halus((a.x-G.s+60)/110)*halus((W-a.x)/60);g.globalAlpha=.55*b.k*s;g.lineWidth=1.6;g.beginPath();for(let i=0;i<=10;i++){const x=a.x+a.l*i/10,yy=y+Math.sin(x/26+a.p)*3;i?g.lineTo(x,yy):g.moveTo(x,yy)}g.stroke()}
+    const y=a.y*H,s=halus((a.x-G.s+60)/110)*halus((W-a.x)/60);g.globalAlpha=.34*b.k*s;g.lineWidth=1.4;g.beginPath();for(let i=0;i<=10;i++){const x=a.x+a.l*i/10,yy=y+Math.sin(x/26+a.p)*3;i?g.lineTo(x,yy):g.moveTo(x,yy)}g.stroke()}
   g.globalAlpha=1;gmPusar(g,b,H,0);for(const s of b.S){s.a+=s.w*dt;s.u-=s.v*dt;if(s.u<.02)s.u=.97;s.q+=dt*4}gmSerpih(g,b,H,0)}
 // Bentuk pusaran: makin ke bawah makin ramping dan sedikit meliuk
 const pusarR=(b,u)=>b.R*(.12+.36*(1-u)+.56*Math.pow(1-u,4)),pusarX=(b,u)=>b.x+Math.sin(b.t*1.500+u*4.200)*b.R*.19*(.2+u),pusarY=(H,u)=>-14+(H-4)*u;
 // Badan pusaran: satu baris kabut yang memudar halus ke kedua tepi, ditumpuk dari atas ke bawah mengikuti bentuk corong
 let pkC=null;function pusarKabut(w){if(pkC&&pkC.w===w)return pkC;const c=pkC=document.createElement('canvas'),g=c.getContext('2d');c.w=w;c.width=256;c.height=1;g.fillStyle=w;for(let i=0;i<256;i++){const t=Math.abs(i/127.500-1);g.globalAlpha=halus((1-t)/.34)*(.2+.26*t*t);g.fillRect(i,0,1,1)}return c}
-function gmPusar(g,b,H,depan){const G=GM,n=G.W<620?18:21,P=Math.PI;g.lineCap='round';
+function gmPusar(g,b,H,depan){const G=GM,n=15,P=Math.PI;g.lineCap='round';
   if(!depan){const s=pusarKabut(G.ik);for(let y=0;y<H-6;y+=4){const u=(y+16)/(H-4),r=pusarR(b,u)*1.140;g.globalAlpha=Math.min(1,(H-6-y)/46);g.drawImage(s,pusarX(b,u)-r,y,2*r,4)}
-    g.fillStyle=G.ik;for(let i=0;i<9;i++){const a=b.t*(3+i%3)+i*.7,z=.5+.5*Math.sin(b.t*5+i*2);g.globalAlpha=.16+.16*z;g.beginPath();g.arc(pusarX(b,1)+Math.cos(a)*b.R*.42,H-20+Math.sin(a)*5-z*5,3+z*5*(b.R/150+.4),0,7);g.fill()}}
+    // Debu di kaki pusaran: satu kabut lembut, bukan gumpalan
+    const x=pusarX(b,1),r=b.R*(.62+.05*Math.sin(b.t*3)),q=g.createRadialGradient(0,0,0,0,0,r);g.save();g.translate(x,H-14);g.scale(1,.2);g.globalAlpha=.26*b.k;q.addColorStop(0,G.ik);q.addColorStop(1,'transparent');g.fillStyle=q;g.fillRect(-r,-r,2*r,2*r);g.restore()}
   g.strokeStyle=G.ik;for(let i=0;i<n;i++){const u=.02+.97*i/(n-1),r0=pusarR(b,u),x=pusarX(b,u),y=pusarY(H,u);if(depan&&y<30)continue;g.lineWidth=1.2+1.1*(1-u);
-    for(let j=0;j<2;j++){let a=((b.t*(3.1+2.6*u)+i*1.93+j*P*(.8+.2*Math.sin(i)))%(2*P)),l=1+.75*Math.abs(Math.sin(i*2.3+j));const r=r0*(j?.8+.1*Math.sin(i*1.7):1);
-      for(const k of [0,1]){const m=(depan?0:P)+k*2*P,s=Math.max(a,m),e=Math.min(a+l,m+P);if(e>s+.04){g.globalAlpha=depan?.75:.4;g.beginPath();g.ellipse(x,y,r,r*.15,0,s,e);g.stroke()}}}}
+    for(let j=0;j<1;j++){let a=((b.t*(3.1+2.6*u)+i*1.93+j*P*(.8+.2*Math.sin(i)))%(2*P)),l=1.500+.9*Math.abs(Math.sin(i*2.3+j));const r=r0*(j?.8+.1*Math.sin(i*1.7):1);
+      for(const k of [0,1]){const m=(depan?0:P)+k*2*P,s=Math.max(a,m),e=Math.min(a+l,m+P);if(e>s+.04){g.globalAlpha=depan?.58:.26;g.beginPath();g.ellipse(x,y,r,r*.15,0,s,e);g.stroke()}}}}
   g.globalAlpha=1}
 function gmLembar(g,j){g.lineJoin=g.lineCap='round';g.strokeStyle='#1b1b1f';g.lineWidth=1.3;
     if(j===3){g.fillStyle='#f5b13d';g.beginPath();g.rect(-2.2,-8,4.4,12);g.fill();g.stroke();g.fillStyle='#fff';g.beginPath();g.moveTo(-2.2,4);g.lineTo(0,8.5);g.lineTo(2.2,4);g.closePath();g.fill();g.stroke()}
@@ -2304,12 +2305,15 @@ function gmKejar(o,dt){const G=GM;if(o.bg>0){o.bg-=dt;if(G.p&&G.p.o===o&&o.bg<4&
   if(o.s==='ngantuk'&&G.p&&G.p.o===o&&Math.abs(G.p.x-o.px)<210){o.ds=(o.ds||0)+dt;if(o.ds>.35){o.ds=0;gmBangun(o)}}else o.ds=0;
   const p=G.p&&G.p.o===o&&o.s!=='ngantuk'&&o.s!=='sampai'&&!(o.bg>5.4)&&!(o.jt>0)&&!(o.jr>0)&&!(o.gn>0)&&!(o.tb>0)&&!(o.aw>.22)?G.p:null,H=o.hh;let tj=0;
   if(p){const d=p.x-o.px;if(Math.abs(d)>16)o.hd=d<0?-1:1;tj=Math.max(G.s+22-o.bx,Math.min(150,G.W-G.e-40-o.bx,p.x-o.bx-o.hd*H*.42));if(o.hd>0)tj=Math.max(tj,Math.min(0,p.x-o.bx-H*.42));if(tj!==tj)tj=0}
-  else if(!(o.jr>0)&&(Math.abs(o.kx)<6||o.kx<0))o.hd=1;
+  // Yang tadinya berdiri menunggu pulang dengan berbalik badan dan berlari, bukan meluncur
+  o.plg=!p&&!(o.jr>0)&&G.sp!==o&&!(o.jt>0)&&!(o.tb>0)&&Math.abs(o.kx)>(o.plg?1.500:6)&&(o.q.s==='siap'||o.q.s==='ngantuk'&&o.bg>0&&o.bg<2);
+  if(o.plg)o.hd=o.kx>0?-1:1;
+  else if(!p&&!(o.jr>0)&&(Math.abs(o.kx)<6||o.kx<0))o.hd=1;
   // Laju bertambah dan berkurang perlahan supaya mulai dan berhentinya halus
   if(o.jr>0||G.sp===o)tj=o.kx;
   const jr=tj-o.kx,l=p?190:120;o.kv=(o.kv||0)+(Math.max(-l,Math.min(l,jr*7))-(o.kv||0))*(1-Math.exp(-dt*14));o.kx+=o.kv*dt;if(Math.abs(jr)<.3&&Math.abs(o.kv)<4){o.kx=tj;o.kv=0}o.hs=(o.hs??1)+(o.hd-(o.hs??1))*(1-Math.exp(-dt*16));if(Math.abs(o.hd-o.hs)<.02)o.hs=o.hd;o.kj=!!p;o.dpt=!!p&&Math.abs(p.x-o.px)<H*.62&&Math.abs(jr)<4;
   if(o.dpt){o.ht=(o.ht||0)-dt;if(o.ht<=0){o.ht=.85;gmTeguk();gmLompat(o,p.y<o.lt+o.lh-11-H*.75?235:150);for(let i=0;i<3;i++)KF.push({j:'hati',c:GAYA[(M.find(m=>m.h===o.h)||{}).n]?.ak||GM.wh,x:o.px+(Math.random()-.5)*H*.7,y:o.lt+o.lh-H*.9,vx:(Math.random()-.5)*22,vy:-26-Math.random()*22,w:3+Math.random()*2,t:-i*.09,u:.9})}}else o.ht=.12;
-  return p&&!o.dpt?(o.hd<0?0:1.35):null}
+  return p&&!o.dpt?(o.hd<0?0:1.35):o.plg?0:null}
 // Confetti saat sampai sidang, warnanya mengikuti warna dasbor
 const WRN=['#7ec845','#5b95d6','#f37b67','#f5b13d','#c79be8'];let KF=[];
 function gmPesta(o,n){if(RM.matches||!GM)return;const y=o.lt+o.lh-11-o.hh*.75;for(let i=0;i<n;i++){const a=-Math.PI/2+(Math.random()-.5)*2,v=130+Math.random()*230;KF.push({x:o.px+(Math.random()-.5)*16,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,w:4+Math.random()*4,h:3+Math.random()*3,b:i%4,c:WRN[i%WRN.length],r:Math.random()*6,vr:(Math.random()-.5)*11,k:Math.random()*6,t:0,u:1.7+Math.random()*1.3})}}
@@ -2327,7 +2331,7 @@ function gmHias(dt){const c=GM.el.querySelector('.kft');const ada=GM.L.some(o=>o
     if(q.j==='debu'){q.x+=q.vx*dt;q.y+=q.vy*dt;const z=Math.sin(Math.PI*Math.min(1,q.t/q.u));g.fillStyle='#fff';g.globalAlpha=z*.25;g.beginPath();g.arc(q.x,q.y,q.w*2.6,0,7);g.fill();g.globalAlpha=z;g.beginPath();g.arc(q.x,q.y,q.w,0,7);g.fill();g.globalAlpha=1;continue}
     const s=Math.exp(-dt*1.7);q.vx=q.vx*s+Math.sin(q.t*5+q.k)*16*dt;q.vy=q.vy*s+330*dt;q.x+=q.vx*dt;q.y+=q.vy*dt;q.r+=q.vr*dt;const z=Math.min(1,(q.u-q.t)*2.5);
     g.save();g.translate(q.x,q.y);g.rotate(q.r);g.scale(z,z*Math.cos(q.t*8+q.k));g.fillStyle=g.strokeStyle=q.c;if(q.b===1){g.beginPath();g.arc(0,0,q.w*.42,0,7);g.fill()}else if(q.b===2){g.lineWidth=1.8;g.lineCap='round';g.beginPath();g.moveTo(-6,0);g.quadraticCurveTo(-3,-4,0,0);g.quadraticCurveTo(3,4,6,0);g.stroke()}else g.fillRect(-q.w/2,-q.h/2,q.w,q.h);g.restore()}}
-function gmPose(o){const f=o.x>=.998;if(f&&o.fin===false&&!RM.matches){o.gn=2.75;o.ms=0;o.pt=0}o.fin=f;const bg=o.q.s==='ngantuk'&&o.bg>0,s=f?'sampai':o.jr>0?'siap':o.dor>0||o.t-o.x>.012?'cepat':bg?(o.bg>5.4||o.bg<2?'siap':'cepat'):o.q.s,k='ln s-'+s+(bg&&s==='siap'&&!(o.jr>0)?o.bg>5?' kg':o.kj?'':' kn0':'')+(f?o.gn>0?' gn':' tb':'')+(o.jr>0&&!f?' jr':o.ng>0?' ng0':'')+(o.tb>0?' kj tbg':o.jt>0?' jt':o.aw>.22&&!f&&!(o.jr>0)&&s!=='ngantuk'&&!gmKebal(o)?' ag':o.kj&&!f?o.dpt?' kj dpt':' kj':'');if(k!==o.kl){o.s=s;o.kl=k;gmLagi=Math.max(gmLagi,2);o.l.className=k+(o.y>0?' up':'')+(o.mis?' mis':'')}}
+function gmPose(o){const f=o.x>=.998;if(f&&o.fin===false&&!RM.matches){o.gn=2.75;o.ms=0;o.pt=0}o.fin=f;const bg=o.q.s==='ngantuk'&&o.bg>0,s=f?'sampai':o.jr>0?'siap':o.dor>0||o.t-o.x>.012?'cepat':bg?o.bg>5.4||o.bg<2?o.plg?'lari':'siap':'cepat':o.q.s==='siap'&&(o.plg||o.kj&&!o.dpt)?'lari':o.q.s,k='ln s-'+s+(bg&&s==='siap'&&!(o.jr>0)?o.bg>5?' kg':o.kj?'':' kn0':'')+(f?o.gn>0?' gn':' tb':'')+(o.jr>0&&!f?' jr':o.ng>0?' ng0':'')+(o.tb>0?' kj tbg':o.jt>0?' jt':o.aw>.22&&!f&&!(o.jr>0)&&s!=='ngantuk'&&!gmKebal(o)?' ag':o.kj&&!f?o.dpt?' kj dpt':' kj':'');if(k!==o.kl){o.s=s;o.kl=k;gmLagi=Math.max(gmLagi,2);o.l.className=k+(o.y>0?' up':'')+(o.mis?' mis':'')}}
 // Cahaya saat ganti baju: cincin bercahaya berkumpul di kaki, naik mengikuti batas baju, lalu melebar di tanah. Semuanya putih
 function gmSihir(o,dt){o.gn-=dt;o.ms+=dt;const t=o.ms;if(t>.3&&t<1.8&&Math.random()<dt*34){const H=o.hh,a=Math.random()*6.283,y=gmBatas(o);KF.push({j:'debu',x:o.px+Math.cos(a)*H*.42,y:y+Math.sin(a)*H*.1,vx:Math.cos(a)*10,vy:-14-Math.random()*26,w:.7+Math.random()*1.1,t:0,u:.6+Math.random()*.7})}
   if(!o.pt&&t>2.12){o.pt=1;gmPesta(o,60)}}

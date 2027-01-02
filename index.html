@@ -2305,12 +2305,15 @@ function gmKejar(o,dt){const G=GM;if(o.bg>0){o.bg-=dt;if(G.p&&G.p.o===o&&o.bg<4&
   if(o.s==='ngantuk'&&G.p&&G.p.o===o&&Math.abs(G.p.x-o.px)<210){o.ds=(o.ds||0)+dt;if(o.ds>.35){o.ds=0;gmBangun(o)}}else o.ds=0;
   const p=G.p&&G.p.o===o&&o.s!=='ngantuk'&&o.s!=='sampai'&&!(o.bg>5.4)&&!(o.jt>0)&&!(o.jr>0)&&!(o.gn>0)&&!(o.tb>0)&&!(o.aw>.22)?G.p:null,H=o.hh;let tj=0;
   if(p){const d=p.x-o.px;if(Math.abs(d)>16)o.hd=d<0?-1:1;tj=Math.max(G.s+22-o.bx,Math.min(150,G.W-G.e-40-o.bx,p.x-o.bx-o.hd*H*.42));if(o.hd>0)tj=Math.max(tj,Math.min(0,p.x-o.bx-H*.42));if(tj!==tj)tj=0}
-  else if(!(o.jr>0)&&(Math.abs(o.kx)<6||o.kx<0))o.hd=1;
+  // Yang tadinya berdiri menunggu pulang dengan berbalik badan dan berlari, bukan meluncur
+  o.plg=!p&&!(o.jr>0)&&G.sp!==o&&!(o.jt>0)&&!(o.tb>0)&&Math.abs(o.kx)>(o.plg?1.500:6)&&(o.q.s==='siap'||o.q.s==='ngantuk'&&o.bg>0&&o.bg<2);
+  if(o.plg)o.hd=o.kx>0?-1:1;
+  else if(!p&&!(o.jr>0)&&(Math.abs(o.kx)<6||o.kx<0))o.hd=1;
   // Laju bertambah dan berkurang perlahan supaya mulai dan berhentinya halus
   if(o.jr>0||G.sp===o)tj=o.kx;
   const jr=tj-o.kx,l=p?190:120;o.kv=(o.kv||0)+(Math.max(-l,Math.min(l,jr*7))-(o.kv||0))*(1-Math.exp(-dt*14));o.kx+=o.kv*dt;if(Math.abs(jr)<.3&&Math.abs(o.kv)<4){o.kx=tj;o.kv=0}o.hs=(o.hs??1)+(o.hd-(o.hs??1))*(1-Math.exp(-dt*16));if(Math.abs(o.hd-o.hs)<.02)o.hs=o.hd;o.kj=!!p;o.dpt=!!p&&Math.abs(p.x-o.px)<H*.62&&Math.abs(jr)<4;
   if(o.dpt){o.ht=(o.ht||0)-dt;if(o.ht<=0){o.ht=.85;gmTeguk();gmLompat(o,p.y<o.lt+o.lh-11-H*.75?235:150);for(let i=0;i<3;i++)KF.push({j:'hati',c:GAYA[(M.find(m=>m.h===o.h)||{}).n]?.ak||GM.wh,x:o.px+(Math.random()-.5)*H*.7,y:o.lt+o.lh-H*.9,vx:(Math.random()-.5)*22,vy:-26-Math.random()*22,w:3+Math.random()*2,t:-i*.09,u:.9})}}else o.ht=.12;
-  return p&&!o.dpt?(o.hd<0?0:1.35):null}
+  return p&&!o.dpt?(o.hd<0?0:1.35):o.plg?0:null}
 // Confetti saat sampai sidang, warnanya mengikuti warna dasbor
 const WRN=['#7ec845','#5b95d6','#f37b67','#f5b13d','#c79be8'];let KF=[];
 function gmPesta(o,n){if(RM.matches||!GM)return;const y=o.lt+o.lh-11-o.hh*.75;for(let i=0;i<n;i++){const a=-Math.PI/2+(Math.random()-.5)*2,v=130+Math.random()*230;KF.push({x:o.px+(Math.random()-.5)*16,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,w:4+Math.random()*4,h:3+Math.random()*3,b:i%4,c:WRN[i%WRN.length],r:Math.random()*6,vr:(Math.random()-.5)*11,k:Math.random()*6,t:0,u:1.7+Math.random()*1.3})}}
@@ -2328,7 +2331,7 @@ function gmHias(dt){const c=GM.el.querySelector('.kft');const ada=GM.L.some(o=>o
     if(q.j==='debu'){q.x+=q.vx*dt;q.y+=q.vy*dt;const z=Math.sin(Math.PI*Math.min(1,q.t/q.u));g.fillStyle='#fff';g.globalAlpha=z*.25;g.beginPath();g.arc(q.x,q.y,q.w*2.6,0,7);g.fill();g.globalAlpha=z;g.beginPath();g.arc(q.x,q.y,q.w,0,7);g.fill();g.globalAlpha=1;continue}
     const s=Math.exp(-dt*1.7);q.vx=q.vx*s+Math.sin(q.t*5+q.k)*16*dt;q.vy=q.vy*s+330*dt;q.x+=q.vx*dt;q.y+=q.vy*dt;q.r+=q.vr*dt;const z=Math.min(1,(q.u-q.t)*2.5);
     g.save();g.translate(q.x,q.y);g.rotate(q.r);g.scale(z,z*Math.cos(q.t*8+q.k));g.fillStyle=g.strokeStyle=q.c;if(q.b===1){g.beginPath();g.arc(0,0,q.w*.42,0,7);g.fill()}else if(q.b===2){g.lineWidth=1.8;g.lineCap='round';g.beginPath();g.moveTo(-6,0);g.quadraticCurveTo(-3,-4,0,0);g.quadraticCurveTo(3,4,6,0);g.stroke()}else g.fillRect(-q.w/2,-q.h/2,q.w,q.h);g.restore()}}
-function gmPose(o){const f=o.x>=.998;if(f&&o.fin===false&&!RM.matches){o.gn=2.75;o.ms=0;o.pt=0}o.fin=f;const bg=o.q.s==='ngantuk'&&o.bg>0,s=f?'sampai':o.jr>0?'siap':o.dor>0||o.t-o.x>.012?'cepat':bg?(o.bg>5.4||o.bg<2?'siap':'cepat'):o.q.s,k='ln s-'+s+(bg&&s==='siap'&&!(o.jr>0)?o.bg>5?' kg':o.kj?'':' kn0':'')+(f?o.gn>0?' gn':' tb':'')+(o.jr>0&&!f?' jr':o.ng>0?' ng0':'')+(o.tb>0?' kj tbg':o.jt>0?' jt':o.aw>.22&&!f&&!(o.jr>0)&&s!=='ngantuk'&&!gmKebal(o)?' ag':o.kj&&!f?o.dpt?' kj dpt':' kj':'');if(k!==o.kl){o.s=s;o.kl=k;gmLagi=Math.max(gmLagi,2);o.l.className=k+(o.y>0?' up':'')+(o.mis?' mis':'')}}
+function gmPose(o){const f=o.x>=.998;if(f&&o.fin===false&&!RM.matches){o.gn=2.75;o.ms=0;o.pt=0}o.fin=f;const bg=o.q.s==='ngantuk'&&o.bg>0,s=f?'sampai':o.jr>0?'siap':o.dor>0||o.t-o.x>.012?'cepat':bg?o.bg>5.4||o.bg<2?o.plg?'lari':'siap':'cepat':o.q.s==='siap'&&(o.plg||o.kj&&!o.dpt)?'lari':o.q.s,k='ln s-'+s+(bg&&s==='siap'&&!(o.jr>0)?o.bg>5?' kg':o.kj?'':' kn0':'')+(f?o.gn>0?' gn':' tb':'')+(o.jr>0&&!f?' jr':o.ng>0?' ng0':'')+(o.tb>0?' kj tbg':o.jt>0?' jt':o.aw>.22&&!f&&!(o.jr>0)&&s!=='ngantuk'&&!gmKebal(o)?' ag':o.kj&&!f?o.dpt?' kj dpt':' kj':'');if(k!==o.kl){o.s=s;o.kl=k;gmLagi=Math.max(gmLagi,2);o.l.className=k+(o.y>0?' up':'')+(o.mis?' mis':'')}}
 // Cahaya saat ganti baju: cincin bercahaya berkumpul di kaki, naik mengikuti batas baju, lalu melebar di tanah. Semuanya putih
 function gmSihir(o,dt){o.gn-=dt;o.ms+=dt;const t=o.ms;if(t>.3&&t<1.8&&Math.random()<dt*34){const H=o.hh,a=Math.random()*6.283,y=gmBatas(o);KF.push({j:'debu',x:o.px+Math.cos(a)*H*.42,y:y+Math.sin(a)*H*.1,vx:Math.cos(a)*10,vy:-14-Math.random()*26,w:.7+Math.random()*1.1,t:0,u:.6+Math.random()*.7})}
   if(!o.pt&&t>2.12){o.pt=1;gmPesta(o,60)}}
